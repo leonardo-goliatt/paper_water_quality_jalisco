@@ -224,6 +224,8 @@ def ablation(df):
     return per,macro
 
 def main():
+    if (Path(__file__).resolve().parent/"analytic_table_landscape.csv").exists():
+        print("Landscape analytic table already present; skipping download and rebuild. Delete it to force refresh."); return
     inv=pd.read_csv(ROOT/'stations_inventory.csv')
     stations=inv.drop_duplicates(['latitud','longitud']).copy().reset_index(drop=True)
     stations['station_coord_id']=[f'S{i+1:02d}' for i in range(len(stations))]
