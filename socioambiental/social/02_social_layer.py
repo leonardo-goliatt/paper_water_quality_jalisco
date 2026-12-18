@@ -113,6 +113,11 @@ def read_inegi(zip_path, marker, usecols):
         raise RuntimeError(f"Could not read {name}")
 
 def main():
+    outputs=[SOCIAL/"stations_social.csv",SOCIAL/"social_summary.json",SOCIAL/"source_manifest.json"]
+    raw_missing=[k for k in SOURCES if not (RAW/k).exists() and not (RAW/ALIASES[k]).exists()]
+    if raw_missing and all(x.exists() for x in outputs):
+        print("Social outputs already present; skipping download and rebuild. Delete outputs to force refresh.")
+        return
     manifest = ensure_sources()
     paths = {k: (RAW / k if (RAW / k).exists() else RAW / ALIASES[k]) for k in SOURCES}
 
