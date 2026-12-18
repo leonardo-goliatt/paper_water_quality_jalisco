@@ -52,6 +52,10 @@ Outputs: PNG and PDF figures, `figures_data.json` and English captions in `paper
 
 Objective: test which context layers buy transfer to a new water body, and where social vulnerability belongs. Layers: NASA POWER antecedent climate, CONAPO and INEGI social vulnerability, ERA5-Land soil and weather, MODIS NDVI, EVI and land surface temperature with ESA WorldCover land cover, pressure layers from REPDA, PTAR, SIH, HydroRIVERS, SEMARNAT, SoilGrids and VIIRS night lights, and OpenStreetMap infrastructure with SRTM terrain. Dynamic context and landscape improve transfer. Social and pressure variables as direct model inputs hurt ordering. Vulnerability performs in allocation and audit: with alpha 0.75, meaning 75% predicted risk and 25% vulnerability, capture in the high-vulnerability tercile rises from 0.387 to 0.483 at a 30% budget, with overall capture nearly unchanged.
 
+![Socio-environmental water-justice heat map for Jalisco](socioambiental/heat_map/jalisco_socioenvironmental_water_justice_heat_map.png)
+
+*Socio-environmental water-justice heat map for the five Jalisco water bodies. The continuous surface combines extrapolated fecal-contamination risk, exposed population, social vulnerability and monitoring deficit over a professional basemap. Hatching and the dashed contour mark composite uncertainty of at least 0.55, and station symbols identify the water bodies, with zooms for Laguna de Cajititlan and Laguna de Zapotlan. The surface is a sampling-prioritization hypothesis and must be read with its uncertainty.*
+
 ```bash
 pip install -r socioambiental/requirements.txt
 python3 socioambiental/run_all.py --list
