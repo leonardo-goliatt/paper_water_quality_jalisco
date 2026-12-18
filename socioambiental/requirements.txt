@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+requests
+rasterio
+shapely
+pyproj
+pyshp
+pillow
+scipy
