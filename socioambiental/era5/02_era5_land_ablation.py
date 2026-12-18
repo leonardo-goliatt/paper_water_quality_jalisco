@@ -31,7 +31,7 @@ def fetch(name, params):
     if path.exists() and path.stat().st_size > 1000:
         return json.loads(path.read_text()), path
     url = API + urllib.parse.urlencode(params)
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "jalisco-era5-research/1.0"})
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -41,8 +41,9 @@ def fetch(name, params):
             return doc, path
         except Exception as e:
             print("retry", name, attempt, repr(e), flush=True)
-            if attempt == 3: raise
-            time.sleep(10 * (attempt + 1))
+            if attempt == 7: raise
+            wait=60*(2**attempt) if "429" in str(e) else 15*(attempt+1)
+            print("waiting",wait,"seconds",flush=True); time.sleep(wait)
 
 def as_list(doc):
     return doc if isinstance(doc, list) else [doc]
@@ -54,9 +55,9 @@ def main():
     daily_by_coord, land_by_coord, grid_rows, cache_files = {}, {}, [], []
 
     # ERA5 diario: precipitacao, vento, ET0, temperatura (contraste)
-    for i in range(0, len(coords), 10):
-        batch = coords[i:i+10]
-        doc, path = fetch(f"era5_daily_batch{i//10}.json", {
+    for i in range(0, len(coords), 2):
+        batch = coords[i:i+2]
+        doc, path = fetch(f"era5_daily_pair{i//2}.json", {
             "latitude": ",".join(str(c[0]) for c in batch),
             "longitude": ",".join(str(c[1]) for c in batch),
             "start_date": START, "end_date": END,
@@ -69,7 +70,7 @@ def main():
             grid_rows.append({"lat": coord[0], "lon": coord[1], "source": "era5",
                               "grid_lat": item["latitude"], "grid_lon": item["longitude"],
                               "elevation_m": item.get("elevation")})
-        print("era5 daily batch", i//10, "ok", flush=True)
+        print("era5 daily pair", i//2, "ok", flush=True); time.sleep(3)
 
     # ERA5-Land horario em blocos de 5 coordenadas x 4 anos
     year_blocks = [(2008,2011),(2012,2015),(2016,2019),(2020,2024)]
