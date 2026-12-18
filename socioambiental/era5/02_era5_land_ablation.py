@@ -49,6 +49,8 @@ def as_list(doc):
     return doc if isinstance(doc, list) else [doc]
 
 def main():
+    if (BASE/"analytic_table_era5.csv").exists():
+        print("ERA5 analytic table already present; skipping download and rebuild. Delete it to force refresh."); return
     stations = pd.read_csv(ROOT / "stations_inventory.csv", dtype={"Clave": str})
     coords = sorted(set(zip(stations.latitud, stations.longitud)))
     print("coordenadas unicas", len(coords), flush=True)
