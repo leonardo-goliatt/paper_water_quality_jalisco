@@ -1,0 +1,476 @@
+                                                                                                                            COMISIÓN ESTATAL DEL AGUA DE JALISCO
+                                                                                                             DIRECCIÓN DE SANEAMIENTO Y OPERACIÓN DE PLANTAS DE TRATAMIENTO
+
+                                                                                                             INVENTARIO ESTATAL DE PLANTAS DE TRATAMIENTO DE AGUAS RESIDUALES
+
+
+                                                                                                                    latitud   latitud   latitud   longitud longitud   longitud                                                                                    Gasto de                             Gasto medio
+No.                 Municipio                        Localidad                            Nombre de Planta                                                                         region_hidrologica            cuenca_hidrologica      subcuenca_hidrologica                       Situacion
+                                                                                                                      gra       min       seg        gra     min        seg                                                                                      diseño (lps)                        de operación (lps)
+
+ 1    Acatic                    Acatic                                   ACATIC                                       20        46      35.80       102       55       49.10     Lerma - Santiago       R. Verde Grande               R. Tepatitlán                  30           EN OPERACIÓN              30
+
+ 2    Acatic                    Tierras Coloradas                        TIERRAS COLORADAS                            20        42      34.90       102       54        1.00     Lerma - Santiago       R. Verde Grande               R. Tepatitlán                   5           EN OPERACIÓN               5
+
+ 3    Acatlán de Juárez         San Pedro Valencia                       SAN PEDRO VALENCIA                           20        28       8.65       103       38       56.93     Lerma - Santiago       L. Chapala                    L. de San Marcos                2           EN OPERACIÓN               1
+
+ 4    Acatlán de Juárez         Villa de los Niños                       VILLA DE LOS NIÑOS                           20        24      25.07       103       32       42.63     Lerma - Santiago       L. Chapala                    L. de San Marcos                5           EN OPERACIÓN               5
+
+ 5    Amacueca                  Amacueca                                 AMACUECA                                     19        59      56.58       103       34       57.89     Lerma - Santiago       L. Chapala                    L. de Sayula                    7         FUERA DE OPERACIÓN           0
+
+ 6    Amacueca                  Tepec                                    TEPEC                                        19        58       57.7       103       37       49.25     Lerma - Santiago       L. Chapala                    L. de Sayula                    5           EN OPERACIÓN               4
+
+ 7    Amatitán                  Amatitán                                 AMATITÁN                                     20        50      58.46       103       43       29.11     Lerma - Santiago       R. Santiago - Guadalajara     R. Verde - P. Santa Rosa       30         FUERA DE OPERACIÓN           0
+
+ 8    Ameca                     Ameca                                    AMECA                                        20        33      27.99       104       4        46.43     Ameca                  R. Ameca - Atenguillo         R. Ameca - Pijinto             150          EN OPERACIÓN              150
+
+ 9    Ameca                     El Texcalame                             TEXCALAME                                    20        27      28.84       104       4        14.83     Ameca                  R. Ameca - Atenguillo         R. Ameca - Pijinto              2           EN OPERACIÓN               2
+
+10    Ameca                     La Coronilla                             LA CORONILLA                                 20        28      37.93       104       4         1.71     Ameca                  R. Ameca - Atenguillo         R. Ameca - Pijinto              1           EN OPERACIÓN               1
+
+11    Arandas                   Santiaguito (Santiaguito de Velázquez)   SANTIAGUITO DE VELAZQUEZ                     20        42      53.28       102       14       12.08     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                         4         FUERA DE OPERACIÓN           0
+
+12    Arandas                   Arandas                                  RINCONADA DE LOS VAZQUEZ                     20        43      17.16       102       22       58.88     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                         3         FUERA DE OPERACIÓN           0
+
+13    Arandas                   Arandas                                  ARANDAS                                      20        41       6.79       102       19       58.23     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                        170          EN OPERACIÓN              80
+
+14    Arandas                   Santa María del Valle                    SANTA MARIA DEL VALLE                        20        52      13.27       102       22       48.15     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                        10           EN OPERACIÓN               1
+
+15    Atemajac de Brizuela      Atemajac de Brizuela                     ATEMAJAC DE BRIZUELA                         20        9        1.90       103       43       39.10     Armeria - Coahuayana R. Armería                      R. Tuxcacuesco                 10         FUERA DE OPERACIÓN           0
+
+16    Atengo                    Atengo                                   ATENGO                                       20        15      53.15       104       14       13.77     Armeria - Coahuayana R. Armería                      R. Ayuquila                     3         FUERA DE OPERACIÓN           0
+
+17    Atenguillo                Los Volcanes                             LOS VOLCANES                                 20        19       9.10       104       32        5.50     Ameca                  R. Ameca - Atenguillo         R. Atenguillo                   3           EN OPERACIÓN               3
+
+18    Atenguillo                Ahuacatepec                              AHUACATEPEC                                  20        20      32.28       104       32        21       Ameca                  R. Ameca - Atenguillo         R. Atenguillo                   2           EN OPERACIÓN               3
+
+19    Atenguillo                San Antonio de los Macedo                SAN ANTONIO DE LOS MACEDO                    20        17      47.46       104       33       21.12     Ameca                  R. Ameca - Atenguillo         R. Atenguillo                   1           EN OPERACIÓN               1
+
+20    Atotonilco el Alto        Margaritas                               LAS MARGARITAS                               20        26      56.13       102       28        3.15     Lerma - Santiago       R. Lerma - Chapala            R. Angulo - R. Briseñas         3           EN OPERACIÓN               3
+
+21    Atotonilco el Alto        Atotonilco el Alto                       ATOTONILCO EL ALTO                           20        31      43.44       102       32       43.93     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                        70           EN OPERACIÓN              47
+
+22    Atotonilco el Alto        Atotonilco el Alto                       LAS COLONIAS                                 20        31        26        102       31        30.9     Lerma - Santiago       R. Santiago - Guadalajara     R. Zula                        20           EN OPERACIÓN              10
+
+23    Atoyac                    Atoyac                                   ATOYAC                                       20        0       36.46       103       31       43.76     Lerma - Santiago       L. Chapala                    L. de Sayula                   15           EN OPERACIÓN               4
+
+24    Atoyac                    Unión de Guadalupe                       UNION DE GUADALUPE                           19        54      42.79       103       27       44.22     Lerma - Santiago       L. Chapala                    L. de Sayula                    3         FUERA DE OPERACIÓN           0
+
+25    Atoyac                    Cuyacapan                                CUYACAPAN                                    19        57      38.60       103       31       42.31     Lerma - Santiago       L. Chapala                    L. de Sayula                    2           EN OPERACIÓN               2
+
+26    Autlán de Navarro         Autlán de Navarro                        RASTRO AUTLAN DE NAVARRO                     19        46      17.00       104       21       55.00     Armeria - Coahuayana R. Armería                      R. Ayuquila                     1         FUERA DE OPERACIÓN           0
+
+27    Autlán de Navarro         Ahuacapán                                AHUACAPAN                                    19        40      49.52       104       19       54.53     Armeria - Coahuayana R. Armería                      R. Ayuquila                     5         FUERA DE OPERACIÓN           0
+
+28    Ayutla                    Ayutla                                   AYUTLA                                       20        7       23.48       104       20       11.50     Armeria - Coahuayana R. Armería                      R. Ayuquila                    18           EN OPERACIÓN              16
+
+29    Bolaños                   Tuxpan de Bolaños                        TUXPAN DE BOLAÑOS                            21        52      22.20       104       1        17.80     Lerma - Santiago       R. Huaynamota                 R. Huichol                      5         FUERA DE OPERACIÓN           0
+
+30    Cabo Corrientes           El Tuito                                 EL TUITO                                     20        19      29.51       105       20       11.24     Huicicila              R. Cuale - Pitillal           R. Tecomala                    11           EN OPERACIÓN              13
+
+31    Cañadas de Obregón        Cañadas de Obregón                       CAÑADAS DE OBREGON                           21        9       46.90       102       41        1.70     Lerma - Santiago       R. Verde Grande               R. Verde Grande                 8         FUERA DE OPERACIÓN           0
+
+32    Cañadas de Obregón        La Cueva (Santa Rosalía de la Cueva)     LA CUEVA                                     21        14       .67        102       35       50.80     Lerma - Santiago       R. Verde Grande               R. San Miguel                   1         FUERA DE OPERACIÓN           0
+
+33    Casimiro Castillo         Lo Arado                                 LO ARADO                                     19        36      36.37       104       31       37.82     Costa de Jalisco       R. Chacala - Purificación     R. Purificación                 8         FUERA DE OPERACIÓN           0
+34   Casimiro Castillo               Tecomates                             TECOMATES-PIEDRA PESADA               19   33   34.03   104   28   55.41   Costa de Jalisco     R. Chacala - Purificación   R. Purificación                 7    FUERA DE OPERACIÓN   0
+
+35   Chapala                         Ajijic                                SAN ANTONIO TLAYACAPAN - AJIJIC       20   17   43.25   103   14   45.12   Lerma - Santiago     L. Chapala                  L. Chapala                     32      EN OPERACIÓN       31
+
+36   Chapala                         San Nicolás de Ibarra                 SAN NICOLAS DE IBARRA                 20   19   33.08   103   7    43.09   Lerma - Santiago     L. Chapala                  L. Chapala                      8      EN OPERACIÓN       11
+
+37   Chapala                         Santa Cruz de la Soledad              SANTA CRUZ DE LA SOLEDAD              20   18   53.70   103   9    52.66   Lerma - Santiago     L. Chapala                  L. Chapala                      4      EN OPERACIÓN       3
+
+38   Chapala                         Chapala                               CHAPALA                               20   17   25.77   103   11   2.05    Lerma - Santiago     L. Chapala                  L. Chapala                     80      EN OPERACIÓN       84
+
+39   Chiquilistlán                   Chiquilistlán                         CHIQUILISTLAN                         20   5    17.35   103   52   38.88   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                  9      EN OPERACIÓN       9
+
+40   Chiquilistlán                   Jalpa                                 JALPA                                 20   2    22.64   103   56   6.11    Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                  2    FUERA DE OPERACIÓN   0
+
+41   Cihuatlán                       Cuastecomate                          CUASTECOMATES                         19   13   45.67   104   43   44.64   Costa de Jalisco     R. Chacala - Purificación   R. Purificación                 1      EN OPERACIÓN       1.5
+
+42   Cihuatlán                       San Patricio (Melaque)                SAN PATRICIO MELAQUE                  19   15   24.08   104   41   38.27   Costa de Jalisco     R. Chacala - Purificación   R. Purificación                30      EN OPERACIÓN       24
+
+43   Cihuatlán                       Cihuatlán                             CIHUATLAN                             19   13   43.51   104   34   56.41   Costa de Jalisco     R. Chacala - Purificación   R. Purificación                35      EN OPERACIÓN       50
+
+44   Cocula                          Santa María                           SANTA MARIA                           20   24   25.07   103   50   58.27   Ameca                P. La Vega - Cocula         R. Cocula                       2    FUERA DE OPERACIÓN   0
+
+45   Concepción de Buenos Aires      Concepción de Buenos Aires            CONCEPCION DE BUENOS AIRES            19   59   52.70   103   15   49.20   Lerma - Santiago     L. Chapala                  L. de Sayula                    6      EN OPERACIÓN       6
+
+46   Cuautitlán de García Barragán   Cuautitlán de García Barragán         CUAUTITLAN DE GARCIA BARRAGAN         19   26   54.54   104   22   34.23   Costa de Jalisco     R. Chacala - Purificación   R. Chacala                     9     FUERA DE OPERACIÓN   0
+
+47   Cuautitlán de García Barragán   Tequesquitlán                         TEQUESQUITLAN                         19   23   11.00   104   31   8.00    Costa de Jalisco     R. Chacala - Purificación   R. Purificación                 3    FUERA DE OPERACIÓN   0
+
+48   Cuautitlán de García Barragán   Cuzalapa                              CUZALAPA                              19   26   54.54   104   22   34.23   Costa de Jalisco     R. Chacala - Purificación   R. Chacala                      5    FUERA DE OPERACIÓN   0
+
+49   Cuautitlán de García Barragán   Chacala                               CHACALA                               19   19   35.00   104   17   1.00    Costa de Jalisco     R. Chacala - Purificación   R. Chacala                      5    FUERA DE OPERACIÓN   0
+
+50   Cuautla                         Tierras Blancas                       TIERRAS BLANCAS                       20   14   36.69   104   28   6.01    Armeria - Coahuayana R. Armería                  R. Ayuquila                     1      EN OPERACIÓN       2
+
+51   Cuquío                          Teponahuasco                          TEPONAHUASCO                          20   54   32.02   103   2    3.50    Lerma - Santiago     R. Santiago - Guadalajara   R. Gigantes                     3    FUERA DE OPERACIÓN   0
+
+52   Cuquío                          San Juan del Monte                    SAN JUAN DEL MONTE                    20   54   32.04   103   7    17.92   Lerma - Santiago     R. Santiago - Guadalajara   R. Gigantes                     3    FUERA DE OPERACIÓN   0
+
+53   Cuquío                          Cuquío                                CUQUIO                                20   55   38.71   103   2    28.86   Lerma - Santiago     R. Santiago - Guadalajara   R. Gigantes                    13    FUERA DE OPERACIÓN   0
+
+54   Degollado                       Degollado                             DEGOLLADO                             20   26   23.14   102   8    13.99   Lerma - Santiago     R. Lerma - Chapala          R. Angulo - R. Briseñas        12      EN OPERACIÓN       1
+
+55   Ejutla                          La Labor                              LA LABOR                              19   55   49.00   104   0    39.62   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                  2    FUERA DE OPERACIÓN   0
+
+56   El Grullo                       El Grullo                             EL GRULLO                             19   47   22.31   104   12   20.81   Armeria - Coahuayana R. Armería                  R. Ayuquila                    60      EN OPERACIÓN       52
+
+57   El Salto                        El Salto                              EL SALTO                              20   30   22.00   103   11   6.00    Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           60      EN OPERACIÓN       60
+
+58   EL SALTO                        FRACCIONAMIENTO PARQUES DEL TRIUNFO   FRACCIONAMIENTO PARQUES DEL TRIUNFO   20   32   3.35    103   11   14.19   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           18      EN OPERACIÓN       7
+
+59   Encarnación de Díaz             Encarnación de Díaz                   ENCARNACION DE DIAZ                   21   31   59.04   102   15   18.10   Lerma - Santiago     R. Verde Grande             R. Encarnación                 100   FUERA DE OPERACIÓN   0
+
+60   Etzatlán                        Etzatlán                              ETZATLAN                              20   46   25.07   104   5    33.10   Lerma - Santiago     R. Santiago - Aguamilpa     L. Magdalena - L. Palo Verde   40      EN OPERACIÓN       36
+
+61   Gómez Farías                    San Andrés Ixtlán                     SAN ANDRÉS IXTLÁN                     19   48   44.80   103   28   49.60   Lerma - Santiago     L. Chapala                  L. de Zapotlan                 11      EN OPERACIÓN       10
+
+62   Gómez Farías                    San Sebastián del Sur                 SAN SEBASTIAN DEL SUR                 19   47   29.81   103   29   6.94    Lerma - Santiago     L. Chapala                  L. de Zapotlan                 25      EN OPERACIÓN       24
+
+63   Guadalajara                     Guadalajara                           PARQUE DE LA SOLIDARIDAD              20   38   57.79   103   16   17.06   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           60      EN OPERACIÓN       31
+
+64   Guadalajara                     Guadalajara                           ZOOLOGICO GDL                         20   44    .07    103   18   23.99   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           20      EN OPERACIÓN       20
+
+65   Guadalajara                     Guadalajara                           COUNTRY CLUB                          20   42   35.94   103   22   24.33   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           50      EN OPERACIÓN       50
+
+66   Huejúcar                        Huejúcar                              HUEJUCAR                              22   20   52.62   103   12   47.78   Lerma - Santiago     R. Bolaños                  R. Tepetongo                    8      EN OPERACIÓN       5
+
+67   Huejuquilla el Alto             Huejuquilla el Alto                   HUEJUQUILLA EL ALTO                   22   36   44.08   103   56   15.65   Lerma - Santiago     R. Huaynamota               R. Huejuquilla                  9    FUERA DE OPERACIÓN   0
+
+68   Huejuquilla el Alto             Tenzompa                              TENZOMPA                              22   22   44.00   103   55   37.00   Lerma - Santiago     R. Huaynamota               R. Atengo                       1    FUERA DE OPERACIÓN   0
+
+69   Ixtlahuacán de los Membrillos   Ixtlahuacán de los Membrillos         IXTLAHUACAN DE LOS MEMBRILLOS         20   21   16.00   103   10   44.00   Lerma - Santiago     L. Chapala                  L. Chapala                     16      EN OPERACIÓN       16
+
+70   Ixtlahuacán de los Membrillos   Atequiza                              ATEQUIZA                              20   24   32.25   103   7    58.00   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           45      EN OPERACIÓN       29
+
+71   Ixtlahuacán de los Membrillos   Ixtlahuacán de los Membrillos         RINCONADA LA LOMA                     20   27   20.54   103   13   6.45    Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           8     FUERA DE OPERACIÓN   0
+
+72   Ixtlahuacán de los Membrillos   Los Olivos                            LOS OLIVOS 2                          20   26   46.10   103   14   15.50   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde           25    FUERA DE OPERACIÓN   0
+73   Ixtlahuacán de los Membrillos   Ixtlahuacán de los Membrillos          LOS GIRASOLES                                20   25   54.40   103   11   51.10   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         8     FUERA DE OPERACIÓN   0
+
+74   Ixtlahuacán de los Membrillos   Ixtlahuacán de los Membrillos          REAL DEL LAGO/VARIAS LOCALIDADES             20   26   20.69   103   12   55.42   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         20       EN OPERACIÓN      5
+
+75   Ixtlahuacán de los Membrillos   Huerta Vieja                           FRACCIONAMIENTO LA HUERTA VIEJA              20   25   30.68   103   14   2.25    Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         10    FUERA DE OPERACIÓN   0
+
+76   Ixtlahuacán de los Membrillos   Ixtlahuacán de los Membrillos          FRACCIONAMIENTO VALLE DE LOS SABINOS         20   25   8.48    103   11   14.86   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         40    FUERA DE OPERACIÓN   0
+
+77   Ixtlahuacán de los Membrillos   Fraccionamiento Residencial la Loma    FRACCIONAMIENTO RESIDENCIAL LA LOMA          20   26   43.57   103   12   39.55   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         5     FUERA DE OPERACIÓN   0
+                                                                                                                         20   27   30.22   103   12    6.1
+78   Ixtlahuacán de los Membrillos   Capilla del refugio                    Capilla del refugio/RESIDENCIAL LA CAPILLA                                        Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         9        EN OPERACIÓN      6
+                                                                                                                         20   22   45.1    103   15   48.7
+79   Ixtlahuacán de los Membrillos   La Cañada                              LA CAÑADA                                                                         Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         2.5      EN OPERACIÓN      2
+
+80   Ixtlahuacán del Río             Palos Altos                            PALOS ALTOS                                  20   53   5.04    103   9    3.47    Lerma - Santiago   R. Santiago - Guadalajara    R. Gigantes                  3     FUERA DE OPERACIÓN   0
+
+81   Jalostotitlán                   Santa Ana de Guadalupe                 SANTA ANA DE GUADALUPE                       21   6    57.40   102   24   56.40   Lerma - Santiago   R. Verde Grande              R. San Miguel                5     FUERA DE OPERACIÓN   0
+
+82   Jalostotitlán                   Teocaltitán de Guadalupe               TEOCALTITAN DE GUADALUPE                     21   8    32.40   102   24   17.10   Lerma - Santiago   R. Verde Grande              R. San Miguel                3        EN OPERACIÓN      2
+
+83   Jalostotitlán                   Jalostotitlán                          JALOSTOTITLÁN                                21   10   34.98   102   28   19.02   Lerma - Santiago   R. Verde Grande              R. San Miguel                50       EN OPERACIÓN      40
+
+84   Jalostotitlán                   San Gaspar de los Reyes (San Gaspar)   SAN GASPAR DE LOS REYES                      21   17   28.00   102   30   7.00    Lerma - Santiago   R. Verde Grande              R. de Los Lagos              3        EN OPERACIÓN      3
+
+85   Jamay                           La Maltaraña (La Palmita)              MALTARAÑA                                    20   13   44.13   102   41   10.84   Lerma - Santiago   R. Lerma - Chapala           R. Briseñas - L. Chapala     2     FUERA DE OPERACIÓN   0
+
+86   Jamay                           San Miguel de la Paz                   SAN MIGUEL DE LA PAZ                         20   22   29.01   102   40   43.98   Lerma - Santiago   R. Santiago - Guadalajara    R. Zula                      10       EN OPERACIÓN      3
+
+87   Jamay                           Jamay                                  JAMAY                                        20   17   23.72   102   41   56.83   Lerma - Santiago   L. Chapala                   L. Chapala                   40       EN OPERACIÓN      41
+                                                                                                                                                                                                                                                                      5
+88   Jesús María                     Jesús María                            JESUS MARIA PONIENTE                         20   35   44.00   102   13   18.00   Lerma - Santiago   R. Lerma - Chapala           R. Angulo - R. Briseñas      5        EN OPERACIÓN
+
+89   Jesús María                     Ayo el Grande                          AYO EL GRANDE                                20   36   33.21   101   59   9.10    Lerma - Santiago   R. Lerma - Salamanca         R. Turbio - Manuel Doblado   1        EN OPERACIÓN      1
+
+90   Jesús María                     Allende (Josefino de Allende)          JOSEFINO DE ALLENDE                          20   42   38.43   102   4    28.57   Lerma - Santiago   R. Lerma - Salamanca         R. Turbio - Manuel Doblado   3        EN OPERACIÓN      3
+
+91   Jilotlán de los Dolores         Jilotlán de los Dolores                JILOTLAN DE LOS DOLORES                      19   22   20.90   103   0    52.78   Balsas             R. Tepalcatepec              R. San Jerónimo              3     FUERA DE OPERACIÓN   0
+
+92   Jilotlán de los Dolores         El Canchol                             EL CANCHOL                                   19   18    1      102   56    56     Balsas             R. Tepalcatepec              R. San Jerónimo              1     FUERA DE OPERACIÓN   0
+
+93   Jocotepec                       Jocotepec                              JOCOTEPEC                                    20   16   59.53   103   25   1.06    Lerma - Santiago   L. Chapala                   L. Chapala                   80       EN OPERACIÓN      71
+
+94   Jocotepec                       San Juan Cosalá                        SAN JUAN COSALA                              20   17   22.63   103   21   11.89   Lerma - Santiago   L. Chapala                   L. Chapala                   20       EN OPERACIÓN      21
+
+95   Jocotepec                       Chantepec (El Chante)                  EL CHANTE                                    20   17   37.01   103   23   19.48   Lerma - Santiago   L. Chapala                   L. Chapala                   9        EN OPERACIÓN      9
+
+96   Jocotepec                       San Pedro Tesistán                     SAN PEDRO TESISTAN                           20   13   37.41   103   24   39.62   Lerma - Santiago   L. Chapala                   L. Chapala                   3     FUERA DE OPERACIÓN   0
+
+97   Jocotepec                       Las Trojes                             LAS TROJES                                   20   20   17.54   103   19   55.72   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         2        EN OPERACIÓN      2
+
+98   Jocotepec                       Potrerillos                            POTRERILLOS                                  20   19   56.89   103   22   21.26   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         3        EN OPERACIÓN      3
+
+99   Jocotepec                       San Cristóbal Zapotitlán               SAN CRISTOBAL ZAPOTITLAN                     20   13   33.28   103   22   39.73   Lerma - Santiago   L. Chapala                   L. Chapala                   4        EN OPERACIÓN      4
+
+100 Juanacatlán                      Juanacatlán                            JUANACATLAN                                  20   30   53.38   103   10   20.19   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         40       EN OPERACIÓN      22
+
+101 Juanacatlán                      Ex-Hacienda de Zapotlanejo             EX-HACIENDA DE ZAPOTLANEJO                   20   27   26.80   103   9    39.98   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         2     FUERA DE OPERACIÓN   0
+
+102 Juanacatlán                      Juanacatlán                            FRACCIONAMIENTO ANDALUCIA                    20   33   49.80   103   8    35.22   Lerma - Santiago   R. Santiago - Guadalajara    R. Corona - R. Verde         20    FUERA DE OPERACIÓN   0
+
+103 La Barca                         La Barca                               LA BARCA                                     20   16   33.57   102   33   34.37   Lerma - Santiago   R. Lerma - Chapala           R. Angulo - R. Briseñas      80       EN OPERACIÓN      60
+
+104 La Huerta                        La Manzanilla                          LA MANZANILLA                                19   17   45.74   104   46   38.35   Costa de Jalisco   R. Chacala - Purificación    R. Purificación              8        EN OPERACIÓN      7
+
+105 La Huerta                        Pérula                                 PERULA                                       19   35    40     105   7    24.1    Costa de Jalisco   R. San Nicolás - Cuitzmala   R. San Nicolás               3        EN OPERACIÓN      2
+
+106 La Huerta                        San Mateo                              SAN MATEO                                    19   33   57.49   105   5    13.80   Costa de Jalisco   R. San Nicolás - Cuitzmala   R. San Nicolás               3     FUERA DE OPERACIÓN   0
+
+107 La Huerta                        Chamela                                CHAMELA                                      19   31   36.00   105   4    25.00   Costa de Jalisco   R. San Nicolás - Cuitzmala   R. San Nicolás               1        EN OPERACIÓN      1
+
+108 La Huerta                        La Huerta                              LA HUERTA                                    19   29   42.57   104   38   21.58   Costa de Jalisco   R. Chacala - Purificación    R. Purificación              12       EN OPERACIÓN      12
+
+109 La Huerta                        La Concepción (La Concha)              LA CONCEPCION                                19   30   35.30   104   33   37.20   Costa de Jalisco   R. Chacala - Purificación    R. Purificación              3        EN OPERACIÓN      3
+
+110 La Manzanilla de la Paz          La Manzanilla de la Paz                LA MANZANILLA DE LA PAZ                      20   0     .14    103   7     .33    Lerma - Santiago   L. Chapala                   L. Chapala                   8     FUERA DE OPERACIÓN   0
+
+111 Lagos de Moreno                  Lagos de Moreno                        EL TEPETATE                                  21   21    .46    101   52   5.68    Lerma - Santiago   R. Verde Grande              R. de Los Lagos              1     FUERA DE OPERACIÓN   0
+112 Lagos de Moreno           PI COLINAS DE LAGOS                         PI COLINAS DE LAGOS       21   23   40.8    101   53   14.29   Lerma - Santiago     R. Verde Grande             R. de Los Lagos                 40      EN OPERACIÓN        4
+
+113 Lagos de Moreno           Paso de Cuarenta (San Miguel de Cuarenta)   PASO DE CUARENTA          21   30   22.13   101   45   27.43   Lerma - Santiago     R. Verde Grande             R. de Los Lagos                10     FUERA DE OPERACIÓN    0
+
+114 Lagos de Moreno           Lagos de Moreno                             LAGOS DE MORENO           21   18   48.90   101   57   27.70   Lerma - Santiago     R. Verde Grande             R. de Los Lagos                285      EN OPERACIÓN       230
+
+115 Lagos de Moreno           TORRECILLAS                                 TORRECILLAS               21   22   55.13   101   56   58.8    Lerma - Santiago     R. Verde Grande             R. de Los Lagos                 10      EN OPERACIÓN        1
+
+116 Magdalena                 Magdalena                                   MAGDALENA                 20   53   57.30   103   59   48.70   Lerma - Santiago     R. Santiago - Aguamilpa     L. Magdalena - L. Palo Verde   25     FUERA DE OPERACIÓN    0
+
+117 Mascota                   Zacatongo                                   ZACATONGO 2               20   48   31.95   104   35   17.00   Ameca                R. Ameca - Atenguillo       R. Atenguillo                   1     FUERA DE OPERACIÓN    0
+
+118 Mascota                   Mascota                                     MASCOTA                   20   31   28.42   104   48    .44    Ameca                R. Ameca - Ixtapa           R. Mascota                      20      EN OPERACIÓN       20
+
+119 Mazamitla                 Mazamitla                                   MAZAMITLA                 19   55   21.64   103   1    57.95   Armeria - Coahuayana R. Coahuayana               R. Tuxpan                       40    FUERA DE OPERACIÓN    0
+
+120 Mazamitla                 Mazamitla                                   LAS MORADITAS             19   55   55.98   103   0    3.22    Armeria - Coahuayana R. Coahuayana               R. Tuxpan                       1     FUERA DE OPERACIÓN    0
+
+121 Mexticacán                Mexticacán                                  MEXTICACAN                21   15   23.69   102   46   18.77   Lerma - Santiago     R. Verde Grande             R. Verde Grande                 8       EN OPERACIÓN        5
+
+122 Mexticacán                Cañada de Islas                             CAÑADA DE ISLAS           21   14   12.07   102   50   33.27   Lerma - Santiago     R. Verde Grande             R. Verde Grande                 3       EN OPERACIÓN        1
+
+123 Mixtlán                   Mixtlán                                     MIXTLAN                   20   26   40.01   104   25   24.71   Ameca                R. Ameca - Atenguillo       R. Atenguillo                   3       EN OPERACIÓN        3
+
+124 Mixtlán                   La Laja                                     LA LAJA                   20   34   52.18   104   31   12.07   Ameca                R. Ameca - Atenguillo       R. Atenguillo                   2       EN OPERACIÓN        2
+
+125 Mixtlán                   Cuyutlán                                    CUYUTLAN                  20   31   47.09   104   30   50.22   Ameca                R. Ameca - Atenguillo       R. Atenguillo                   1       EN OPERACIÓN        1
+
+126 Ocotlán                   Ocotlán                                     OCOTLAN                   20   22   17.58   102   47   23.07   Lerma - Santiago     R. Santiago - Guadalajara   R. Zula                        300      EN OPERACIÓN       235
+
+127 Ojuelos de Jalisco        Chinampas                                   CHINAMPAS                 21   49   33.20   101   48   55.31   Lerma - Santiago     R. Verde Grande             R. Encarnación                  3     FUERA DE OPERACIÓN    0
+
+128 Poncitlán                 Poncitlán                                   PONCITLAN                 20   23   18.6    102   56   28.15   Lerma - Santiago     R. Santiago - Guadalajara   L. Chapala - R. Corona          65      EN OPERACIÓN       50
+
+129 Poncitlán                 Cuitzeo (La Estancia)                       CUITZEO                   20   21   0.93    102   47   7.23    Lerma - Santiago     R. Santiago - Guadalajara   L. Chapala - R. Corona         12       EN OPERACIÓN        3
+
+130 Poncitlán                 San Jacinto                                 SAN JACINTO               20   24   14.36   103   3    25.57   Lerma - Santiago     R. Santiago - Guadalajara   L. Chapala - R. Corona          3     FUERA DE OPERACIÓN    0
+
+131 Poncitlán                 San Juan Tecomatlán                         SAN JUAN TECOMATLAN       20   19   36.83   103   5    55.04   Lerma - Santiago     L. Chapala                  L. Chapala                      4     FUERA DE OPERACIÓN    0
+
+132 Poncitlán                 Mezcala                                     MEZCALA                   20   20   3.27    103   1    10.00   Lerma - Santiago     L. Chapala                  L. Chapala                      8     FUERA DE OPERACIÓN    0
+
+133 Poncitlán                 San Pedro Itzicán                           SAN PEDRO ITZICAN         20   18   56.32   102   56   57.14   Lerma - Santiago     L. Chapala                  L. Chapala                      6       EN OPERACIÓN        4
+
+134 Puerto Vallarta           Mismaloya                                   MISMALOYA                 20   31   50.61   105   17    .68    Huicicila            R. Cuale - Pitillal         R. Tecomala                     21      EN OPERACIÓN        2
+
+135 Puerto Vallarta           Boca de Tomatlán                            BOCA DE TOMATLAN          20   31   10.04   105   18   54.44   Huicicila            R. Cuale - Pitillal         R. Tecomala                     4       EN OPERACIÓN        5
+
+136 Puerto Vallarta           Las Palmas de Arriba                        LAS PALMAS NORTE          20   49   38.03   105   5    51.89   Ameca                R. Ameca - Ixtapa           R. Ameca - Ixtapa               3     FUERA DE OPERACIÓN    0
+
+137 Puerto Vallarta           Las Palmas de Arriba                        LAS PALMAS ORIENTE        20   48   51.84   105   5    48.87   Ameca                R. Ameca - Ixtapa           R. Ameca - Ixtapa               5     FUERA DE OPERACIÓN    0
+
+138 Puerto Vallarta           Las Palmas de Arriba                        LAS PALMAS PONIENTE       20   49   23.03   105   6    37.04   Ameca                R. Ameca - Ixtapa           R. Ameca - Ixtapa               3     FUERA DE OPERACIÓN    0
+
+139 Puerto Vallarta           Puerto Vallarta                             PUERTO VALLARTA 2         20   42   26.80   105   14   10.40   Huicicila            R. Cuale - Pitillal         R. Cuale                       1125     EN OPERACIÓN       950
+
+140 Puerto Vallarta           Puerto Vallarta                             PUERTO VALLARTA 1         20   40   58.32   105   13   37.30   Huicicila            R. Cuale - Pitillal         R. Cuale                       120      EN OPERACIÓN       50
+
+141 Puerto Vallarta           Ecoterra                                    ECOTERRA                  20   45   10.41   105   9    58.61   Huicicila            R. Cuale - Pitillal         R. Cuale                        37      EN OPERACIÓN       20
+
+142 Quitupan                  Quitupan                                    QUITUPAN                  19   55   23.58   102   51   54.24   Balsas               R. Tepalcatepec             R. Quitupan                     5     FUERA DE OPERACIÓN    0
+
+143 San Diego de Alejandría   San Diego de Alejandría                     SAN DIEGO DE ALEJANDRIA   21   0    26.70   101   58   58.10   Lerma - Santiago     R. Lerma - Salamanca        R. Turbio - P. Palote           7       EN OPERACIÓN        7
+
+144 San Diego de Alejandría   San Diego de Alejandría                     LOS PÉREZ                 20   59    59     101   59    31     Lerma - Santiago     R. Lerma - Salamanca        R. Turbio - P. Palote          1.5      EN OPERACIÓN        2
+
+145 San Gabriel               San Gabriel                                 SAN GABRIEL               19   44   39.34   103   46   38.93   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                  14      EN OPERACIÓN       11
+
+146 San Ignacio Cerro Gordo   San Ignacio Cerro Gordo                     SAN IGNACIO CERRO GORDO   20   44   3.25    102   31   31.85   Lerma - Santiago     R. Verde Grande             R. del Valle                   25       EN OPERACIÓN       23
+
+147 San Juan de los Lagos     San Juan de los Lagos                       SAN JUAN DE LOS LAGOS     21   15   24.03   102   20   56.88   Lerma - Santiago     R. Verde Grande             R. de Los Lagos                200      EN OPERACIÓN       103
+
+148 San Juanito de Escobedo   San Juanito de Escobedo                     SAN JUANITO DE ESCOBEDO   20   48   14.84   104   0    24.28   Lerma - Santiago     R. Santiago - Aguamilpa     L. Magdalena - L. Palo Verde   12     FUERA DE OPERACIÓN    0
+
+149 San Julián                San Julián                                  SAN JULIAN                21   2    5.90    102   11   8.20    Lerma - Santiago     R. Verde Grande             R. de Los Lagos                 20    FUERA DE OPERACIÓN    0
+
+150 San Martín de Bolaños     San Martín de Bolaños                       SAN MARTIN DE BOLAÑOS     21   40   50.11   103   48   39.40   Lerma - Santiago     R. Bolaños                  R. Bolaños Bajo                 6     FUERA DE OPERACIÓN    0
+151 San Martín Hidalgo           San Martín Hidalgo                     SAN MARTIN DE HIDALGO         20   26   27.67   103   55   37.12   Ameca                P. La Vega - Cocula         R. Cocula                     16    FUERA DE OPERACIÓN    0
+
+152 San Martín Hidalgo           San jerónimo                           SAN JERÓNIMO                  20   24   16.38   103   59   13.5    Ameca                P. La Vega - Cocula         R. Cocula                     1        EN OPERACIÓN       1
+
+153 San Miguel el Alto           Belem                                  BELEM                         21   0    29.40   102   17   38.00   Lerma - Santiago     R. Verde Grande             R. San Miguel                 1        EN OPERACIÓN       1
+
+154 San Miguel el Alto           San Miguel el Alto                     SAN MIGUEL EL ALTO            21   2    36.80   102   24   38.30   Lerma - Santiago     R. Verde Grande             R. San Miguel                 60       EN OPERACIÓN       60
+
+155 San Miguel el Alto           Mirandillas                            MIRANDILLAS                   20   56   22.50   102   32   49.60   Lerma - Santiago     R. Verde Grande             R. del Valle                  2        EN OPERACIÓN       2
+
+156 San Miguel el Alto           San José de los Reynoso                SAN JOSE DE LOS REYNOSO       21   4    34.40   102   17   34.40   Lerma - Santiago     R. Verde Grande             R. San Miguel                 2        EN OPERACIÓN       2
+
+157 San Sebastián del Oeste      San Sebastián del Oeste                SAN SEBASTIAN DEL OESTE       20   46   1.41    104   51   49.94   Ameca                R. Ameca - Ixtapa           R. Ameca - Ixtapa             2     FUERA DE OPERACIÓN    0
+
+158 Santa María de los Ángeles   Santa María de los Ángeles             SANTA MARIA DE LOS ANGELES    22   10   16.10   103   13   43.30   Lerma - Santiago     R. Bolaños                  R. Colotlán                   3        EN OPERACIÓN       3
+
+159 Santa María del Oro          Santa María del Oro                    SANTA MARIA DEL ORO           19   34   13.61   102   54   30.69   Balsas               R. Tepalcatepec             R. Alto Tepalcatepec          5     FUERA DE OPERACIÓN    0
+                                                                                                                                                                                                                                  EN OPERACIÓN
+160 Tala                         Tala                                   TALA                          20   39   42.19   103   44   40.04   Ameca                P. La Vega - Cocula         R. Salado                     80                          29
+
+161 Talpa de Allende             Talpa de Allende                       Talpa de Allende              20   24   2.92    104   50   3.72    Ameca                R. Ameca - Ixtapa           R. Talpa                      34    FUERA DE OPERACIÓN    0
+
+162 Tapalpa                      Juanacatlán                            JUANACATLAN 2 MPIO. TAPALPA   20   2    20.93   103   41   32.65   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                12       EN OPERACIÓN       9
+
+163 Tapalpa                      Tapalpa                                TAPALPA                       19   55   40.50   103   45   13.70   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                25       EN OPERACIÓN       20
+
+164 Tenamaxtlán                  Juanacatlán                            JUANACATLAN (TENAMAXTLAN)     20   11   43.2    104   10   18.4    Armeria - Coahuayana R. Armería                  R. Ayuquila                   2        EN OPERACIÓN       3
+
+165 Tenamaxtlán                  La Florida                             LA FLORIDA                    20   12   1.00    104   7    11.00   Armeria - Coahuayana R. Armería                  R. Tuxcacuesco                1        EN OPERACIÓN       1
+
+166 Tenamaxtlán                  Tenamaxtlán                            TENAMAXTLAN                   20   11   43.20   104   10   18.40   Armeria - Coahuayana R. Armería                  R. Ayuquila                   10       EN OPERACIÓN       10
+
+167 Tenamaxtlán                  Colotitlán                             COLOTITLAN                    20   5    16.29   104   9    15.14   Armeria - Coahuayana R. Armería                  R. Ayuquila                   2        EN OPERACIÓN       2
+
+168 Teocaltiche                  Teocaltiche                            TEOCALTICHE                   21   24   25.00   102   34    .97    Lerma - Santiago     R. Verde Grande             R. Teocaltiche                80    FUERA DE OPERACIÓN    0
+
+169 Teocaltiche                  Belén del Refugio                      BELEN DEL REFUGIO             21   31    .00    102   26   23.93                      0 R. Verde Grande             R. Aguascalientes             7     FUERA DE OPERACIÓN    0
+
+170 Teocaltiche                  Mechoacanejo                           MECHOACANEJO                  21   31   44.87   102   36    .72    Lerma - Santiago     R. Verde Grande             R. Teocaltiche                8     FUERA DE OPERACIÓN    0
+
+171 Tepatitlán de Morelos        Tepatitlán de Morelos                  TEPATITLÁN DE MORELOS         20   47   16.11   102   47   22.05   Lerma - Santiago     R. Verde Grande             R. Tepatitlán                200       EN OPERACIÓN      150
+
+172 Tepatitlán de Morelos        Capilla de Guadalupe                   CAPILLA DE GUADALUPE          20   50   2.61    102   34   57.92   Lerma - Santiago     R. Verde Grande             R. del Valle                 30        EN OPERACIÓN       22
+
+173 Tepatitlán de Morelos        Tepatitlán de Morelos                  RASTRO / CEINJURE             20   47   13.10   102   43   48.72   Lerma - Santiago     R. Verde Grande             R. Tepatitlán                 2        EN OPERACIÓN       5
+
+174 Tepatitlán de Morelos        Tepatitlán de Morelos                  EL POCHOTE                    20   48   38.17   102   48   36.36   Lerma - Santiago     R. Verde Grande             R. Tepatitlán                 7        EN OPERACIÓN       5
+
+175 Tequila                      Tequila                                TEQUILA                       20   54   8.19    103   49   46.96   Lerma - Santiago     R. Santiago - Guadalajara   P. Santa Rosa - R. Bolaños    75       EN OPERACIÓN       13
+
+176 Teuchitlán                   Teuchitlán                             TEUCHITLAN                    20   40   30.89   103   50   12.90   Ameca                P. La Vega - Cocula         R. Salado                     20    FUERA DE OPERACIÓN    0
+
+177 Tizapán el Alto              Tizapán el Alto                        TIZAPAN EL ALTO               20   9    48.49   103   2    14.62   Lerma - Santiago     L. Chapala                  L. Chapala                    50       EN OPERACIÓN       54
+
+178 Tizapán el Alto              Villa Emiliano Zapata (Ejido Modelo)   VILLA EMILIANO ZAPATA         20   10   9.89    102   59   45.62   Lerma - Santiago     L. Chapala                  L. Chapala                    6        EN OPERACIÓN       11
+
+179 Tlajomulco de Zúñiga         San Juan Evangelista (San Juan)        SAN JUAN EVANGELISTA          20   24   20.00   103   18   47.30   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde         12        EN OPERACIÓN       10
+
+180 Tlajomulco de Zúñiga         Santa Cruz de las Flores               SANTA CRUZ DE LAS FLORES      20   28   50.00   103   30   10.00   Lerma - Santiago     L. Chapala                  L. de San Marcos             100       EN OPERACIÓN      100
+
+181 Tlajomulco de Zúñiga         Tlajomulco de Zúñiga                   TLAJOMULCO DE ZUÑIGA          20   25   22.38   103   22   43.42   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde         180       EN OPERACIÓN      180
+
+182 Tlajomulco de Zúñiga         Cajititlán                             CAJITITLAN                    20   26   10.88   103   18   49.18   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde          32       EN OPERACIÓN       20
+
+183 Tlajomulco de Zúñiga         Cajititlán                             FRACCIONAMIENTO ARVENTO       20   26   30.06   103   18   19.54   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde          65       EN OPERACIÓN       65
+
+184 Tlajomulco de Zúñiga         Palomar                                PALOMAR                       20   35   30.95   103   26   30.17   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde          8        EN OPERACIÓN       8
+
+185 Tlajomulco de Zúñiga         Santa Anita [Club de Golf]             CLUB DE GOLF SANTA ANITA      20   33   32.56   103   27   51.14   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde         10        EN OPERACIÓN       10
+
+186 Tlajomulco de Zúñiga         La Alameda                             EL AHOGADO                    20   30   27.22   103   15   23.25   Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde         3250      EN OPERACIÓN      2,674
+
+187 Tlajomulco de Zúñiga         Tlajomulco de Zúñiga                   FRACCIONAMIENTO LOS AGAVES    20   28   30.88   103   16   2.04    Lerma - Santiago     R. Santiago - Guadalajara   R. Corona - R. Verde         10     FUERA DE OPERACIÓN    0
+
+188 Tolimán                      Puerta del Petacal (El Petacal)        EL PETACAL                    19   36   50.08   103   51   47.33   Armeria - Coahuayana R. Armería                  R. Armería                    1     FUERA DE OPERACIÓN    0
+
+189 Tolimán                      Cópala                                 COPALA                        19   36   26.91   103   47   35.19   Armeria - Coahuayana R. Armería                  R. Armería                    4     FUERA DE OPERACIÓN    0
+190 Tomatlán                      El Tule                                  EL TULE                               20   1    30.88   105   14   54.07   Costa de Jalisco     R. Tomatlán - Tecuán         R. Tomatlán                 4     FUERA DE OPERACIÓN    0
+
+191 Tomatlán                      José María Morelos                       JOSE MARIA MORELOS                    19   39   57.42   105   10   40.95   Costa de Jalisco     R. San Nicolás - Cuitzmala   R. San Nicolás              4     FUERA DE OPERACIÓN    0
+
+192 Tomatlán                      Lázaro Cárdenas (La Nancy)               LAZARO CARDENAS                       19   49   55.53   105   9    33.80   Costa de Jalisco     R. Tomatlán - Tecuán         R. Tomatlán                 4     FUERA DE OPERACIÓN    0
+
+193 Tomatlán                      La Cruz de Loreto                        LA CRUZ DE LORETO                     20   0    19.07   105   27   41.14   Costa de Jalisco     R. Tomatlán - Tecuán         R. Mismaloya                4     FUERA DE OPERACIÓN    0
+
+194 Tomatlán                      José María Pino Suárez (Nuevo Nahuapa)   JOSE MARIA PINO SUAREZ                19   56   18.40   105   19   54.76   Costa de Jalisco     R. Tomatlán - Tecuán         R. Tomatlán                 5     FUERA DE OPERACIÓN    0
+
+195 Tomatlán                      Tomatlán                                 TOMATLAN                              19   55   56.56   105   15   39.46   Costa de Jalisco     R. Tomatlán - Tecuán         R. Tomatlán                 31    FUERA DE OPERACIÓN    0
+
+196 Tomatlán                      El Portezuelo                            EL PORTEZUELO                         20   1    44.00   105   28   32.00   Costa de Jalisco     R. Tomatlán - Tecuán         R. Mismaloya                1     FUERA DE OPERACIÓN    0
+
+197 Tomatlán                      Campo Acosta                             CAMPO ACOSTA                          19   46   3.62    105   15   45.21   Costa de Jalisco     R. Tomatlán - Tecuán         R. Tomatlán                 5     FUERA DE OPERACIÓN    0
+
+198 Tonalá                        El Vado                                  FRACCIONAMIENTO COLINAS DE TONALA     20   37   5.39    103   12   12.28   Lerma - Santiago     R. Santiago - Guadalajara    R. Corona - R. Verde        52      EN OPERACIÓN        10
+
+199 Tonalá                        Tonalá                                   FRACCIONAMIENTO URBI                  20   40    .31    103   12   25.70   Lerma - Santiago     R. Santiago - Guadalajara    R. Corona - R. Verde        10      EN OPERACIÓN        10
+
+200 Tonalá                        Coyula                                   FRACCIONAMIENTO MISIÓN DE ACUEDUCTO   20   39   21.04   103   12   18.33   Lerma - Santiago     R. Santiago - Guadalajara    R. Corona - R. Verde        22      EN OPERACIÓN        15
+
+201 Tonaya                        Tonaya                                   TONAYA                                19   46   19.15   103   59   17.06   Armeria - Coahuayana R. Armería                   R. Tuxcacuesco              8     FUERA DE OPERACIÓN    0
+
+202 Totatiche                     Temastián (La Cantera)                   TEMASTIAN                             21   59   28.80   103   31   32.90   Lerma - Santiago     R. Bolaños                   R. Bolaños Alto             5     FUERA DE OPERACIÓN    0
+
+203 Tototlán                      Tototlán                                 TOTOTLÁN                              20   31   54.43   102   46   25.63   Lerma - Santiago     R. Santiago - Guadalajara    R. Zula                     26      EN OPERACIÓN        41
+
+204 Tuxcacuesco                   Tuxcacuesco                              TUXCACUESCO                           19   41   37.00   103   58   46.43   Armeria - Coahuayana R. Armería                   R. Tuxcacuesco              3     FUERA DE OPERACIÓN    0
+
+205 Tuxcueca                      El Tepeguaje                             EL TEPEGUAJE                          20   10   10.00   103   12   40.00   Lerma - Santiago     L. Chapala                   L. Chapala                  2       EN OPERACIÓN        2
+
+206 Tuxcueca                      Tuxcueca                                 TUXCUECA                              20   9    33.71   103   11   11.86   Lerma - Santiago     L. Chapala                   L. Chapala                  12      EN OPERACIÓN        9
+
+207 Tuxcueca                      San Luis Soyatlán                        SAN LUIS SOYATLAN                     20   11   49.57   103   18   11.26   Lerma - Santiago     L. Chapala                   L. Chapala                  24      EN OPERACIÓN        16
+
+208 Unión de Tula                 Unión de Tula                            UNION DE TULA                         19   58   33.87   104   15   54.70   Armeria - Coahuayana R. Armería                   R. Ayuquila                18       EN OPERACIÓN        22
+
+209 Valle de Guadalupe            Valle de Guadalupe                       VALLE DE GUADALUPE                    21   1    12.64   102   36   47.40   Lerma - Santiago     R. Verde Grande              R. del Valle               18       EN OPERACIÓN        18
+
+210 Valle de Juárez               Valle de Juárez                          VALLE DE JUAREZ                       19   56   10.14   102   56   11.91   Balsas               R. Tepalcatepec              R. Quitupan                 10      EN OPERACIÓN        12
+
+211 Villa Corona                  Villa Corona                             VILLA CORONA                          20   24   31.09   103   39   32.05   Lerma - Santiago     L. Chapala                   L. de San Marcos           12       EN OPERACIÓN        10
+
+212 Villa Guerrero                Villa Guerrero                           VILLA GUERRERO                        21   59   48.24   103   35   58.96   Lerma - Santiago     R. Bolaños                   R. Bolaños Alto             5     FUERA DE OPERACIÓN    0
+
+213 Villa Hidalgo                 Villa Hidalgo                            VILLA HIDALGO                         21   39   40.69   102   34   28.59   Lerma - Santiago     R. Verde Grande              R. Aguascalientes           60      EN OPERACIÓN        52
+
+214 Villa Hidalgo                 Tepusco                                  TEPUSCO                               21   36   12.44   102   36   7.51    Lerma - Santiago     R. Verde Grande              R. Teocaltiche              3       EN OPERACIÓN        3
+
+215 Villa Hidalgo                 Los Mimbres                              LOS MIMBRES                           21   36   10.00   102   34   52.00   Lerma - Santiago     R. Verde Grande              R. Teocaltiche              1       EN OPERACIÓN        1
+
+216 Yahualica de González Gallo   Yahualica de González Gallo              YAHUALICA DE GONZALEZ GALLO           21   9    7.27    102   52   43.30   Lerma - Santiago     R. Verde Grande              R. Verde Grande            45       EN OPERACIÓN        21
+
+217 Zacoalco de Torres            General Andrés Figueroa                  GENERAL ANDRÉS FIGUEROA               20   18   19.2    103   36   26.4    Lerma - Santiago     L. Chapala                   L. San Marcos               6     FUERA DE OPERACIÓN    0
+
+218 Zapopan                       Zapopan                                  RASTRO ZAPOPAN                        20   44   54.15   103   22   54.14   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    5       EN OPERACIÓN        5
+
+219 Zapopan                       Nextipac                                 NEXTIPAC 1                            20   46   17.29   103   31   43.37   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    8       EN OPERACIÓN        7
+
+220 Zapopan                       Río Blanco                               RIO BLANCO                            20   46   25.43   103   25   52.07   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa   150      EN OPERACIÓN       150
+
+221 Zapopan                       San Esteban (San Miguel Tateposco)       SAN MIGUEL TATEPOSCO                  20   48   30.04   103   22   20.66   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    1       EN OPERACIÓN        1
+
+222 Zapopan                       Zapopan                                  CIUDAD BUGAMBILIAS                    20   36   16.29   103   26   11.95   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa   30       EN OPERACIÓN        30
+
+223 Zapopan                       Zapopan                                  CLUB DE GOLF LAS CAÑADAS              20   47   4.90    103   21   35.27   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    10      EN OPERACIÓN        10
+
+224 Zapopan                       Zapopan                                  VIRREYES                              20   41   51.98   103   26   14.05   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    20      EN OPERACIÓN        20
+
+225 Zapopan                       Zapopan                                  AGUA PRIETA                           20   46   7.72    103   20   6.23    Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa   8500     EN OPERACIÓN       4,632
+
+226 Zapopan                       La Venta del Astillero                   LA VENTA DEL ASTILLERO                20   43   1.40    103   34   9.70    Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa   29     FUERA DE OPERACIÓN    0
+
+227 Zapopan                       PARQUE METROPOLITANO                     PARQUE METROPOLITANO                  20   40   47.96   103   26   28.66   Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa   20       EN OPERACIÓN        20
+
+228 Zapopan                       PREPARATORIA                             PREPARATORIA/COPALA/COPALITA          20   50   17.35   103   27    6.9    Lerma - Santiago     R. Santiago - Guadalajara    R. Verde - P. Santa Rosa    1       EN OPERACIÓN        1
+ 229 Zapotlán el Grande    Ciudad Guzmán                                 CIUDAD GUZMAN 1                19   43   3.28    103   28   21.75   Lerma - Santiago   L. Chapala                  L. de Zapotlan   50      EN OPERACIÓN       60
+
+ 230 Zapotlán el Grande    Ciudad Guzmán                                 CIUDAD GUZMAN 2                19   42   51.88   103   28   59.14   Lerma - Santiago   L. Chapala                  L. de Zapotlan   150     EN OPERACIÓN       110
+
+ 231 Zapotlanejo           Matatlán                                      MATATLAN                       20   42   10.13   103   8    20.13   Lerma - Santiago   R. Santiago - Guadalajara   R. Calderón       3    FUERA DE OPERACIÓN    0
+
+ 232 Zapotlanejo           Zapotlanejo                                   ZAPOTLANEJO                    20   37   27.97   103   5    39.38   Lerma - Santiago   R. Santiago - Guadalajara   R. La Laja       73    FUERA DE OPERACIÓN    0
+
+ 233 Zapotlanejo           San Joaquín Zorrillos                         SAN JOAQUIN DE LOS ZORRILLOS   20   37   33.68   103   1    32.17   Lerma - Santiago   R. Santiago - Guadalajara   R. La Laja       3       EN OPERACIÓN        3
+
+ 234 Zapotlanejo           San José de las Flores (Gallinas de Arriba)   SAN JOSE DE LAS FLORES         20   39   21.20   102   57   43.50   Lerma - Santiago   R. Santiago - Guadalajara   R. Calderón      2       EN OPERACIÓN       3
+
+ 235 Zapotlanejo           La Laja                                       PUEBLOS DE LA BARRANCA         20   35   27.54   103   8    19.33   Lerma - Santiago   R. Santiago - Guadalajara   R. La Laja       45      EN OPERACIÓN       24
+
+Actualización JULIO 2026
+

@@ -1,12 +1,12 @@
 # Jalisco: infrastructure, access, and terrain
 
-Generated at 2026-12-18T16:20:16.565868+00:00.
+Generated at 2026-12-18T20:26:20.519639+00:00.
 
 ## Coverage
 
 - 50 unique coordinates and 55 station labels (aliases share a row).
 - OSM via Overpass, endpoint pool: https://overpass-api.de/api/interpreter, https://lz4.overpass-api.de/api/interpreter, https://z.overpass-api.de/api/interpreter, https://overpass.private.coffee/api/interpreter, https://overpass.kumi.systems/api/interpreter, https://overpass.openstreetmap.fr/api/interpreter; the final run read the raw cache.
-- Returned OSM database timestamp: 2026-07-24T11:04:51Z, 2026-12-18T15:52:50Z, 2026-12-18T15:53:51Z, 2026-12-18T15:54:51Z, 2026-12-18T15:55:50Z, 2026-12-18T15:56:50Z, 2026-12-18T15:57:50Z, 2026-12-18T15:58:51Z, 2026-12-18T15:59:50Z, 2026-12-18T16:00:49Z, 2026-12-18T16:01:49Z, 2026-12-18T16:02:50Z, 2026-12-18T16:04:47Z, 2026-12-18T16:05:48Z, 2026-12-18T16:06:51Z, 2026-12-18T16:07:51Z, 2026-12-18T16:10:48Z, 2026-12-18T16:11:51Z.
+- Returned OSM database timestamp: 2026-12-18T19:52:33Z, 2026-12-18T19:53:34Z, 2026-12-18T19:55:35Z, 2026-12-18T19:57:36Z, 2026-12-18T20:00:38Z, 2026-12-18T20:01:43Z, 2026-12-18T20:02:48Z, 2026-12-18T20:03:49Z, 2026-12-18T20:04:51Z, 2026-12-18T20:05:51Z, 2026-12-18T20:07:51Z, 2026-12-18T20:08:50Z, 2026-12-18T20:09:49Z, 2026-12-18T20:11:51Z, 2026-12-18T20:12:50Z, 2026-12-18T20:13:49Z, 2026-12-18T20:14:55Z, 2026-12-18T20:15:58Z, 2026-12-18T20:17:02Z, 2026-12-18T20:18:05Z, 2026-12-18T20:19:04Z, 2026-12-18T20:20:06Z, 2026-12-18T20:21:06Z, 2026-12-18T20:22:05Z, 2026-12-18T20:23:06Z, 2026-12-18T20:24:06Z.
 - Terrain: SRTM 30 m via OpenTopoData (`srtm30m`), a 250-1000 m grid, and a 30/90 m cross for slope and aspect.
 
 ## OSM categories: stations with a feature inside the search radius
