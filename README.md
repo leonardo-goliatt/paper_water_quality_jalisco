@@ -1,151 +1,139 @@
-# Sensores virtuais para contaminação microbiológica da água
-## Transferibilidade espacial, incerteza e priorização laboratorial — Jalisco, México
+# Where to sample first? Low-cost probe nowcasting and equity-aware allocation for fecal contamination monitoring in Jalisco, Mexico
 
-Repositório de pesquisa retrospectiva, concebido para fundamentar o primeiro artigo do projeto de qualidade da água com a UFCAT. Implementa e compara sensores virtuais baseados em variáveis potencialmente mensuráveis em campo.
+Research repository for a retrospective study of fecal contamination nowcasting with a low-cost multiparameter probe, antecedent hydroclimatic and landscape context, and vulnerability-weighted allocation of a fixed laboratory budget across five water bodies in Jalisco, Mexico: Laguna de Cajititlan, Laguna de Zapotlan, Rio Santiago, Rio Verde and Rio Zula-Lerma.
 
-**Não é um sistema de potabilidade, alerta em tempo real ou autorização para substituir testes laboratoriais.** Os arquivos originais não comprovam medições feitas com sensores de baixo custo; o custo e a validade física dos sensores devem ser investigados na futura etapa brasileira. As hipóteses foram desenvolvidas após o piloto inicial, portanto este estudo é exploratório.
+The central question: with a short laboratory budget, where should sampling happen first to detect fecal contamination without leaving vulnerable communities invisible?
 
-## 1. Instalação e execução
+This is a research prototype. It supports sampling prioritization and triage. Laboratory confirmation remains required for regulatory and public-health decisions.
 
-Python 3.12 (ambiente utilizado nos experimentos: Python 3.12.16). No Linux/macOS:
+## Data
+
+- 3,981 environmental records, 50 unique station coordinates, 2009 to 2024, collected in same-date campaigns: 890 water-body and date combinations.
+- Target: fecal coliforms above 10,000 MPN/100 mL, with sensitivity at 1,000 MPN/100 mL and log10 concentration.
+- Prevalence above 10,000 separates regimes: Cajititlan 17.8%, Zapotlan 16.6%, Rio Verde 26.4%, Rio Zula-Lerma 73.6%, Rio Santiago 77.1%.
+- Reference dataset: Camarena-Orozco et al. 2024, Limnological data from Jalisco (Mexico) main eastern basins, Zenodo, https://doi.org/10.5281/zenodo.13731121. The exact version and license of the working files extending to 2024 are still to confirm before publication.
+- Raw files live in `data/raw/`: `caji_amb_tidy.csv`, `caji_fito_tidy.csv`, `zapo_amb_tidy.csv`, `verde_amb_tidy.csv`, `lerma_amb_tidy.csv`, `santi_amb_tidy.csv`, `sitios.csv`, `unidades.csv`.
+
+## Experiment 1: core5 probe nowcasting
+
+Objective: test whether five cheap probe variables, temperature, pH, dissolved oxygen, electrical conductivity and turbidity, order fecal exceedance in a new water body and in a new water body in the future. Rio Verde leaves the primary analysis because turbidity is absent there. Primary base: 3,169 complete cases, 4 water bodies, 44 stations. Ablations on the same cases: core4 without dissolved oxygen, core4, and core5. Validation covers random, station-out, campaign-out, temporal, leave-one-body-out and leave-one-body-out in the future. Campaigns stay whole in local recalibration to avoid leaking the hydrological state of the same date.
 
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+python3 run_experiments.py --data-dir data/raw --out-dir results --config configs/article.json
+python3 validate_results.py --results results
 ```
 
-Windows (PowerShell):
+Expected first line: `Eligible cases: 3169, bodies: 4, stations: 44`. Outputs land in `results/` with tables, JSON summaries and validation checks. A smoke run uses `configs/smoke.json` and a separate output directory.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+## Experiment 2: cheap sensor subsets
 
-Copie os arquivos fornecidos para `data/raw/` mantendo seus nomes e abra o terminal no diretório que contém `run_experiments.py`:
-
-```text
-data/raw/
-├── santi_amb_tidy.csv
-├── lerma_amb_tidy.csv
-├── verde_amb_tidy.csv
-├── zapo_amb_tidy.csv
-└── caji_amb_tidy.csv       (opcional; não fornecido inicialmente)
-```
-
-O arquivo `caji_fito_tidy.csv` contém fitoplâncton, não os pares sensor/coliformes necessários ao artigo, e **não** é utilizado. Os cinco CSV ambientais originais não são redistribuídos neste repositório; use as cópias que recebeu, verifique a proveniência e a licença da versão exata. O pipeline gera os hashes SHA-256 de todos os arquivos efetivamente usados.
-
-### Testes e execução reduzida (diagnóstico)
+Objective: find the minimum field set. All subsets of the five probe variables are compared under leave-one-body-out and combined spatial and temporal transfer. Finding: pH, dissolved oxygen and turbidity form the minimum field set, logistic macro AUC 0.705 in a new body and 0.771 in a new body in the future. Core5 remains the recommended set because temperature and conductivity come almost free in a multiparameter probe and support quality control.
 
 ```bash
-python -m unittest discover -s tests -v
-python run_experiments.py --data-dir data/raw --out-dir results_smoke --config configs/smoke.json
-python validate_results.py --results results_smoke
+python3 run_cheap_sensors.py --data-dir data/raw --out results_cheap_sensors.csv
 ```
 
-A configuração reduzida **não é** a configuração para os números do artigo.
+Output: `results_cheap_sensors.csv` with AUC, average precision, Brier score and capture at a 30% laboratory budget per subset and validation design.
 
-### Experimentos completos
+## Experiment 3: paper figures from core5 results
+
+Objective: regenerate the six diagnostic figures from saved results: sample and prevalence, transfer gap, cheap subsets, local adaptation, laboratory budget, calibration and log10 regression. These figures support analysis and supplement material. The four main article figures come from the socio-environmental pipeline below.
 
 ```bash
-python run_experiments.py --data-dir data/raw --out-dir results --config configs/article.json
-python validate_results.py --results results
+python3 make_paper_figures.py --results results --cheap results_cheap_sensors.csv --out paper_figures
 ```
 
-Caso necessário, use `--data-dir /caminho/para/os/arquivos`. Cada execução exige uma pasta de saída nova/vazia de propósito, evitando misturar resultados de configurações diferentes. Para reconstruir as figuras a partir das saídas numéricas:
+Outputs: PNG and PDF figures, `figures_data.json` and English captions in `paper_figures/`.
+
+## Experiment 4: socio-environmental context pipeline
+
+Objective: test which context layers buy transfer to a new water body, and where social vulnerability belongs. Layers: NASA POWER antecedent climate, CONAPO and INEGI social vulnerability, ERA5-Land soil and weather, MODIS NDVI, EVI and land surface temperature with ESA WorldCover land cover, pressure layers from REPDA, PTAR, SIH, HydroRIVERS, SEMARNAT, SoilGrids and VIIRS night lights, and OpenStreetMap infrastructure with SRTM terrain. Dynamic context and landscape improve transfer. Social and pressure variables as direct model inputs hurt ordering. Vulnerability performs in allocation and audit: with alpha 0.75, meaning 75% predicted risk and 25% vulnerability, capture in the high-vulnerability tercile rises from 0.387 to 0.483 at a 30% budget, with overall capture nearly unchanged.
 
 ```bash
-python run_experiments.py --out-dir results --report-only
+pip install -r socioambiental/requirements.txt
+python3 socioambiental/run_all.py --list
+python3 socioambiental/run_all.py
 ```
 
-A versão completa roda automaticamente as seis validações, os dois limiares, as ablações de sensores, o GMM descritivo, a adaptação local, a simulação de orçamento e as figuras. O tempo depende de CPU/BLAS; o arquivo `run_metadata.json` informa o tempo de uma execução e as versões utilizadas. O número de árvores/iterações e candidatos internos é explicitado em `configs/article.json`. Resultados em ambientes com versões diferentes podem variar ligeiramente.
+Requirements: pandas, numpy, scikit-learn, matplotlib, requests, rasterio, shapely, pyproj, pyshp, pillow, scipy, numexpr and bottleneck. A recent scikit-learn is required for the `alpha` parameter in logistic regression.
 
-## 2. O que é avaliado?
+### Pipeline steps
 
-| Experimento | Desfecho | Comparação |
-|---|---|---|
-| Classificação probabilística | CF > 10.000 e secundariamente CF > 1.000 | Prevalência, regressão logística, RF, HGB, GMR e GMM-MoE |
-| Regressão | log10(CF) | Mediana, Ridge, RF, HGB, GMR, mistura de especialistas |
-| Transferência | Estação, mês, corpo hídrico, tempo, corpo+tempo | Sem contato com a partição de teste |
-| Calibração e incerteza | AUC/AP, Brier, ECE, sensibilidade/especificidade, cobertura, densidade e entropia | Probabilidades brutas vs calibração sigmoide; erro por fração retida |
-| Sensores | Cinco variáveis primárias, incluindo turbidez | 3 vs 4 entradas, 4 vs 5 nos mesmos casos |
-| Regimes | GMM em X, BIC e estabilidade | Perfil físico-químico e distribuição de CF por grupo (descritivo) |
-| Adaptação | k = 0, 5, 10, 20, 30, 50, 100 análises anteriores à data de corte | Modelo fonte, modelo local, treinamento ponderado e intercepto local |
-| Orçamento | 10%, 25%, 50%, 75%, 100% das amostras | Aleatória, risco, incerteza, híbrida e limite oracular; também após adaptação |
+| Step | Script | Objective | Main outputs |
+|---|---|---|---|
+| `climate` | `socioambiental/01_nasa_power_climate_ablation.py` | Antecedent rainfall and weather lags strictly before each collection | `analytic_table_climate.csv`, ablation tables and JSON |
+| `social` | `socioambiental/social/02_social_layer.py` | CONAPO marginalization and INEGI population, water and drainage in 1, 3, 5 and 10 km buffers | `stations_social.csv`, `social_summary.json`, source manifest |
+| `era5` | `socioambiental/era5/02_era5_land_ablation.py` | ERA5-Land soil moisture and temperature, ERA5 rainfall, wind and ET0 lags | `analytic_table_era5.csv`, ablation tables |
+| `landscape` | `socioambiental/landscape/02_modis_landcover_ablation.py` | MODIS NDVI, EVI and LST before collection, WorldCover fractions by buffer | `analytic_table_landscape.csv`, buffer time series |
+| `pressure` | `socioambiental/pressure/01_extract_pressure_layers.py` | Discharges, abstractions, treatment plants, dams, rivers, mining, elevation | `station_pressure_all.csv`, source inventory |
+| `soil_nightlights` | `socioambiental/pressure/02_extract_soil_nightlights.py` | SoilGrids properties and VIIRS night lights | soil and night-light station tables |
+| `infrastructure` | `socioambiental/infrastructure_terrain/03_infrastructure_terrain.py` | OpenStreetMap access and services, SRTM slope and relief | `station_features.csv`, `features_by_clave.csv` |
+| `final` | `socioambiental/final/04_final_socioenvironmental_ablation.py` | Joined table of 3,981 collections and 742 columns, ablations, justice audit, efficiency-equity frontier | `analytic_table_all_layers.csv`, `ablation_macro.csv`, `final_results.json`, frontier figure |
+| `justice_map` | `socioambiental/justice_map/05_justice_index_map.py` | Socio-environmental water vulnerability index by station and its components | index maps, top 15 table, weight sensitivity |
+| `professional_map` | `socioambiental/professional_map/06_professional_latlon_map.py` | Publication map with basemap, graticule, scale, north arrow and lake zooms | professional map PNG and PDF |
+| `continuous_map` | `socioambiental/continuous_map/07_continuous_surface.py` | Context-only risk surface over 7,047 grid cells with composite uncertainty | continuous risk and uncertainty maps, grid CSV |
+| `heat_map` | `socioambiental/heat_map/08_socioenvironmental_water_justice_heat_map.py` | Heat map combining risk, exposed population, vulnerability and monitoring deficit, hatching where uncertainty is at least 0.55 | heat map PNG and PDF, grid CSV |
 
-O limiar de 10.000 é uma categoria de contaminação superficial da CONAGUA, **condicionado à confirmação da unidade NMP/100 mL**. Não é critério universal de segurança para consumo.
-
-A avaliação principal é a validação **body_time**, na qual o corpo hídrico-alvo não aparece no treinamento e o teste é posterior ao corte de 2022. A divisão aleatória é apenas uma referência. Os modelos são ajustados em um subconjunto de treino, com seleção interna de hiperparâmetros para os modelos convencionais; a calibração usa outro subconjunto de treino. Nunca há seleção de limiar ou ajuste no teste. A adaptação tem um protocolo separado com hiperparâmetros fixos e teste posterior comum.
-
-## 3. Estrutura
-
-```text
-run_experiments.py              execução integral
-validate_results.py             verificações pós-execução
-waterml/
-  data.py                       auditoria, elegibilidade, transformação
-  splits.py                     validações externas e internas
-  models.py                     modelos, GMR, GMM, calibração, intervalos
-  experiments.py                validações, ablação, regimes
-  metrics.py                    métricas, bootstrap de estações, risco seletivo
-  adaptation.py                 transferência e poucos rótulos locais
-  budget.py                     simulação estratificada por corpo/mês
-  reporting.py                  tabelas, gráficos e síntese automática
-configs/article.json            configuração integral
-configs/smoke.json              configuração rápida
-tests/test_pipeline.py          testes com dados sintéticos
-docs/PROTOCOL.md                protocolo metodológico detalhado
-docs/MANUSCRIPT_OUTLINE.md       roteiro do manuscrito e figuras
-docs/DATA_DICTIONARY.md          dicionário e cuidados de procedência
-data/sites_metadata.example.csv modelo de metadados geográficos
-plot_sites.py                   mapa de pontos opcional após obter coordenadas
-```
-
-As ideias de regimes ambientais, GMR, mistura de especialistas e domínio de aplicabilidade aproveitam os conceitos dos scripts originais fornecidos (`gmm_chla.py`, `gmm_regimes.py` e `read_data.py`), com nova implementação para Jalisco.
-
-## 4. Saídas
-
-- **RESULTADOS.md**: resumo automático em português, resultados reais e limitações;
-- **tables/**: tabelas numeradas para manuscrito, incluindo resultados calibrados vs brutos, adaptação, orçamento e ablações;
-- **figures/**: cada figura em PNG e PDF vetorial;
-- **classification_metrics.csv**, **regression_metrics.csv**, **calibration_parameters.csv**, **uncertainty_metrics.csv**, **selective_risk.csv**, **station_bootstrap.csv**: avaliação quantitativa;
-- **predictions.csv.gz**: predições por observação, configuração, modelo e partição, com alvo conhecido, probabilidade bruta/calibrada, log10(CF) e intervalos;
-- **split_membership.csv.gz**, **split_summary.csv**, **hyperparameter_inner_cv.csv**, **gmm_bic.csv**: rastreabilidade de partições e ajuste;
-- **adaptation_metrics.csv**, **adaptation_predictions.csv.gz**, **adaptation_sample_membership.csv**: adaptação supervisionada;
-- **budget_metrics.csv**, **adapted_budget_metrics.csv**: resultado da seleção simulada;
-- **regime_profiles.csv**, **regime_stability.csv**, **regime_assignments.csv**, **regime_bic_descriptive.csv**, **regime_by_body.csv**: agrupamento exploratório;
-- **input_manifest.csv**, **variable_audit.csv**, **flagged_values.csv**, **eligibility.csv**, **sample_flow.csv**, **config_used.json**, **run_metadata.json**: auditoria e reprodutibilidade;
-- **validation_checks.json**: verificações independentes do resultado.
-
-Não compartilhe a tabela de predições por observação publicamente até confirmar a licença e a procedência dos arquivos originais; ela inclui o resultado observado de CF e identificadores ambientais.
-
-## 5. GitHub
-
-1. Crie um repositório novo (pode começar privado).
-2. Extraia esta pasta fora do ZIP; confira que os CSV estão excluídos pelo `.gitignore`.
-3. No diretório raiz:
+Run a subset:
 
 ```bash
-git init
-git add .
-git status
-git commit -m "Initial reproducible water-quality experiments"
-git branch -M main
-git remote add origin <URL_DO_SEU_REPOSITORIO>
-git push -u origin main
+python3 socioambiental/run_all.py --only final
+python3 socioambiental/run_all.py --from social
+python3 socioambiental/run_all.py --from era5
+python3 socioambiental/run_all.py --from justice_map
 ```
 
-Não foi aplicada uma licença ao código em seu nome: alinhe primeiro a titularidade e a licença de software com os coautores/instituições. A licença dos dados é distinta da licença do código. O workflow de GitHub Actions roda testes unitários sintéticos, sem baixar dados.
+### Cache, skip and --force
 
-## 6. Fontes metodológicas e de dados
+Download steps, `climate`, `social`, `era5`, `landscape`, `pressure`, `soil_nightlights` and `infrastructure`, skip download and rebuild when their outputs already exist. Compact derived ERA5 and landscape tables are versioned, so a fresh clone runs without hitting Open-Meteo or Planetary Computer rate limits. Use `--force` to download again and bypass caches:
 
-- Camarena-Orozco et al. (2024), *Exploring Jalisco's water quality: A comprehensive web tool for limnological and phytoplankton data*, Geoscience Data Journal. DOI [10.1002/gdj3.277](https://doi.org/10.1002/gdj3.277); coleção [10.5281/zenodo.7901678](https://doi.org/10.5281/zenodo.7901678). A versão de 2023 [10.5281/zenodo.7901679](https://doi.org/10.5281/zenodo.7901679) informa CC BY 4.0; a versão dos arquivos até 2024 precisa ser confirmada.
-- [CEA Jalisco — dados abertos](https://www.ceajalisco.gob.mx/contenido/datos_abiertos/).
-- [CONAGUA — Generalidades de los indicadores de calidad del agua (2025)](https://www.gob.mx/cms/uploads/attachment/file/1015915/Generalidades_Indicadores_de_calidad_del_agua_15082025.pdf).
-- Roberts et al. (2017), *Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure*. DOI [10.1111/ecog.02881](https://doi.org/10.1111/ecog.02881).
-- Ali et al., *Near real-time and next-day prediction for Escherichia coli (E. coli) concentrations in highly urbanized watersheds*, Water Research. DOI [10.1016/j.watres.2025.125030](https://doi.org/10.1016/j.watres.2025.125030). Estudo diferente em desfecho, cenário e dados; não é evidência de originalidade da presente proposta.
+```bash
+python3 socioambiental/run_all.py --force
+python3 socioambiental/run_all.py --only pressure --force
+```
 
-## 7. O que precisa ser resolvido antes da submissão
+A full local run ends with `Done.` after the heat map step. The final ablation runs 720 tasks. External APIs carry scientific and reproducibility risks, documented in the proposal: OpenStreetMap completeness varies between urban and rural areas, recent structural layers applied to 2009 to 2024 collections carry anachronism, and static context can act as a water-body fingerprint. Defenses: leave-one-body-out ablation, sensitivity without static layers, dated snapshots, saved queries, hashes and versioned derived tables.
 
-Confirmar a versão exata e o dicionário analítico, possível censura/limites laboratoriais, amostragens faltantes, unidades e métodos; recuperar coordenadas e turbidez para Río Verde ou manter esse corpo fora da análise primária de cinco variáveis. O estudo não demonstra causalidade, exposição humana, origem dos microrganismos, potabilidade, economia monetária ou modelos em tempo real. Reservar dados externos/futuros para validação confirmatória, especialmente no Brasil, e avaliar erro dos sensores reais.
+## Socio-environmental water vulnerability index
+
+Index = 100 x (0.35 risk + 0.25 exposed population within 5 km + 0.25 CONAPO and INEGI vulnerability + 0.15 monitoring deficit), with percentile components across 50 unique coordinates. Higher means worse. Socio-environmental water justice is the framing for allocation and audit. Top stations: AA-01 Rio Santiago 79.8, RS-04 71.8, RZ-01 70.1. Weight sensitivity and per-water-body summaries are generated by the `justice_map` step. The 5 km circular buffer is a territorial exposure proxy. The next version calls for upstream contributing area and real water use.
+
+## Main article figures
+
+Four figures carry the article, all in English:
+
+1. `socioambiental/final/final_ablation_frontier.png`: ablation in a new water body and the efficiency-equity frontier.
+2. `socioambiental/professional_map/jalisco_justice_index_professional_map.png`: stations and vulnerability index by water body.
+3. `socioambiental/heat_map/jalisco_socioenvironmental_water_justice_heat_map.png`: decision heat map with uncertainty hatching.
+4. `socioambiental/justice_map/justice_index_components_map.png`: index components side by side.
+
+Captions live in `socioambiental/figure_captions.md`. Uncertainty panels, top 15 decomposition and the continuous surface support supplement material.
+
+## Repository state
+
+- Core5, cheap sensors and socio-environmental pipeline are versioned and pushed. The full socio-environmental pipeline ran end to end locally, through the heat map, with `Done.` at the end.
+- Cache, skip and `--force` behavior is standardized across download steps, warnings cleaned, commit `0532b55`.
+- Figures and tables are generated in English. Internal reports remain in Portuguese.
+- Large analytic tables, raw caches, PNG and PDF files regenerate from scripts. Compact derived tables are versioned where downloads are rate limited.
+- Open items: confirm dataset version and license for files extending to 2024, threshold justification and sensitivity, upstream pressure with contributing area, ERA5 runoff and evaporation from Copernicus CDS, external or prospective validation.
+
+## Future replication perspective
+
+Audits of public data for four replication cases guide the next collaborations, outside the scope of the Jalisco article:
+
+- Apatlaco, Morelos, Mexico: saturated regime, 17 of 18 main-stem RENAMECA sites above 10,000 MPN/100 mL in the period geometric mean, zero public paired probe and coliform collections. Prospective sampling or raw data through IMTA partners closes the case.
+- Nazas, Durango and Coahuila, Mexico: public sites sit upstream and at dams, median 785 MPN/100 mL, with the urban dry bed of Torreon, Gomez Palacio and Lerdo unmeasured. New downstream sites are the scientific gain.
+- Paraiba do Sul, Brazil: official networks INEA, CETESB and IGAM hold paired probe and coliform collections at scale. Harmonization across agencies is the bottleneck.
+- Catalao, Goias, Brazil: prospective monthly sampling with UFCat partners in the Sao Bento and Pirapitinga basins, same protocol, IBGE vulnerability and Cerrado mining and agriculture pressure.
+
+The shared procedure trains in Jalisco, tests zero-shot in each new basin, recalibrates with whole local campaigns and measures capture under a fixed laboratory budget, learning jointly between Brazil and Mexico.
+
+## Clone
+
+```bash
+git clone https://github.com/leonardo-goliatt/paper_water_quality_jalisco.git
+cd paper_water_quality_jalisco
+```
