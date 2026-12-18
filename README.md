@@ -34,7 +34,7 @@ data/raw/
 └── caji_amb_tidy.csv       (opcional; não fornecido inicialmente)
 ```
 
-O arquivo `caji_fito_tidy.csv` contém fitoplâncton, não os pares sensor/coliformes necessários ao artigo, e **não** é utilizado. Os quatro CSV ambientais originais não são redistribuídos neste repositório; use as cópias que recebeu, verifique a proveniência e a licença da versão exata. O pipeline gera os hashes SHA-256 de todos os arquivos efetivamente usados.
+O arquivo `caji_fito_tidy.csv` contém fitoplâncton, não os pares sensor/coliformes necessários ao artigo, e **não** é utilizado. Os cinco CSV ambientais originais não são redistribuídos neste repositório; use as cópias que recebeu, verifique a proveniência e a licença da versão exata. O pipeline gera os hashes SHA-256 de todos os arquivos efetivamente usados.
 
 ### Testes e execução reduzida (diagnóstico)
 
@@ -69,7 +69,7 @@ A versão completa roda automaticamente as seis validações, os dois limiares, 
 | Regressão | log10(CF) | Mediana, Ridge, RF, HGB, GMR, mistura de especialistas |
 | Transferência | Estação, mês, corpo hídrico, tempo, corpo+tempo | Sem contato com a partição de teste |
 | Calibração e incerteza | AUC/AP, Brier, ECE, sensibilidade/especificidade, cobertura, densidade e entropia | Probabilidades brutas vs calibração sigmoide; erro por fração retida |
-| Sensores | Informação incremental | 3 vs 4 entradas, 4 vs 5 nos mesmos casos |
+| Sensores | Cinco variáveis primárias, incluindo turbidez | 3 vs 4 entradas, 4 vs 5 nos mesmos casos |
 | Regimes | GMM em X, BIC e estabilidade | Perfil físico-químico e distribuição de CF por grupo (descritivo) |
 | Adaptação | k = 0, 5, 10, 20, 30, 50, 100 análises anteriores à data de corte | Modelo fonte, modelo local, treinamento ponderado e intercepto local |
 | Orçamento | 10%, 25%, 50%, 75%, 100% das amostras | Aleatória, risco, incerteza, híbrida e limite oracular; também após adaptação |
@@ -148,4 +148,4 @@ Não foi aplicada uma licença ao código em seu nome: alinhe primeiro a titular
 
 ## 7. O que precisa ser resolvido antes da submissão
 
-Confirmar a versão exata e o dicionário analítico, possível censura/limites laboratoriais, amostragens faltantes, unidades e métodos; recuperar coordenadas e, se desejado, o quinto arquivo ambiental. O estudo não demonstra causalidade, exposição humana, origem dos microrganismos, potabilidade, economia monetária ou modelos em tempo real. Reservar dados externos/futuros para validação confirmatória, especialmente no Brasil, e avaliar erro dos sensores reais.
+Confirmar a versão exata e o dicionário analítico, possível censura/limites laboratoriais, amostragens faltantes, unidades e métodos; recuperar coordenadas e turbidez para Río Verde ou manter esse corpo fora da análise primária de cinco variáveis. O estudo não demonstra causalidade, exposição humana, origem dos microrganismos, potabilidade, economia monetária ou modelos em tempo real. Reservar dados externos/futuros para validação confirmatória, especialmente no Brasil, e avaliar erro dos sensores reais.

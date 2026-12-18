@@ -12,12 +12,13 @@ FILES = {
 COLS = {"Temperatura": "temperature", "pH": "ph", "Oxígeno disuelto": "do",
         "Conductividad": "ec", "Turbiedad": "turbidity", "Coliformes fecales": "cf",
         "fecha": "date", "est": "site_code"}
-CORE = ["temperature", "ph", "do", "ec"]
+CORE4 = ["temperature", "ph", "do", "ec"]
+CORE = CORE4 + ["turbidity"]
 NAMES = {"santiago":"Santiago", "zula_lerma":"Zula–Lerma", "verde":"Verde",
          "zapotlan":"Zapotlán", "cajititlan":"Cajititlán"}
  
 def read_data(path, output):
-    """Return complete 4-sensor cases; preserve audit of rejected observations."""
+    """Return complete five-sensor cases; preserve audit of rejected observations."""
     frames, manifest, invalid = [], [], []
     audit = []
     path, output = Path(path), Path(output)
@@ -42,7 +43,7 @@ def read_data(path, output):
         d["date"] = pd.to_datetime(d.date, errors="coerce").dt.normalize()
         d["site_code"] = d.site_code.astype("string").str.strip()
         d["station"] = body + ":" + d.site_code
-        for col in CORE + ["turbidity", "cf"]:
+        for col in CORE + ["cf"]:
             original = d[col].copy()
             d[col] = pd.to_numeric(d[col], errors="coerce")
             bad = original.notna() & (d[col].isna() | ~np.isfinite(d[col]))
@@ -65,8 +66,9 @@ def read_data(path, output):
             d.loc[dup].to_csv(output/f"duplicates_{body}.csv",index=False)
             raise ValueError(f"{fn}: duplicate station-date keys; adjudicate using original records")
         d["used_core"] = d[CORE+["cf","date","station"]].notna().all(axis=1)
-        d["used_turbidity"] = d.used_core & d.turbidity.notna()
-        for col in CORE+["turbidity","cf"]:
+        d["used_core4"] = d[CORE4+["cf","date","station"]].notna().all(axis=1)
+        d["used_turbidity"] = d.used_core
+        for col in CORE+["cf"]:
             v = d[col]
             audit.append(dict(body=body,variable=col,n_original=len(d),n_valid=v.count(),
                               n_missing=v.isna().sum(),minimum=v.min() if v.count() else np.nan,
@@ -80,7 +82,7 @@ def read_data(path, output):
     counts=[]
     for body,g in full.groupby("body"):
         a=g[g.used_core]
-        counts.append(dict(body=body,n_raw=len(g),n_core=len(a),n_turbidity=int(g.used_turbidity.sum()),
+        counts.append(dict(body=body,n_raw=len(g),n_core=len(a),n_core4=int(g.used_core4.sum()),n_turbidity=int(g.used_turbidity.sum()),
                            stations_raw=g.station.nunique(),stations_core=a.station.nunique(),
                            date_first=g.date.min(),date_last=g.date.max(),
                            cf_median=a.cf.median(),fraction_gt_1000=(a.cf>1000).mean(),
@@ -89,7 +91,7 @@ def read_data(path, output):
     pd.DataFrame(audit).to_csv(output/"variable_audit.csv",index=False)
     pd.DataFrame(invalid,columns=["body","source_row","variable","value","reason"]).to_csv(output/"flagged_values.csv",index=False)
     pd.DataFrame(counts).to_csv(output/"sample_flow.csv",index=False)
-    full[["body","station","date","source_row","used_core","used_turbidity"]].to_csv(output/"eligibility.csv",index=False)
+    full[["body","station","date","source_row","used_core4","used_core","used_turbidity"]].to_csv(output/"eligibility.csv",index=False)
     if cleaned.empty:
         raise ValueError("No eligible samples")
     return cleaned

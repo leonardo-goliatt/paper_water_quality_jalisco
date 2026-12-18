@@ -72,7 +72,7 @@ def stratified_station_bootstrap(pred,cfg):
     Does not account for cross-station temporal dependence, nor uncertainty of fitting.
     """
     rng=np.random.default_rng(cfg["seed"]); rows=[]
-    subset=pred[(pred.feature_set=="core4")&(pred.class_cut==cfg["primary_threshold"])&
+    subset=pred[(pred.feature_set=="core5")&(pred.class_cut==cfg["primary_threshold"])&
                 pred.scheme.isin(["temporal","body_time"])&
                 pred.model.isin(["Logistic/Ridge","RF","HGB","GMR","GMM-MoE"])]
     for (sch,model),d in subset.groupby(["scheme","model"]):

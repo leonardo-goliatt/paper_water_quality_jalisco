@@ -9,7 +9,7 @@ Alternativa mais centrada no achado principal:
 ## Abstract
 1. Problema: monitoramento laboratorial de CF e potenciais limitações de cobertura.
 2. Lacuna: desempenho em novos corpos e futuro, calibração/decisão, não apenas precisão aleatória.
-3. Método: informar n efetivo, quatro variáveis, classificadores convencionais e GMM/GMR, seis validações, adaptação local, simulação estratificada de orçamento.
+3. Método: informar n efetivo, cinco variáveis, incluindo turbidez, classificadores convencionais e GMM/GMR, seis validações, adaptação local, simulação estratificada de orçamento.
 4. Resultados: extrair números de RESULTADOS.md, tabelas 02, 05, 06, 07, 12 e 13; reportar desempenho do cenário mais exigente e comparação com ambiente conhecido. Não confundir AUC com acurácia ou sensibilidade.
 5. Conclusão: limites da transferência, possibilidade e limitações de adaptação e priorização. Sem prometer substituição de exames.
 
@@ -52,7 +52,7 @@ O mapa de localização exige o arquivo de coordenadas original (não fornecido)
 - Examinar adaptação sem selecionar apenas k que funcionou. Curvas pequenas podem refletir classe única, seleção temporal e variabilidade de amostras.
 - Explicar que orçamento limitado por campanha pode impor teto de recall, mesmo para oráculo.
 - Esclarecer aplicabilidade a laboratório e futuro projeto UFCAT, sob validação prospectiva.
-- Limitações: quatro corpos relacionados, monitoramento não contínuo, unidade/LOD/metadata, autocorrelação, ausência de exposição e vulnerabilidade, hipóteses pós-piloto.
+- Limitações: quatro corpos com turbidez na análise primária, relacionados entre si, monitoramento não contínuo, unidade/LOD/metadata, autocorrelação, ausência de exposição e vulnerabilidade, hipóteses pós-piloto.
 
 ## 5. Conclusions
 Escrever apenas o que os números sustentam. O artigo não certifica potabilidade nem estima risco individual de doença. Estabelecer como a futura coleta externa poderá validar o sensor virtual com instrumentos de baixo custo, análises de referência e informações climáticas.

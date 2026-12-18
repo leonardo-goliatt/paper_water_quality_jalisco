@@ -8,7 +8,7 @@
 | pH | ph | Entrada, escala pH |
 | Oxígeno disuelto | do | Entrada (concentração OD; unidade a verificar) |
 | Conductividad | ec | Entrada, log10; unidade a verificar |
-| Turbiedad | turbidity | Entrada complementar, log1p; unidade a verificar |
+| Turbiedad | turbidity | Entrada primária, log1p; unidade a verificar |
 | Coliformes fecales | cf | Alvo, unidade presumida NMP/100 mL; confirmar laboratório e LOD |
 | fecha | date | Data de coleta |
 | est | site_code | Identificador local da estação |
@@ -20,7 +20,7 @@
 Os demais parâmetros laboratoriais não são utilizados como preditores. Não incluir coliformes totais, DBO, DQO ou nutrientes no conjunto básico porque não são equivalentes às medições de sensor propostas. Não são usadas coordenadas como entradas (ausentes). Nenhuma variável socioeconômica está disponível.
 
 `predictions.csv.gz`: 
-- feature_set: core4, core3_matched, matched4_turb, matched5_turb.
+- feature_set: core5 (primary: temperature, pH, dissolved oxygen, electrical conductivity, turbidity), core4 and core4_no_do (matched ablations).
 - class_cut: limiar numérico aplicado a cf; y=1 se cf>class_cut.
 - scheme/fold: partição externa específica.
 - p_raw/p_cal: probabilidade bruta/sigmoide calibrada (ou identidade).

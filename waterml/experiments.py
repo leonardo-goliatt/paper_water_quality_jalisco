@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import adjusted_rand_score
-from .data import CORE,feature_matrix
+from .data import CORE,CORE4,feature_matrix
 from .splits import outer_splits,assert_outer,calibration_split,inner_splits
 from .models import (MODELS,fit_gmm,select_hp,fit_predict,probability_calibration,
                      conformal_radius,threshold_for_sensitivity,entropy,hp_grid)
@@ -13,19 +13,15 @@ from .metrics import (classify_metrics,regression_metrics,uncertainty_metrics,
                       selective_curve,reliability,stratified_station_bootstrap)
 
 def experiment_specs(d,cfg):
-    yield "core4",d,CORE,cfg["primary_threshold"],cfg["schemes"],cfg["models"],True
+    yield "core5",d,CORE,cfg["primary_threshold"],cfg["schemes"],cfg["models"],True
     if cfg["sensitivity"]:
         for t in cfg["secondary_thresholds"]:
-            yield "core4",d,CORE,t,["temporal","body","body_time"],cfg["models"],True
+            yield "core5",d,CORE,t,["temporal","body","body_time"],cfg["models"],True
         # Matched-case sensor ablations. Four vs five use exactly the same test samples.
         sm=["temporal","body_time"]
         names=["Logistic/Ridge","RF","HGB"]
-        yield "core3_matched",d,["temperature","ph","ec"],cfg["primary_threshold"],sm,names,True
-        td=d[d.turbidity.notna()].reset_index(drop=True)
-        # Acknowledge lack of Verde, never impute an entire missing sensor.
-        if td.body.nunique()>=2:
-            yield "matched4_turb",td,CORE,cfg["primary_threshold"],sm,names,True
-            yield "matched5_turb",td,CORE+["turbidity"],cfg["primary_threshold"],sm,names,True
+        yield "core4_no_do",d,["temperature","ph","ec"],cfg["primary_threshold"],sm,names,True
+        yield "core4",d,CORE4,cfg["primary_threshold"],sm,names,True
 
 def run_validation(d,cfg,out):
     out=Path(out)
@@ -118,7 +114,7 @@ def regimes(d,cfg,out):
     p.to_csv(Path(out)/"regime_assignments.csv",index=False)
     pd.DataFrame(tab).assign(selected=lambda x:x.k==g.n_components).to_csv(Path(out)/"regime_bic_descriptive.csv",index=False)
     prof=p.groupby("regime").agg(n=("cf","size"),stations=("station","nunique"),
-          temperature=("temperature","median"),ph=("ph","median"),do=("do","median"),ec=("ec","median"),
+          temperature=("temperature","median"),ph=("ph","median"),do=("do","median"),ec=("ec","median"),turbidity=("turbidity","median"),
           cf_median=("cf","median"),cf_q90=("cf",lambda x:x.quantile(.9)),
           fraction_above=("cf",lambda x:(x>cfg["primary_threshold"]).mean()),
           median_responsibility=("max_responsibility","median")).reset_index()

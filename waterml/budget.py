@@ -62,7 +62,7 @@ def policy_metrics(d,base,cfg,pcol,entropy_col=None,ood_col=None,strategies=None
     return rows
 
 def run_budget(pred,cfg,out):
-    sub=pred[(pred.feature_set=="core4")&(pred.class_cut==cfg["primary_threshold"])&
+    sub=pred[(pred.feature_set=="core5")&(pred.class_cut==cfg["primary_threshold"])&
              pred.scheme.isin(cfg["budget_schemes"])&pred.model.isin(cfg["budget_models"])]
     rows=[]
     for (scheme,fold,model),d in sub.groupby(["scheme","fold","model"]):

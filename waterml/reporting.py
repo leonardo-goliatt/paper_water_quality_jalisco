@@ -47,11 +47,11 @@ def build_report(out,cfg):
     r=pd.read_csv(out/"regression_metrics.csv")
     u=pd.read_csv(out/"uncertainty_metrics.csv")
     p=pd.read_csv(out/"predictions.csv.gz",parse_dates=["date"])
-    sel=(c.feature_set=="core4")&(c.class_cut==primary)
+    sel=(c.feature_set=="core5")&(c.class_cut==primary)
     cp=c[sel&(c["mode"]=="cal_0.5")].copy()
     op=c[sel&(c["mode"]=="cal_target90")].copy()
-    rp=r[(r.feature_set=="core4")&(r.class_cut==primary)].copy()
-    pp=p[(p.feature_set=="core4")&(p.class_cut==primary)]
+    rp=r[(r.feature_set=="core5")&(r.class_cut==primary)].copy()
+    pp=p[(p.feature_set=="core5")&(p.class_cut==primary)]
     audit=pd.read_csv(out/"sample_flow.csv")
     ad=pd.read_csv(out/"adaptation_metrics.csv")
     budget=pd.read_csv(out/"budget_metrics.csv")
@@ -72,7 +72,7 @@ def build_report(out,cfg):
     for name,d in [("table_01_sample_flow",audit),("table_02_classification_macro",cm),("table_03_operating_point_macro",om),
                    ("table_04_regression_macro",rm),("table_05_transfer_by_body",cp[cp.scheme.isin(["body","body_time"])]),
                    ("table_06_adaptation_macro",am),("table_07_budget_macro",bsum),
-                   ("table_08_uncertainty",u[(u.feature_set=="core4")&(u.class_cut==primary)]),
+                   ("table_08_uncertainty",u[(u.feature_set=="core5")&(u.class_cut==primary)]),
                    ("table_09_sensor_threshold_sensitivity",c[(c["mode"]=="cal_0.5")&(~sel)]),
                    ("table_10_regime_profiles",regimes)]:
         d.to_csv(tbl/f"{name}.csv",index=False)
@@ -100,7 +100,7 @@ def build_report(out,cfg):
             ax.legend(frameon=False,fontsize=9);fig.tight_layout();save(fig,figs,"fig10_adaptation_budget")
     # Matched sensor ablation rows (same fold, same subset).
     matched=[]
-    for a,b,label in [("core3_matched","core4","add DO"),("matched4_turb","matched5_turb","add turbidity")]:
+    for a,b,label in [("core4_no_do","core4","add DO"),("core4","core5","add turbidity")]:
         left=c[(c.feature_set==a)&(c.class_cut==primary)&(c["mode"]=="cal_0.5")]
         right=c[(c.feature_set==b)&(c.class_cut==primary)&(c["mode"]=="cal_0.5")]
         m=left.merge(right,on=["scheme","fold","model","class_cut","n_test"],suffixes=("_base","_added"))
@@ -198,7 +198,7 @@ def build_report(out,cfg):
         fig.tight_layout();save(fig,figs,"fig07_monitoring_budget")
     # 08: selective risk (retaining low-uncertainty predictions)
     s=pd.read_csv(out/"selective_risk.csv")
-    s=s[(s.feature_set=="core4")&(s.class_cut==primary)&(s.model=="RF")&s.scheme.isin(selected)]
+    s=s[(s.feature_set=="core5")&(s.class_cut==primary)&(s.model=="RF")&s.scheme.isin(selected)]
     fig,axes=plt.subplots(1,len(selected),figsize=(5.1*len(selected),3.7),squeeze=False)
     for ax,sch in zip(axes[0],selected):
         for strategy,col in [("entropy","#3B9279"),("low_density","#8C65AF")]:
@@ -232,15 +232,15 @@ def build_report(out,cfg):
 **Não é validação operacional ou certificação sanitária.** Limiar CF>{primary:,} na unidade presumida NMP/100 mL; confirmar metadados da versão, limites analíticos e procedência. O conjunto contém medições potencialmente obtidas em campo; não comprova uso de sensores de baixo custo. Os modelos estimam condições contemporâneas, não antecipam eventos futuros em tempo real.
 
 ## População analítica
-{md(audit[["body","n_raw","n_core","stations_core","n_turbidity","fraction_gt_10000"]])}
+{md(audit[["body","n_raw","n_core4","n_core","stations_core","n_turbidity","fraction_gt_10000"]])}
 
-Registros originais: **{int(audit.n_raw.sum())}**. Casos completos: **{int(audit.n_core.sum())}**. Corpos hídricos: **{len(audit)}**. Esta análise exclui resultados CF não positivos e pH fora de 0–14; não corrige unidades suspeitas automaticamente. Consulte auditorias e manifestos.
+Registros originais: **{int(audit.n_raw.sum())}**. Casos completos: **{int(audit.n_core.sum())}**. Corpos hídricos na análise primária de cinco variáveis: **{int((audit.n_core>0).sum())}**. Río Verde fica fora por ausência completa de turbidez, sem imputação. Esta análise exclui resultados CF não positivos e pH fora de 0–14; não corrige unidades suspeitas automaticamente. Consulte auditorias e manifestos.
 
 ## Classificação: Random Forest (média simples dos folds)
 
 {md(rf)}
 
-Resultados após calibração sigmoide em subconjunto reservado do treino, se aplicável. A seleção de hiperparâmetros é interna ao subconjunto de ajuste; o teste não participa. A ROC-AUC é discriminação; não é sensibilidade, acurácia ou garantia de segurança. Quatro (ou cinco) corpos hídricos não representam validação externa independente ampla. Consulte resultados por corpo e métricas brutas em classification_metrics.csv.
+Resultados após calibração sigmoide em subconjunto reservado do treino, se aplicável. A seleção de hiperparâmetros é interna ao subconjunto de ajuste; o teste não participa. A ROC-AUC é discriminação; não é sensibilidade, acurácia ou garantia de segurança. Quatro corpos hídricos com turbidez não representam validação externa independente ampla. Consulte resultados por corpo e métricas brutas em classification_metrics.csv.
 
 ### Efeito da calibração (mesmo ponto de corte de 0,5)
 
