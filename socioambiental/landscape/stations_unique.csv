@@ -1,0 +1,51 @@
+Clave,Descripción,Cuenca,lat,lon,station_coord_id
+LC-01,San Miguel Cuyutlán,Laguna de Cajititlán,20.423691,-103.3604,S01
+LC-02,Cajititlán,Laguna de Cajititlán,20.430558,-103.3164,S02
+LC-03,Centro de Laguna,Laguna de Cajititlán,20.418944,-103.319778,S03
+LC-04,San Lucas Evangelista,Laguna de Cajititlán,20.413152,-103.3325,S04
+LC-05,San Juan Evangelista,Laguna de Cajititlán,20.409697,-103.299456,S05
+14,Cajititlán II,Laguna de Cajititlán,20.428539,-103.31169,S06
+17,Coexcomatitlán,Laguna de Cajititlán,20.42725,-103.35365,S07
+18,Descarga de Tlajomulco,Laguna de Cajititlán,20.42109,-103.36456,S08
+21,San Juan Evangelista,Laguna de Cajititlán,20.40818,-103.3121,S09
+23,Descarga de Cajititlán II,Laguna de Cajititlán,20.42023,-103.30417,S10
+LZ-01,Descarga Ciudad Guzmán,Laguna de Zapotlán,19.747575,-103.483047,S11
+LZ-02,Pista de Canotaje,Laguna de Zapotlán,19.754764,-103.470686,S12
+LZ-03,Centro de Laguna,Laguna de Zapotlán,19.756492,-103.480028,S13
+LZ-04,Gómez Farías,Laguna de Zapotlán,19.765722,-103.485417,S14
+LZ-05,Frente embarcadero Gómez Farías,Laguna de Zapotlán,19.762567,-103.470883,S15
+LZ-06,Frente a la cooperativa 2 de G. F.,Laguna de Zapotlán,19.76745,-103.472533,S16
+LZ-07,Frente a los Cerritos,Laguna de Zapotlán,19.7698,-103.477733,S17
+LZ-08,Frente a la descarga del Río Grande,Laguna de Zapotlán,19.769483,-103.484,S18
+LZ-09,Frente al Aguaje,Laguna de Zapotlán,19.76045,-103.489133,S19
+LZ-10,Frente al Derramadero,Laguna de Zapotlán,19.744667,-103.485033,S20
+LZ-11,Frente a descarga de agua de Cd. Guzmán,Laguna de Zapotlán,19.7396,-103.480783,S21
+LZ-12,Centro de la Laguna,Laguna de Zapotlán,19.75525,-103.475467,S22
+LZ-13,Frente al Club de Canotaje,Laguna de Zapotlán,19.756967,-103.467767,S23
+LZ-14,Vaso Regulador de la Laguna,Laguna de Zapotlán,19.761683,-103.4671,S24
+RV-01,Los Gavilanes de Abajo,Río Verde,21.611438,-102.444273,S25
+RV-02,San Nicolás de las Flores,Río Verde,21.29348,-102.552867,S26
+RV-03,Puente Temaca-Cañadas,Río Verde,21.192111,-102.691125,S27
+RV-04,Puente Yahualica,Río Verde,21.006219,-102.821295,S28
+RV-05,Balneario Los Venados,Río Verde,20.828838,-102.962601,S29
+RV-06,El Purgatorio,Río Verde,20.71575,-103.230437,S30
+RZ-05,Puente Betania,Río Zula-Lerma,20.6525,-102.367417,S31
+RZ-04,Puente Degollado,Río Zula-Lerma,20.567306,-102.465,S32
+RZ-03,Puente La Mata,Río Zula-Lerma,20.516528,-102.610944,S33
+RZ-02,Puente San Miguel de la Paz,Río Zula-Lerma,20.3975,-102.728639,S34
+RL-02,La Barca,Río Zula-Lerma,20.276639,-102.561222,S35
+RL-01,Maltaraña,Río Zula-Lerma,20.229444,-102.68725,S36
+CS-01,Canal de llamada SIAPA,Río Zula-Lerma,20.337639,-102.783083,S37
+RS-01,Ocotlán,Río Santiago,20.346928,-102.779392,S38
+RS-02,Cortina Presa Corona - Poncitlán,Río Santiago,20.399667,-103.090619,S39
+RS-03,Ex-hacienda de Zapotlanejo,Río Santiago,20.442003,-103.143814,S40
+RS-04,Compuerta - Puente El Salto-Juanacatlán,Río Santiago,20.512825,-103.174558,S41
+RS-05,Puente Grande,Río Santiago,20.571036,-103.147283,S42
+RS-06,Vertedero Controlado Matatlán,Río Santiago,20.668289,-103.187169,S43
+RS-07,Paso de Guadalupe,Río Santiago,20.839097,-103.328972,S44
+RS-08,San Cristóbal de la Barranca,Río Santiago,21.038356,-103.426036,S45
+RS-09,Camino al Salvador - Tequila,Río Santiago,20.912106,-103.711964,S46
+RS-10,Paso La Yesca,Río Santiago,21.190106,-104.073053,S47
+AA-01,Carretera a Chapala antes de Aeropuerto,Río Santiago,20.537825,-103.296703,S48
+AA-02,Puente localidad El Muelle,Río Santiago,20.497869,-103.216722,S49
+RZ-01,Puente Carretera Guadalajara - La Barca,Río Santiago,20.34455,-102.774767,S50

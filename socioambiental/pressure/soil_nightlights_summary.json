@@ -1,0 +1,89 @@
+{
+  "stations_rows": 55,
+  "unique_coordinates": 50,
+  "layers": {
+    "soil_clay": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/clay/clay_0-5cm_mean.vrt"
+    },
+    "soil_sand": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/sand/sand_0-5cm_mean.vrt"
+    },
+    "soil_silt": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/silt/silt_0-5cm_mean.vrt"
+    },
+    "soil_phh2o": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/phh2o/phh2o_0-5cm_mean.vrt"
+    },
+    "soil_soc": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/soc/soc_0-5cm_mean.vrt"
+    },
+    "soil_nitrogen": {
+      "ok": true,
+      "n_valid": 25,
+      "url": "https://files.isric.org/soilgrids/latest/data/nitrogen/nitrogen_0-5cm_mean.vrt"
+    },
+    "viirs_2013": {
+      "ok": true,
+      "n_valid_point": 50,
+      "url": "https://zenodo.org/api/records/17057876/files/nightlights.average_viirs.v21_m_500m_s_20130101_20131231_go_epsg4326_v20250904.tif/content",
+      "record": "https://zenodo.org/records/17057876"
+    },
+    "viirs_2018": {
+      "ok": true,
+      "n_valid_point": 50,
+      "url": "https://zenodo.org/api/records/17057876/files/nightlights.average_viirs.v21_m_500m_s_20180101_20181231_go_epsg4326_v20250904.tif/content",
+      "record": "https://zenodo.org/records/17057876"
+    },
+    "viirs_2023": {
+      "ok": true,
+      "n_valid_point": 50,
+      "url": "https://zenodo.org/api/records/17057876/files/nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif/content",
+      "record": "https://zenodo.org/records/17057876"
+    }
+  },
+  "feature_columns": [
+    "soil_clay_0_5cm",
+    "soil_sand_0_5cm",
+    "soil_silt_0_5cm",
+    "soil_phh2o_0_5cm",
+    "soil_soc_0_5cm",
+    "soil_nitrogen_0_5cm",
+    "viirs_2013_point",
+    "viirs_2013_mean_1km",
+    "viirs_2013_max_1km",
+    "viirs_2013_mean_3km",
+    "viirs_2013_max_3km",
+    "viirs_2013_mean_5km",
+    "viirs_2013_max_5km",
+    "viirs_2013_mean_10km",
+    "viirs_2013_max_10km",
+    "viirs_2018_point",
+    "viirs_2018_mean_1km",
+    "viirs_2018_max_1km",
+    "viirs_2018_mean_3km",
+    "viirs_2018_max_3km",
+    "viirs_2018_mean_5km",
+    "viirs_2018_max_5km",
+    "viirs_2018_mean_10km",
+    "viirs_2018_max_10km",
+    "viirs_2023_point",
+    "viirs_2023_mean_1km",
+    "viirs_2023_max_1km",
+    "viirs_2023_mean_3km",
+    "viirs_2023_max_3km",
+    "viirs_2023_mean_5km",
+    "viirs_2023_max_5km",
+    "viirs_2023_mean_10km",
+    "viirs_2023_max_10km"
+  ]
+}

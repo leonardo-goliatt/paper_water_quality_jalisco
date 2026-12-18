@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "file": "IMAGBEUrb2020.zip",
+      "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMAGBEUrb2020.zip",
+      "bytes": 2767132,
+      "sha256": "22ecc7d0c0a19aedc76666f835d42551db77056acf6a066f8fe4129b4e8f91fa"
+    },
+    {
+      "file": "IMLocPuntoJAL2020.zip",
+      "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMLocPuntoJAL2020.zip",
+      "bytes": 310643,
+      "sha256": "ce9c51267abe7f0a3cba549974d7ed55ecb6a2d28934a390b11eb797c7decd8e"
+    },
+    {
+      "file": "IMLocAreaJAL2020.zip",
+      "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMLocAreaJAL2020.zip",
+      "bytes": 2325413,
+      "sha256": "d837d9019f126870b1d8ee2fbe21729795f37fde8bdd0fc4c2b80da0d71efcaa"
+    },
+    {
+      "file": "ageb_mza_urbana_14_cpv2020_csv.zip",
+      "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/ageb_manzana/ageb_mza_urbana_14_cpv2020_csv.zip",
+      "bytes": 15888025,
+      "sha256": "3c8240d2a0f793613d9f90fa2189c1fad93f7a65a2828def17c27be52fac887c"
+    },
+    {
+      "file": "iter_14_cpv2020_csv.zip",
+      "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_14_cpv2020_csv.zip",
+      "bytes": 1917703,
+      "sha256": "21ef0e4a6a9fbf04b46b8c0dd9e31aff8ce27d045bda5d41db86766b2b160e14"
+    }
+  ],
+  "source_pages": [
+    "https://iieg.gob.mx/ns/?page_id=881",
+    "https://www.datos.gob.mx/dataset/indices_marginacion",
+    "https://www.inegi.org.mx/programas/ccpv/2020/"
+  ],
+  "stations_unique_coordinates": 50,
+  "analytic_rows": 3981,
+  "analytic_rows_matched_social": 3981,
+  "ageb_point_matches": 4,
+  "locality_area_point_matches": 4,
+  "nearest_ageb_distance_m_median": 1870.803827575995,
+  "nearest_locality_distance_m_median": 1790.2834092496923,
+  "buffers_m": [
+    1000,
+    3000,
+    5000,
+    10000
+  ],
+  "buffer_methods": {
+    "ageb": "areal interpolation of CONAPO AGEB polygons; population and households allocated by intersected polygon area fraction",
+    "locality": "centroid allocation of CONAPO locality points joined to INEGI ITER; whole locality included when point is inside buffer"
+  },
+  "justice_metrics_prepared": [
+    "population_buffer5km and vulnerable_population_proxy_buffer5km as exposure weights",
+    "observed event prevalence and burden by vulnerability tercile",
+    "population-weighted and vulnerable-population-weighted capture once model probabilities are supplied",
+    "missed events and minimum coverage by vulnerability tercile and water body",
+    "laboratory cost to target sensitivity by vulnerability group"
+  ],
+  "limits": [
+    "CONAPO AGEB layer covers urban AGEB polygons; water sampling points often fall outside inhabited polygons, so nearest AGEB and buffers are context, not residence of exposed users.",
+    "Circular buffers ignore upstream contributing area, flow direction, lake tributaries and actual water use.",
+    "Social variables are Census 2020 structural context applied to samples from 2009-2024; temporal claims need 2010/2020 harmonization or a restricted-period sensitivity analysis.",
+    "Areal interpolation assumes uniform population inside AGEB polygons; locality centroid allocation can include or exclude whole localities at buffer edges.",
+    "Vulnerability should enter prioritization and fairness evaluation; using it as a direct contamination predictor requires ablation and group-wise harm checks."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-12-18T16:20:16.565868+00:00",
+  "stations_unique_coordinates": 50,
+  "station_labels": 55,
+  "osm_source": "OpenStreetMap via Overpass API (ODbL)",
+  "overpass_endpoints_used": [
+    "cache"
+  ],
+  "overpass_endpoint_pool": [
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://z.overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter"
+  ],
+  "osm_base_timestamps_returned": [
+    "2026-07-24T11:04:51Z",
+    "2026-12-18T15:52:50Z",
+    "2026-12-18T15:53:51Z",
+    "2026-12-18T15:54:51Z",
+    "2026-12-18T15:55:50Z",
+    "2026-12-18T15:56:50Z",
+    "2026-12-18T15:57:50Z",
+    "2026-12-18T15:58:51Z",
+    "2026-12-18T15:59:50Z",
+    "2026-12-18T16:00:49Z",
+    "2026-12-18T16:01:49Z",
+    "2026-12-18T16:02:50Z",
+    "2026-12-18T16:04:47Z",
+    "2026-12-18T16:05:48Z",
+    "2026-12-18T16:06:51Z",
+    "2026-12-18T16:07:51Z",
+    "2026-12-18T16:10:48Z",
+    "2026-12-18T16:11:51Z"
+  ],
+  "overpass_query_template": "[out:json][timeout:180];\n(\n  way[\"highway\"](around:5000,0.000000,0.000000);\n  nwr[\"bridge\"](around:10000,0.000000,0.000000);\n  nwr[\"man_made\"=\"bridge\"](around:10000,0.000000,0.000000);\n  nwr[\"amenity\"~\"^(hospital|clinic|doctors|school|university|college|kindergarten|drinking_water)$\"](around:10000,0.000000,0.000000);\n  nwr[\"healthcare\"](around:10000,0.000000,0.000000);\n  nwr[\"man_made\"~\"^(wastewater_plant|water_works|works|dam)$\"](around:10000,0.000000,0.000000);\n  nwr[\"landuse\"~\"^(industrial|residential|commercial|retail|landfill|quarry)$\"](around:5000,0.000000,0.000000);\n  node[\"place\"~\"^(city|town|village|hamlet|suburb|neighbourhood)$\"](around:10000,0.000000,0.000000);\n  nwr[\"natural\"=\"water\"](around:5000,0.000000,0.000000);\n  way[\"waterway\"~\"^(river|stream|canal|dam)$\"](around:5000,0.000000,0.000000);\n  nwr[\"public_transport\"~\"^(station|stop_position|platform)$\"](around:10000,0.000000,0.000000);\n  node[\"highway\"=\"bus_stop\"](around:10000,0.000000,0.000000);\n  nwr[\"railway\"~\"^(station|halt)$\"](around:10000,0.000000,0.000000);\n  nwr[\"landuse\"=\"landfill\"](around:10000,0.000000,0.000000);\n);\nout geom tags;",
+  "terrain_source": "SRTM 30 m via OpenTopoData API dataset srtm30m",
+  "buffers_m": [
+    500,
+    1000,
+    3000,
+    5000
+  ],
+  "sparse_buffers_m": [
+    500,
+    1000,
+    3000,
+    5000,
+    10000
+  ],
+  "notes": [
+    "Euclidean distances, not travel time",
+    "OSM current snapshot, not historical infrastructure at sampling date",
+    "nearest distance NaN means none found inside query radius (censored)",
+    "area fractions are 100 m grid estimates of polygon union inside circle",
+    "road length inside circle approximated by 50 m subsegment midpoints",
+    "SRTM sampled on 250-1000 m grid plus 30/90 m cross for slope/aspect"
+  ]
+}

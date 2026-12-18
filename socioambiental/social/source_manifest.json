@@ -1,0 +1,32 @@
+[
+  {
+    "file": "IMAGBEUrb2020.zip",
+    "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMAGBEUrb2020.zip",
+    "bytes": 2767132,
+    "sha256": "22ecc7d0c0a19aedc76666f835d42551db77056acf6a066f8fe4129b4e8f91fa"
+  },
+  {
+    "file": "IMLocPuntoJAL2020.zip",
+    "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMLocPuntoJAL2020.zip",
+    "bytes": 310643,
+    "sha256": "ce9c51267abe7f0a3cba549974d7ed55ecb6a2d28934a390b11eb797c7decd8e"
+  },
+  {
+    "file": "IMLocAreaJAL2020.zip",
+    "url": "https://iieg.gob.mx/ns/wp-content/uploads/2023/12/IMLocAreaJAL2020.zip",
+    "bytes": 2325413,
+    "sha256": "d837d9019f126870b1d8ee2fbe21729795f37fde8bdd0fc4c2b80da0d71efcaa"
+  },
+  {
+    "file": "ageb_mza_urbana_14_cpv2020_csv.zip",
+    "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/ageb_manzana/ageb_mza_urbana_14_cpv2020_csv.zip",
+    "bytes": 15888025,
+    "sha256": "3c8240d2a0f793613d9f90fa2189c1fad93f7a65a2828def17c27be52fac887c"
+  },
+  {
+    "file": "iter_14_cpv2020_csv.zip",
+    "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_14_cpv2020_csv.zip",
+    "bytes": 1917703,
+    "sha256": "21ef0e4a6a9fbf04b46b8c0dd9e31aff8ce27d045bda5d41db86766b2b160e14"
+  }
+]
