@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+results/
+results_*/
+*_results/
+data/raw/*
+!data/raw/.gitkeep
+# Never commit supplied or external raw datasets until the provenance and license
+# for the actual version are confirmed. Likewise review sample-level outputs.
+*.csv.gz
+.DS_Store

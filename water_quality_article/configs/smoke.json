@@ -1,0 +1,19 @@
+{
+  "seed": 42, "cutoff": "2022-01-01",
+  "primary_threshold": 10000, "secondary_thresholds": [1000],
+  "class_cut_unit_status": "provisional; verify source units",
+  "schemes": ["temporal", "body_time"],
+  "outer_folds": 3, "cal_fraction": 0.2, "inner_folds": 2, "tune": false,
+  "grid": {"Logistic/Ridge": [1.0], "RF": [10], "HGB": [15]},
+  "models": ["Prevalence", "Logistic/Ridge", "RF", "HGB", "GMR", "GMM-MoE"],
+  "trees": 20, "boost_iter": 30, "jobs": 1,
+  "max_components": 3, "gmm_reg": 0.01, "gmm_n_init": 1,
+  "target_sensitivity": 0.9, "interval_coverage": 0.9, "ood_fraction": 0.05,
+  "retention": [0.25, 0.5, 0.75, 0.9, 1.0], "bootstrap_reps": 20,
+  "regime_bootstrap": 3, "sensitivity": false,
+  "adapt_models": ["Logistic/Ridge", "RF"],
+  "adapt_k": [0, 5, 20], "local_weight_share": 0.25,
+  "budget_fractions": [0.25, 0.5, 0.75, 1.0],
+  "budget_repeats": 3, "budget_schemes": ["temporal", "body_time"],
+  "budget_models": ["Logistic/Ridge", "RF", "GMR"]
+}

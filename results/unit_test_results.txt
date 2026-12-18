@@ -1,0 +1,14 @@
+test_data_and_split (test_pipeline.TestInputs.test_data_and_split) ... ok
+test_duplicates_fail (test_pipeline.TestInputs.test_duplicates_fail) ... ok
+test_analytic_gmr (test_pipeline.TestMath.test_analytic_gmr) ... ok
+test_budget_selects_unique (test_pipeline.TestMath.test_budget_selects_unique) ... ok
+test_conformal (test_pipeline.TestMath.test_conformal) ... ok
+test_identity_calibration_one_class (test_pipeline.TestMath.test_identity_calibration_one_class) ... ok
+test_intercept (test_pipeline.TestMath.test_intercept) ... ok
+test_quota_exact (test_pipeline.TestMath.test_quota_exact) ... ok
+test_threshold (test_pipeline.TestMath.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.081s
+
+OK
