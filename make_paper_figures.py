@@ -20,7 +20,23 @@ def save(fig,out,name):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--results',type=Path,default=Path('results_core5_full'));ap.add_argument('--cheap',type=Path,default=Path('/home/hatch/workspace/paper_water_quality_jalisco_figdata/results_cheap_sensors.csv'));ap.add_argument('--out',type=Path,default=Path('paper_figures'));a=ap.parse_args()
-    a.out.mkdir(parents=True,exist_ok=True);T=a.results/'tables';data={}
+    a.out.mkdir(parents=True,exist_ok=True)
+    required=a.results/'tables'/'table_02_classification_macro.csv'
+    if not required.exists():
+        candidates=[Path('results'),Path('results_core5_full'),Path('results_core5')]
+        found=[c for c in candidates if (c/'tables'/'table_02_classification_macro.csv').exists()]
+        if found:
+            print(f'Using complete results from {found[0]}')
+            a.results=found[0]
+        else:
+            raise SystemExit(
+                f'Missing {required}. Run the full experiment first:\n'
+                '  rm -rf results\n'
+                '  python run_experiments.py\n'
+                '  python validate_results.py --results results\n'
+                '  python make_paper_figures.py --results results --cheap results_cheap_sensors.csv'
+            )
+    T=a.results/'tables';data={}
     flow=pd.read_csv(a.results/'sample_flow.csv');cls=pd.read_csv(T/'table_02_classification_macro.csv');cheap=pd.read_csv(a.cheap);adapt=pd.read_csv(T/'table_06_adaptation_macro.csv');budget=pd.read_csv(T/'table_07_budget_macro.csv');cal=pd.read_csv(T/'table_12_raw_vs_calibrated.csv');reg=pd.read_csv(T/'table_04_regression_macro.csv')
     # Fig1 prevalence
     f=flow[flow.n_core>0].copy();f['label']=f.body.map(BODY)
