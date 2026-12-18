@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Professional lat/lon map of Jalisco justice-priority index.
+"""Professional lat/lon map of Jalisco socio-environmental water vulnerability index.
 Basemap: Esri World Street Map blended over World Light Gray, with enhanced line contrast. Inset boundaries: Mexico states GeoJSON.
 """
 from pathlib import Path
@@ -161,7 +161,7 @@ def main():
     labels=[('Río Verde',-102.78,21.38),('Río Santiago',-103.72,20.88),('Río Zula-Lerma',-102.48,20.48),('Cajititlán',-103.48,20.42),('Zapotlán',-103.62,19.76),('Guadalajara',-103.43,20.65)]
     for t,lon,lat in labels:
         x,y=merc(lon,lat);ax.text(x,y,t,fontsize=9.5,fontweight='bold',color='#164e63',ha='center',zorder=9,path_effects=[pe.withStroke(linewidth=3.5,foreground='white',alpha=.9)])
-    scalebar(ax,extent,50,2);north(ax);ax.set_title('Stations and justice priority index',fontsize=13,fontweight='bold',loc='left',color='#111827',pad=8)
+    scalebar(ax,extent,50,2);north(ax);ax.set_title('Stations and socio-environmental water vulnerability index',fontsize=13,fontweight='bold',loc='left',color='#111827',pad=8)
     ax.set_xlabel('Longitude',fontsize=9);ax.set_ylabel('Latitude',fontsize=9)
     inset(axins,extent)
     # legend panel
@@ -171,12 +171,12 @@ def main():
     leg=axleg.legend(handles=handles,title='Water body (symbol shape)',loc='upper left',frameon=False,fontsize=8.5,title_fontsize=9)
     axleg.add_artist(leg)
     # size examples manually
-    axleg.text(0,.43,'Color and size: justice index',fontsize=9,fontweight='bold',transform=axleg.transAxes)
+    axleg.text(0,.43,'Color and size: socio-environmental water vulnerability index',fontsize=9,fontweight='bold',transform=axleg.transAxes)
     for i,val in enumerate([30,50,70]):
         axleg.scatter([.12+i*.28],[.32],s=38+val*1.55,c=[val],cmap=cmap,norm=norm,edgecolors='#111827',transform=axleg.transAxes,clip_on=False)
         axleg.text(.12+i*.28,.235,str(val),ha='center',fontsize=8.5,transform=axleg.transAxes)
     sm=plt.cm.ScalarMappable(norm=norm,cmap=cmap);cb=fig.colorbar(sm,ax=axleg,orientation='horizontal',fraction=.055,pad=.02,aspect=22)
-    cb.set_label('Justice priority index (0-100)',fontsize=8.5);cb.ax.tick_params(labelsize=8)
+    cb.set_label('Socio-environmental water vulnerability index (0-100)',fontsize=8.5);cb.ax.tick_params(labelsize=8)
     axleg.text(0,.015,'Index = 100 x (0.35 risk + 0.25 population\n+ 0.25 vulnerability + 0.15 deficit).\nComponents are percentiles across 50 coordinates.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
     # zooms
     zooms=[(axc,'Zoom · Laguna de Cajititlán',(-103.40,20.39,-103.27,20.45),13,2), (axz,'Zoom · Laguna de Zapotlán',(-103.515,19.725,-103.44,19.785),13,2)]

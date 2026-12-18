@@ -65,8 +65,8 @@ def plot(ax,d,title):
  return sc
 sc=plot(axes[0],m,'All stations (labels: top ranks)')
 for ax,(b,d) in zip(axes[1:],m.groupby('bodies')): plot(ax,d,b)
-fig.colorbar(sc,ax=axes,label='Justice priority index (0-100)',shrink=.85)
-fig.suptitle('Jalisco justice priority index by station\nColor = index; size = population within 5 km; higher values indicate monitoring priority',fontsize=13)
+fig.colorbar(sc,ax=axes,label='Socio-environmental water vulnerability index (0-100)',shrink=.85)
+fig.suptitle('Jalisco socio-environmental water vulnerability index by station\nColor = index; size = population within 5 km; higher values indicate monitoring priority',fontsize=13)
 fig.tight_layout(rect=[0,0,.94,.94])
 fig.savefig(out/'justice_index_map.png',dpi=220); fig.savefig(out/'justice_index_map.pdf')
 # component chart top 15 stacked contributions
@@ -75,7 +75,7 @@ fig,ax=plt.subplots(figsize=(11,7)); left=np.zeros(len(top))
 labels={'component_risk':'Risk 35%','component_population':'Population 25%','component_vulnerability':'Vulnerability 25%','component_monitoring_deficit':'Monitoring deficit 15%'}
 for c,w in weights.items():
  v=top[c]*w*100; ax.barh(top.station_keys+' | '+top.bodies.str.replace('Laguna de ','').str.replace('Río ',''),v,left=left,label=labels[c]); left+=v
-ax.set_xlabel('Index points'); ax.legend(ncol=2); ax.grid(axis='x',alpha=.25); ax.set_title('Top 15 justice-priority stations: component contributions')
+ax.set_xlabel('Index points'); ax.legend(ncol=2); ax.grid(axis='x',alpha=.25); ax.set_title('Top 15 socio-environmental water vulnerability stations: component contributions')
 fig.tight_layout(); fig.savefig(out/'justice_index_top15_components.png',dpi=220); fig.savefig(out/'justice_index_top15_components.pdf')
 summary={'stations':len(m),'samples':int(m.n.sum()),'events':int(m.events.sum()),'weights':weights,'top10':m.head(10)[['rank','station_keys','bodies','justice_priority_index']].to_dict('records'),'sensitivity':sens.reset_index().to_dict('records')}
 (out/'justice_index_summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False,default=str))
@@ -83,7 +83,7 @@ print(m.head(15)[['rank','station_keys','bodies','risk_shrunk','population_5km',
 print(body_sum); print(sens)
 # component multipanel, identical geographic extent
 fig,axes=plt.subplots(2,3,figsize=(16,10)); axes=axes.ravel()
-panels=[('component_risk','Risk component\nobserved prevalence, shrunk','Reds'),('component_population','Exposed population component\nlog population, 5 km','Blues'),('component_vulnerability','Vulnerability component\nCONAPO/INEGI','Purples'),('component_monitoring_deficit','Monitoring deficit component\nfrequency, recency, campaigns','Oranges'),('justice_priority_index','Final justice priority index\n0-100','YlOrRd')]
+panels=[('component_risk','Risk component\nobserved prevalence, shrunk','Reds'),('component_population','Exposed population component\nlog population, 5 km','Blues'),('component_vulnerability','Vulnerability component\nCONAPO/INEGI','Purples'),('component_monitoring_deficit','Monitoring deficit component\nfrequency, recency, campaigns','Oranges'),('justice_priority_index','Final socio-environmental water vulnerability index\n0-100','YlOrRd')]
 extent=(m.lon.min()-.08,m.lon.max()+.08,m.lat.min()-.08,m.lat.max()+.08)
 for ax,(col,title,cmap) in zip(axes,panels):
  vals=m[col]/100 if col=='justice_priority_index' else m[col]
@@ -91,5 +91,5 @@ for ax,(col,title,cmap) in zip(axes,panels):
  ax.set_xlim(extent[0],extent[1]); ax.set_ylim(extent[2],extent[3]); ax.set_title(title); ax.set_xlabel('Longitude'); ax.set_ylabel('Latitude'); ax.grid(alpha=.25); ax.ticklabel_format(useOffset=False)
  fig.colorbar(sc,ax=ax,shrink=.8,label='Percentile component' if col!='justice_priority_index' else 'Index / 100')
 axes[5].axis('off'); axes[5].text(0,.75,'Weights\nRisk 35%\nPopulation 25%\nVulnerability 25%\nMonitoring deficit 15%\n\nEach component is a percentile\nrank across 50 coordinates.\nHigher value = higher priority.',fontsize=13,va='top')
-fig.suptitle('Jalisco justice index: components and final index',fontsize=15)
+fig.suptitle('Jalisco socio-environmental water vulnerability index: components and final index',fontsize=15)
 fig.tight_layout(rect=[0,0,1,.96]); fig.savefig(out/'justice_index_components_map.png',dpi=220); fig.savefig(out/'justice_index_components_map.pdf')

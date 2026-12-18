@@ -1,4 +1,4 @@
-# Jalisco: mapa de índice de justiça
+# Jalisco: mapa do índice de vulnerabilidade socioambiental hídrica
 
 Data: 18/12/2026. Sem push.
 

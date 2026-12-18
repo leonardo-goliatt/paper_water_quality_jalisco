@@ -6,13 +6,13 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 
 **Final ablation and efficiency-equity frontier** (`final/final_ablation_frontier.png`). Mean AUC for transfer to a held-out water body under probe4 and core5 feature sets, and the efficiency-equity frontier for the core5 dynamic HistGradientBoosting model. In the frontier panel, labels show alpha, the weight assigned to predicted risk in the allocation score; the remaining weight is assigned to vulnerability.
 
-**Justice priority index by station** (`justice_map/justice_index_map.png`). Station-level justice priority index for the five Jalisco water bodies. Color encodes the index and symbol size encodes population within 5 km. Higher values indicate higher monitoring priority.
+**Socio-environmental water vulnerability index by station** (`justice_map/justice_index_map.png`). Station-level socio-environmental water vulnerability index for the five Jalisco water bodies. Color encodes the index and symbol size encodes population within 5 km. Higher values indicate higher monitoring priority.
 
-**Justice index components** (`justice_map/justice_index_components_map.png`). Percentile components of the justice priority index across 50 unique coordinates: observed fecal-contamination risk, exposed population within 5 km, CONAPO/INEGI vulnerability, monitoring deficit, and the final weighted index.
+**Socio-environmental water vulnerability index components** (`justice_map/justice_index_components_map.png`). Percentile components of the socio-environmental water vulnerability index across 50 unique coordinates: observed fecal-contamination risk, exposed population within 5 km, CONAPO/INEGI vulnerability, monitoring deficit, and the final weighted index.
 
-**Top justice-priority stations** (`justice_map/justice_index_top15_components.png`). Decomposition of the justice priority index for the 15 highest-priority stations into risk, population, vulnerability, and monitoring-deficit contributions.
+**Top socio-environmental water vulnerability stations** (`justice_map/justice_index_top15_components.png`). Decomposition of the socio-environmental water vulnerability index for the 15 highest-priority stations into risk, population, vulnerability, and monitoring-deficit contributions.
 
-**Professional justice-priority map** (`professional_map/jalisco_justice_index_professional_map.png`). Justice priority index at 50 unique monitoring coordinates in Jalisco, Mexico. Symbol shape identifies the water body; color and size encode the index. Insets show Mexico with Jalisco highlighted and zooms for Laguna de Cajititlán and Laguna de Zapotlán.
+**Professional socio-environmental water vulnerability map** (`professional_map/jalisco_justice_index_professional_map.png`). Socio-environmental water vulnerability index at 50 unique monitoring coordinates in Jalisco, Mexico. Symbol shape identifies the water body; color and size encode the index. Insets show Mexico with Jalisco highlighted and zooms for Laguna de Cajititlán and Laguna de Zapotlán.
 
 **Continuous context-only risk surface** (`continuous_map/map_continuous_risk_full_window.png`). Extrapolated probability that fecal coliforms exceed 10,000 MPN/100 mL, predicted from context variables without probe measurements. The full-window surface is a prioritization hypothesis and must be read with the uncertainty maps.
 
@@ -36,7 +36,7 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 
 **Efficiency-equity frontier** (`final/efficiency_equity_frontier.csv`). Overall and vulnerability-weighted event capture across allocation weights combining predicted risk and vulnerability.
 
-**Justice index stations** (`justice_map/justice_index_stations.csv`). Station coordinates, observed risk, exposed population, vulnerability components, monitoring history, component percentiles, final justice priority index, ranks, and weight-sensitivity scenarios.
+**Socio-environmental water vulnerability index stations** (`justice_map/justice_index_stations.csv`). Station coordinates, observed risk, exposed population, vulnerability components, monitoring history, component percentiles, final socio-environmental water vulnerability index, ranks, and weight-sensitivity scenarios.
 
 **Continuous grid** (`continuous_map/grid_continuous_risk.csv`). Grid-cell risk predictions, ensemble disagreement, distance to the nearest station, uncertainty components, composite uncertainty, and support class.
 

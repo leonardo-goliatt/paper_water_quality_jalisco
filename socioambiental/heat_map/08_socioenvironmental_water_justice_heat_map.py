@@ -65,11 +65,11 @@ ax.set_xlabel('Longitude'); ax.set_ylabel('Latitude')
 inset(axins,extent)
 axleg.axis('off'); axleg.set_title('How to read the map',fontsize=11,fontweight='bold',loc='left')
 cb=fig.colorbar(m,ax=axleg,orientation='horizontal',fraction=.07,pad=.02,aspect=22)
-cb.set_label('Socio-environmental water-justice heat index (0-100)',fontsize=8.5)
+cb.set_label('Socio-environmental water vulnerability heat index (0-100)',fontsize=8.5)
 handles=[Line2D([0],[0],marker=v,color='none',markerfacecolor='white',markeredgecolor='#111827',markersize=9,label=k) for k,v in markers.items()]
 handles.append(Line2D([0],[0],color='#1f2937',ls='--',lw=1.2,label='High uncertainty ≥ 0.55 (hatching)'))
 axleg.legend(handles=handles,title='Stations and uncertainty',loc='upper left',bbox_to_anchor=(0,.82),frameon=False,fontsize=8.5,title_fontsize=9)
-axleg.text(0,.02,'Heat index = 100 x (0.35 continuous risk + 0.25 population\n+ 0.25 vulnerability + 0.15 deficit).\nRisk: context-only model extrapolated over the grid.\nSocial components interpolated from stations (IDW).\nThe surface is a prioritization hypothesis, with explicit\nuncertainty where support is weak.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
+axleg.text(0,.02,'Vulnerability index = 100 x (0.35 continuous risk + 0.25 population\n+ 0.25 vulnerability + 0.15 deficit).\nRisk: context-only model extrapolated over the grid.\nSocial components interpolated from stations (IDW).\nThe surface is a prioritization hypothesis, with explicit\nuncertainty where support is weak.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
 for a,title,ext in [(axc,'Zoom · Laguna de Cajititlán',(-103.40,20.39,-103.27,20.45)),(axz,'Zoom · Laguna de Zapotlán',(-103.515,19.725,-103.44,19.785))]:
     overlay(a,ext,13); scalebar(a,ext,2,2); north(a); a.set_title(title,fontsize=10.5,fontweight='bold',loc='left',pad=6)
 fig.suptitle('Jalisco, Mexico: socio-environmental water-justice heat map',fontsize=19,fontweight='bold',x=.055,ha='left',y=.965)
