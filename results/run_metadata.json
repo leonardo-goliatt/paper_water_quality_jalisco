@@ -1,0 +1,23 @@
+{
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+  "waterml": "1.0.0",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "source_sha256": {
+    "run_experiments.py": "7e3c4493c5ad9ec2bf9b4920b29278b32327d6fa38fa04352c6e546d3e7afd3f",
+    "waterml/__init__.py": "459b3799cd0693c99be93b478e153fb0a88d00bed77d0a21985836989fcc8b8f",
+    "waterml/adaptation.py": "65cb7b1c94c7c2beb0f42d81521cb6d9ac619847bacbbf6f0a86e8c42cfa1319",
+    "waterml/budget.py": "9c4fd992eceea5fbb5fe8e5b24466dfaa1f6f7207ac0ccc940a15a94372c9a7d",
+    "waterml/data.py": "1e4bd6d040f2a69ab2d0ffdd7561150df4ca6a05f698dd6c916448276c967e53",
+    "waterml/experiments.py": "3594aa39733e83450babe899e82bf7be52b3f836c2677d7a3559a05116f08660",
+    "waterml/metrics.py": "a4093ed08e9edf3ddf7c8df825643144f7d277e80536af4e9c6ba288c7505d67",
+    "waterml/models.py": "a0804fbc34ddbd13078565df7f7acb1fe9c6691bd5d64a801c460fb809bf7ce7",
+    "waterml/reporting.py": "c1c27578083fc51741f41c7d3409cf5735210d0a1207e16a38ef72df22a8d318",
+    "waterml/splits.py": "de76b3b381bd6b25777c9db39d546c79714f7ae958c55a65d79405908f2d7ada"
+  },
+  "elapsed_seconds": 157.56
+}
