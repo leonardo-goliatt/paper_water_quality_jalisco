@@ -3,7 +3,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-base=Path('/home/hatch/workspace/jalisco_socioambiental'); out=base/'justice_map'
+base=Path(__file__).resolve().parents[1]; out=base/'justice_map'
 a=pd.read_csv(base/'analytic_table_climate.csv',parse_dates=['date'])
 s=pd.read_csv(base/'social/stations_social.csv')
 # observed risk per coordinate, shrinkage to body prevalence with prior strength 20

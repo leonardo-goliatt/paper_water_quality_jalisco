@@ -21,7 +21,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 BASE = Path(__file__).resolve().parent
-RAW = Path.home() / "workspace/paper_water_quality_jalisco/data/raw"
+RAW = Path(__file__).resolve().parents[1] / "data/raw"
 CACHE = BASE / "nasa_power_cache"
 CACHE.mkdir(exist_ok=True)
 PARAMS = ["PRECTOTCORR", "T2M", "RH2M", "WS2M", "ALLSKY_SFC_SW_DWN", "PS"]

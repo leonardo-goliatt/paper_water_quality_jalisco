@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd, numpy as np, json, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -8,7 +9,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 from scipy.spatial import cKDTree
-base='/home/hatch/workspace/jalisco_socioambiental'; out=base+'/continuous_map'; os.makedirs(out,exist_ok=True)
+base=str(Path(__file__).resolve().parents[1]); out=base+'/continuous_map'; os.makedirs(out,exist_ok=True)
 d=pd.read_csv(base+'/final/analytic_table_all_layers.csv')
 # context features: static/buffer/climate/landscape, exclude probe/target/ids/date/station/body/lat/lon and lag QA
 exclude={'row_id','temp','ph','do','ec','turb','cf','date','station','body','lat','lon','y','ec_log','turb_log1p'}

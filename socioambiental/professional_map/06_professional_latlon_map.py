@@ -13,7 +13,7 @@ from matplotlib.patches import Polygon as MplPolygon, Rectangle, FancyArrow
 import matplotlib.patheffects as pe
 from PIL import Image
 
-ROOT=Path.home()/'workspace/jalisco_socioambiental'
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'professional_map'; CACHE=OUT/'cache'; CACHE.mkdir(parents=True,exist_ok=True)
 DATA=ROOT/'justice_map/justice_index_stations.csv'
 R=6378137.0
