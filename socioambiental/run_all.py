@@ -15,7 +15,7 @@ STEPS=[
  ('justice_map','justice_map/05_justice_index_map.py'),
  ('professional_map','professional_map/06_professional_latlon_map.py'),
  ('continuous_map','continuous_map/07_continuous_surface.py'),
- ('heat_map','heat_map/08_justice_climate_heat_map.py'),
+ ('heat_map','heat_map/08_socioenvironmental_water_justice_heat_map.py'),
 ]
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--from',dest='start',choices=[s[0] for s in STEPS]); ap.add_argument('--only',choices=[s[0] for s in STEPS]); ap.add_argument('--list',action='store_true'); a=ap.parse_args()
