@@ -10,7 +10,7 @@ Acesso usado (publico, sem chave): Open-Meteo Historical Weather API.
   real do ERA5-Land ficam pendentes de CDS/GEE com credencial.
 Defasagens usam dias estritamente anteriores a coleta.
 """
-import hashlib, json, time, urllib.parse, urllib.request
+import argparse, hashlib, json, time, urllib.parse, urllib.request
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -26,9 +26,9 @@ START, END = "2008-11-01", "2024-02-29"
 WINDOWS = (1, 3, 7, 14, 30, 90)
 API = "https://archive-api.open-meteo.com/v1/archive?"
 
-def fetch(name, params):
+def fetch(name, params, force=False):
     path = CACHE / name
-    if path.exists() and path.stat().st_size > 1000:
+    if not force and path.exists() and path.stat().st_size > 1000:
         return json.loads(path.read_text()), path
     url = API + urllib.parse.urlencode(params)
     for attempt in range(8):
@@ -49,8 +49,9 @@ def as_list(doc):
     return doc if isinstance(doc, list) else [doc]
 
 def main():
-    if (BASE/"analytic_table_era5.csv").exists():
-        print("ERA5 analytic table already present; skipping download and rebuild. Delete it to force refresh."); return
+    ap=argparse.ArgumentParser(); ap.add_argument('--force',action='store_true',help='download again even if outputs/cache exist'); args=ap.parse_args()
+    if not args.force and (BASE/"analytic_table_era5.csv").exists():
+        print("ERA5 analytic table already present; skipping download and rebuild. Use --force to download again."); return
     stations = pd.read_csv(ROOT / "stations_inventory.csv", dtype={"Clave": str})
     coords = sorted(set(zip(stations.latitud, stations.longitud)))
     print("coordenadas unicas", len(coords), flush=True)
@@ -59,7 +60,7 @@ def main():
     # ERA5 diario: precipitacao, vento, ET0, temperatura (contraste)
     for i in range(0, len(coords), 2):
         batch = coords[i:i+2]
-        doc, path = fetch(f"era5_daily_pair{i//2}.json", {
+        doc, path = fetch(f"era5_daily_pair{i//2}.json", force=args.force, params={
             "latitude": ",".join(str(c[0]) for c in batch),
             "longitude": ",".join(str(c[1]) for c in batch),
             "start_date": START, "end_date": END,
@@ -80,7 +81,7 @@ def main():
     for i in range(0, len(coords), 5):
         batch = coords[i:i+5]
         for y0, y1 in year_blocks:
-            doc, path = fetch(f"era5land_hourly_batch{i//5}_{y0}_{y1}.json", {
+            doc, path = fetch(f"era5land_hourly_batch{i//5}_{y0}_{y1}.json", force=args.force, params={
                 "latitude": ",".join(str(c[0]) for c in batch),
                 "longitude": ",".join(str(c[1]) for c in batch),
                 "start_date": max(START, f"{y0}-01-01"), "end_date": min(END, f"{y1}-12-31"),
@@ -185,7 +186,7 @@ def main():
                 f"{tag}_era_full": probe + era_cols,
                 "era_reduced_only": era_reduced}
     models = {
-        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000)),
+        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(alpha=1, max_iter=1000)),
         "HGB": lambda: HistGradientBoostingClassifier(max_iter=120, learning_rate=0.06,
                                                       max_leaf_nodes=15, random_state=42)}
     def run(frame, setdict, label):

@@ -346,8 +346,13 @@ def terrain_features(stations, refresh=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--force", action="store_true", help="download again even if outputs/cache exist")
     ap.add_argument("--shard", default=None, help="i/n: only prefetch Overpass cache for shard i of n")
     args = ap.parse_args()
+    outputs=[BASE/"station_features.csv",BASE/"features_by_clave.csv",BASE/"metadata.json"]
+    if not (args.force or args.refresh or args.shard) and all(x.exists() for x in outputs):
+        print("Infrastructure outputs already present; skipping download and rebuild. Use --force to download again."); return
+    if args.force: args.refresh=True
     inv = pd.read_csv(ROOT / "stations_inventory.csv")
     stations = inv.drop_duplicates(["latitud","longitud"]).reset_index(drop=True)
     aliases = inv.groupby(["latitud","longitud"]).agg(

@@ -8,7 +8,7 @@ in social/raw. Buffer population for AGEB polygons uses areal interpolation
 locality population when its CONAPO point falls inside the buffer.
 """
 from pathlib import Path
-import hashlib, io, json, math, time, zipfile
+import argparse, hashlib, io, json, math, time, zipfile
 import numpy as np
 import pandas as pd
 import urllib.request
@@ -45,15 +45,15 @@ def sha256(path):
             h.update(chunk)
     return h.hexdigest()
 
-def ensure_sources():
+def ensure_sources(force=False):
     RAW.mkdir(parents=True, exist_ok=True)
     manifest = []
     for canonical, url in SOURCES.items():
         path = RAW / canonical
         alias = RAW / ALIASES[canonical]
-        if not path.exists() and alias.exists():
+        if not force and not path.exists() and alias.exists():
             path = alias
-        if not path.exists():
+        if force or not path.exists():
             last=None
             for attempt in range(5):
                 try:
@@ -113,12 +113,12 @@ def read_inegi(zip_path, marker, usecols):
         raise RuntimeError(f"Could not read {name}")
 
 def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('--force',action='store_true',help='download again even if outputs/cache exist'); args=ap.parse_args()
     outputs=[SOCIAL/"stations_social.csv",SOCIAL/"social_summary.json",SOCIAL/"source_manifest.json"]
-    raw_missing=[k for k in SOURCES if not (RAW/k).exists() and not (RAW/ALIASES[k]).exists()]
-    if raw_missing and all(x.exists() for x in outputs):
-        print("Social outputs already present; skipping download and rebuild. Delete outputs to force refresh.")
+    if not args.force and all(x.exists() for x in outputs):
+        print("Social outputs already present; skipping download and rebuild. Use --force to download again.")
         return
-    manifest = ensure_sources()
+    manifest = ensure_sources(force=args.force)
     paths = {k: (RAW / k if (RAW / k).exists() else RAW / ALIASES[k]) for k in SOURCES}
 
     stations = pd.read_csv(ROOT / "stations_inventory.csv")

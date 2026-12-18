@@ -3,6 +3,7 @@
 from pathlib import Path
 import sys, math
 import numpy as np, pandas as pd
+import warnings; warnings.filterwarnings('ignore',message='Unable to import Axes3D.*')
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D

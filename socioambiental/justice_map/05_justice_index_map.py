@@ -1,5 +1,6 @@
 import pandas as pd, numpy as np, json
 from pathlib import Path
+import warnings; warnings.filterwarnings('ignore',message='Unable to import Axes3D.*')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

@@ -4,7 +4,7 @@
 Outputs station-level aggregates only. Raw public catalogs are cached under raw/.
 No holder names or tax IDs are requested from REPDA.
 """
-import io, json, math, os, re, subprocess, time, zipfile
+import argparse, io, json, math, os, re, subprocess, sys, time, zipfile
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -18,6 +18,10 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (research extraction; Jalisco water qualit
 BBOX = (-104.35, 19.45, -102.05, 21.85)  # lonmin, latmin, lonmax, latmax
 BUFFERS_KM = [1, 3, 5, 10, 25]
 STATUS = {}
+_args=argparse.ArgumentParser(); _args.add_argument('--force',action='store_true',help='download again even if outputs exist'); _args=_args.parse_args()
+_outputs=[BASE/"station_pressure_features.csv",BASE/"unique_coordinate_pressure_features.csv",BASE/"extraction_summary.json"]
+if not _args.force and all(x.exists() for x in _outputs):
+    print("Pressure outputs already present; skipping download and rebuild. Use --force to download again."); sys.exit(0)
 
 def get(url, **kw):
     last = None
@@ -393,3 +397,10 @@ summary = {
 }
 (BASE / "extraction_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
 print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+# Keep the joined table used downstream in sync when soil/nightlights exist.
+_soil=BASE/"station_soil_nightlights.csv"
+if _soil.exists():
+    _soil_df=pd.read_csv(_soil,low_memory=False)
+    _extra=[c for c in _soil_df.columns if c not in merged.columns]
+    merged.merge(_soil_df[["Clave"]+_extra],on="Clave",how="left").to_csv(BASE/"station_pressure_all.csv",index=False)

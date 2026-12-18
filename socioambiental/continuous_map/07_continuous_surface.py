@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd, numpy as np, json, os
+import warnings; warnings.filterwarnings('ignore',message='Unable to import Axes3D.*')
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
@@ -10,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 from scipy.spatial import cKDTree
 base=str(Path(__file__).resolve().parents[1]); out=base+'/continuous_map'; os.makedirs(out,exist_ok=True)
-d=pd.read_csv(base+'/final/analytic_table_all_layers.csv')
+d=pd.read_csv(base+'/final/analytic_table_all_layers.csv',low_memory=False)
 # context features: static/buffer/climate/landscape, exclude probe/target/ids/date/station/body/lat/lon and lag QA
 exclude={'row_id','temp','ph','do','ec','turb','cf','date','station','body','lat','lon','y','ec_log','turb_log1p'}
 feats=[]
@@ -25,7 +26,7 @@ feats=list(dict.fromkeys(pref+feats))[:45]
 X=d[feats].replace([np.inf,-np.inf],np.nan); y=d.y.astype(int)
 def models():
  return {
- 'logistic':make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(C=.1,max_iter=1000)),
+ 'logistic':make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(alpha=10,max_iter=1000)),
  'hgb':make_pipeline(SimpleImputer(strategy='median'),HistGradientBoostingClassifier(max_iter=150,learning_rate=.05,max_leaf_nodes=15,random_state=42)),
  'rf':make_pipeline(SimpleImputer(strategy='median'),RandomForestClassifier(n_estimators=120,min_samples_leaf=5,n_jobs=-1,random_state=42))}
 # honest validation leave-one-body-out and spatial blocks (lat/lon clusters via rounded 0.5deg)

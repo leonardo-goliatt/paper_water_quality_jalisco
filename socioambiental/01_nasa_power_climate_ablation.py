@@ -5,6 +5,7 @@ e clima anteriores a data da coleta, junta as coletas core5 e probe4 e compara
 conjuntos de variaveis em corpo novo, corpo novo e futuro e temporal.
 Saidas em JSON e CSV ao lado deste script. Sem push.
 """
+import argparse
 import hashlib
 import json
 import time
@@ -28,11 +29,11 @@ PARAMS = ["PRECTOTCORR", "T2M", "RH2M", "WS2M", "ALLSKY_SFC_SW_DWN", "PS"]
 START, END = "20081101", "20240229"
 
 
-def fetch(coord):
+def fetch(coord, force=False):
     lat, lon = coord
     name = f"power_{lat:.6f}_{lon:.6f}.json"
     path = CACHE / name
-    if path.exists() and path.stat().st_size > 1000:
+    if not force and path.exists() and path.stat().st_size > 1000:
         return path
     url = (
         "https://power.larc.nasa.gov/api/temporal/daily/point?parameters="
@@ -95,12 +96,16 @@ def climate_features(series, when):
 
 
 def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('--force',action='store_true',help='download again even if outputs/cache exist'); args=ap.parse_args()
+    outputs=[BASE/'analytic_table_climate.csv',BASE/'climate_ablation_results.json']
+    if not args.force and all(x.exists() for x in outputs):
+        print('Climate outputs already present; skipping download and rebuild. Use --force to download again.'); return
     stations = pd.read_csv(BASE / "stations_inventory.csv", dtype={"Clave": str})
     stations["Clave"] = stations["Clave"].astype(str).str.strip()
     coords = sorted(set(zip(stations["latitud"], stations["longitud"])))
     print(f"coordenadas unicas: {len(coords)}")
     with ThreadPoolExecutor(max_workers=5) as ex:
-        paths = list(ex.map(fetch, coords))
+        paths = list(ex.map(lambda c: fetch(c, force=args.force), coords))
     series_by_coord = {c: load_series(p) for c, p in zip(coords, paths)}
     coord_of = {r.Clave: (r.latitud, r.longitud) for r in stations.itertuples()}
     body_of = {r.Clave: r.Cuenca for r in stations.itertuples()}
@@ -160,7 +165,7 @@ def main():
     sets4 = {"probe4": probe4, "probe4_climate": probe4 + climate_cols,
              "climate_only": climate_cols}
     models = {
-        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000)),
+        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(alpha=1, max_iter=1000)),
         "RF": lambda: RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=2, random_state=42),
         "HGB": lambda: HistGradientBoostingClassifier(max_iter=120, learning_rate=0.06, max_leaf_nodes=15, random_state=42),
     }

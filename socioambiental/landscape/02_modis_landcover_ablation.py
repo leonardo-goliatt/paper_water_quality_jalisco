@@ -5,6 +5,7 @@ Sources are public COGs mirrored by Microsoft Planetary Computer (MODIS
 Collection 6.1) and the public ESA WorldCover AWS bucket. MODIS features use
 only composites ending strictly before each collection date.
 """
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import hashlib, json, math, os, time
@@ -22,6 +23,7 @@ STAC='https://planetarycomputer.microsoft.com/api/stac/v1/search'
 SIGN='https://planetarycomputer.microsoft.com/api/sas/v1/sign'
 R_EARTH=6371007.181
 session=requests.Session()
+FORCE=False
 
 def sign(href):
     r=session.get(SIGN,params={'href':href},timeout=60);r.raise_for_status();return r.json()['href']
@@ -69,7 +71,7 @@ def zonal(arr,transform,stations,scale,valid,offset=0.0):
 def process_item(args):
     item,stations,bands=args
     cache=CACHE/(item['id']+'.json')
-    if cache.exists():return item['id'],json.loads(cache.read_text())
+    if cache.exists() and not FORCE:return item['id'],json.loads(cache.read_text())
     # stations whose 10km buffer can intersect tile: use proj geometry bounds
     coords=np.array(item['properties']['proj:geometry']['coordinates'][0])
     xmin,ymin=coords.min(axis=0);xmax,ymax=coords.max(axis=0)
@@ -197,7 +199,7 @@ def ablation(df):
       'probe4':['temp','ph','do','ec_log'],
       'probe4_climate_landscape':['temp','ph','do','ec_log']+climate+landscape,
     }
-    models={'Logistic':lambda:make_pipeline(StandardScaler(),LogisticRegression(C=1,max_iter=1000)),
+    models={'Logistic':lambda:make_pipeline(StandardScaler(),LogisticRegression(alpha=1,max_iter=1000)),
             'HGB':lambda:HistGradientBoostingClassifier(max_iter=120,learning_rate=.06,max_leaf_nodes=15,random_state=42)}
     rows=[]
     for scope,data in [('core5_4bodies',df[df.turb.notna()]),('probe4_5bodies',df)]:
@@ -224,8 +226,10 @@ def ablation(df):
     return per,macro
 
 def main():
-    if (Path(__file__).resolve().parent/"analytic_table_landscape.csv").exists():
-        print("Landscape analytic table already present; skipping download and rebuild. Delete it to force refresh."); return
+    global FORCE
+    ap=argparse.ArgumentParser(); ap.add_argument('--force',action='store_true',help='download again even if outputs/cache exist'); args=ap.parse_args(); FORCE=args.force
+    if not args.force and (OUT/"analytic_table_landscape.csv").exists():
+        print("Landscape analytic table already present; skipping download and rebuild. Use --force to download again."); return
     inv=pd.read_csv(ROOT/'stations_inventory.csv')
     stations=inv.drop_duplicates(['latitud','longitud']).copy().reset_index(drop=True)
     stations['station_coord_id']=[f'S{i+1:02d}' for i in range(len(stations))]

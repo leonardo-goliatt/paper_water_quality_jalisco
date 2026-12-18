@@ -5,6 +5,7 @@ Basemap: Esri World Street Map blended over World Light Gray, with enhanced line
 from pathlib import Path
 import io, json, math, requests
 import numpy as np, pandas as pd
+import warnings; warnings.filterwarnings('ignore',message='Unable to import Axes3D.*')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

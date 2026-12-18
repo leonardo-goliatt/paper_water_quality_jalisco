@@ -5,7 +5,7 @@ Run with GDAL_HTTP_UNSAFESSL=YES in this VM because the local proxy presents a
 certificate chain GDAL rejects. Values are stored with source scale factors
 applied where documented by the provider.
 """
-import json, math
+import argparse, json, math, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -14,6 +14,10 @@ from rasterio.warp import transform
 from rasterio.windows import from_bounds
 
 BASE = Path(__file__).resolve().parent
+_args=argparse.ArgumentParser(); _args.add_argument('--force',action='store_true',help='download again even if outputs exist'); _args=_args.parse_args()
+_outputs=[BASE/"station_soil_nightlights.csv",BASE/"soil_nightlights_summary.json"]
+if not _args.force and all(x.exists() for x in _outputs):
+    print("Soil/nightlights outputs already present; skipping download and rebuild. Use --force to download again."); sys.exit(0)
 stations = pd.read_csv(BASE.parent / "stations_inventory.csv").rename(
     columns={"latitud": "lat", "longitud": "lon"})
 unique = stations.drop_duplicates(["lat", "lon"]).copy()
@@ -74,3 +78,10 @@ merged.to_csv(BASE / "station_soil_nightlights.csv", index=False)
      "layers": status, "feature_columns": [c for c in out.columns if c not in ["lat", "lon"]]},
     ensure_ascii=False, indent=2))
 print(json.dumps(status, ensure_ascii=False, indent=2))
+
+# Keep the joined table used downstream in sync when pressure features exist.
+_pressure=BASE/"station_pressure_features.csv"
+if _pressure.exists():
+    _pressure_df=pd.read_csv(_pressure,low_memory=False)
+    _extra=[c for c in merged.columns if c not in _pressure_df.columns]
+    _pressure_df.merge(merged[["Clave"]+_extra],on="Clave",how="left").to_csv(BASE/"station_pressure_all.csv",index=False)
