@@ -9,3 +9,5 @@ pyproj
 pyshp
 pillow
 scipy
+numexpr
+bottleneck

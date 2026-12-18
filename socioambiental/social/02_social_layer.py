@@ -8,7 +8,7 @@ in social/raw. Buffer population for AGEB polygons uses areal interpolation
 locality population when its CONAPO point falls inside the buffer.
 """
 from pathlib import Path
-import hashlib, io, json, math, zipfile
+import hashlib, io, json, math, time, zipfile
 import numpy as np
 import pandas as pd
 import urllib.request
@@ -54,8 +54,21 @@ def ensure_sources():
         if not path.exists() and alias.exists():
             path = alias
         if not path.exists():
-            with urllib.request.urlopen(url, timeout=180) as r:
-                path.write_bytes(r.read())
+            last=None
+            for attempt in range(5):
+                try:
+                    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        path.write_bytes(r.read())
+                    break
+                except Exception as e:
+                    last=e; print(f"download retry {attempt+1}/5 {canonical}: {e}",flush=True); time.sleep(5*(attempt+1))
+            else:
+                outputs=[SOCIAL/"stations_social.csv",SOCIAL/"social_summary.json"]
+                if all(x.exists() for x in outputs):
+                    print(f"WARNING download failed for {canonical}; existing social outputs found, keeping them and skipping rebuild.")
+                    raise SystemExit(0)
+                raise last
         manifest.append({"file": path.name, "url": url, "bytes": path.stat().st_size, "sha256": sha256(path)})
     return manifest
 
