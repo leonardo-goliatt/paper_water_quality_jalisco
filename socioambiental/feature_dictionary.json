@@ -1,0 +1,12 @@
+{
+  "target_primary": "fecal_coliforms_gt_10000_mpn_100ml",
+  "probe5": ["temperature", "ph", "dissolved_oxygen", "electrical_conductivity", "turbidity"],
+  "climate_lags_days": [1, 3, 7, 14, 30, 90],
+  "climate_sources": ["NASA POWER daily", "ERA5-Land", "CHIRPS sensitivity"],
+  "landscape_buffers_m": [500, 1000, 3000, 5000, 10000],
+  "landscape_sources": ["MOD13Q1 NDVI EVI", "MOD11A2 LST", "MOD16A2 ET", "ESA WorldCover or MCD12Q1"],
+  "social_sources": ["CONAPO marginacion 2020 AGEB locality colonia municipality", "INEGI Census 2020 AGEB locality", "IIEG Jalisco layers", "WorldPop or GHSL"],
+  "ablations": ["probe5", "probe5_climate", "probe5_landscape", "probe5_social", "full_context", "context_only", "social_only"],
+  "validation": ["leave_one_body_out", "leave_one_body_and_future_out", "leave_station_out", "leave_campaign_out", "future_years", "spatial_blocks"],
+  "justice_metrics": ["population_weighted_capture", "vulnerable_population_weighted_capture", "missed_events_by_vulnerability", "minimum_coverage_by_group", "lab_cost_to_target_sensitivity_by_group"]
+}
