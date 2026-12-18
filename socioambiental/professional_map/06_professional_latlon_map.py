@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Professional lat/lon map of Jalisco justice-priority index.
-Basemap: Esri World Light Gray base and reference tiles. Inset boundaries: Mexico states GeoJSON.
+Basemap: Esri World Street Map blended over World Light Gray, with enhanced line contrast. Inset boundaries: Mexico states GeoJSON.
 """
 from pathlib import Path
 import io, json, math, requests
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Polygon as MplPolygon, Rectangle, FancyArrow
 import matplotlib.patheffects as pe
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'professional_map'; CACHE=OUT/'cache'; CACHE.mkdir(parents=True,exist_ok=True)
@@ -30,17 +30,22 @@ def tile_bounds(x,y,z):
     return lon0,lat(y+1),lon1,lat(y)
 
 def get_tile(z,x,y):
-    p=CACHE/f'esri_light_gray_{z}_{x}_{y}.png'
+    # Strong-line basemap: detailed street/river/boundary cartography kept
+    # dominant over a pale gray base, then contrast/sharpness enhanced so
+    # roads, rivers and administrative lines remain visible under overlays.
+    p=CACHE/f'esri_street_strong_{z}_{x}_{y}.png'
     if not p.exists():
-        base=f'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'
-        ref=f'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
-        rb=requests.get(base,headers=HEAD,timeout=30);rb.raise_for_status()
-        im=Image.open(io.BytesIO(rb.content)).convert('RGBA')
-        rr=requests.get(ref,headers=HEAD,timeout=30)
-        if rr.ok:
-            overlay=Image.open(io.BytesIO(rr.content)).convert('RGBA').resize(im.size)
-            im.alpha_composite(overlay)
-        im.convert('RGB').save(p)
+        light_url=f'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+        street_url=f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+        rl=requests.get(light_url,headers=HEAD,timeout=30);rl.raise_for_status()
+        rs=requests.get(street_url,headers=HEAD,timeout=30);rs.raise_for_status()
+        light=Image.open(io.BytesIO(rl.content)).convert('RGB')
+        street=Image.open(io.BytesIO(rs.content)).convert('RGB').resize(light.size)
+        im=Image.blend(light,street,0.78)
+        im=ImageEnhance.Contrast(im).enhance(1.22)
+        im=ImageEnhance.Color(im).enhance(0.82)
+        im=ImageEnhance.Sharpness(im).enhance(1.8)
+        im.save(p)
     return Image.open(p).convert('RGB')
 
 def basemap(ax,extent,z):
@@ -55,7 +60,22 @@ def basemap(ax,extent,z):
     blon0,blat0,_,_=tile_bounds(tx0,ty1,z);_,_,blon1,blat1=tile_bounds(tx1,ty0,z)
     bx0,by0=merc(blon0,blat0);bx1,by1=merc(blon1,blat1)
     ax.imshow(np.asarray(canvas),extent=[bx0,bx1,by0,by1],origin='upper',interpolation='bilinear',zorder=0)
-    X0,Y0=merc(lon0,lat0);X1,Y1=merc(lon1,lat1);ax.set_xlim(X0,X1);ax.set_ylim(Y0,Y1);ax.set_aspect('equal')
+    X0,Y0=merc(lon0,lat0);X1,Y1=merc(lon1,lat1);ax.set_xlim(X0,X1);ax.set_ylim(Y0,Y1);ax.set_aspect('equal');state_boundaries(ax,extent,zorder=2)
+
+def state_boundaries(ax,extent,zorder=7):
+    lon0,lat0,lon1,lat1=extent
+    try: gj=states()
+    except Exception: return
+    for f in gj['features']:
+        name=f['properties'].get('name')
+        geom=f['geometry']; polys=[geom['coordinates']] if geom['type']=='Polygon' else geom['coordinates'] if geom['type']=='MultiPolygon' else []
+        for poly in polys:
+            for ring in poly:
+                a=np.asarray(ring,float)
+                if len(a)==0 or a[:,0].max()<lon0 or a[:,0].min()>lon1 or a[:,1].max()<lat0 or a[:,1].min()>lat1: continue
+                x,y=merc(a[:,0],a[:,1])
+                ax.plot(x,y,color='white',lw=3.4 if name=='Jalisco' else 2.4,alpha=.75,zorder=zorder,solid_capstyle='round')
+                ax.plot(x,y,color='#111827' if name=='Jalisco' else '#374151',lw=1.9 if name=='Jalisco' else 1.15,alpha=.95,zorder=zorder+0.1,solid_capstyle='round')
 
 def graticule(ax,extent,dx,dy,labels=True,fs=7):
     lon0,lat0,lon1,lat1=extent
@@ -91,7 +111,7 @@ def plot_points(ax,d,cmap,norm,label_keys=None,label_fs=7,offsets=None):
     offsets=offsets or {}
     for body,g in d.groupby('bodies'):
         x,y=merc(g.lon,g.lat)
-        ax.scatter(x,y,s=38+g.justice_priority_index*1.55,c=g.justice_priority_index,cmap=cmap,norm=norm,marker=markers[body],edgecolors='#111827',linewidths=.75,zorder=10)
+        ax.scatter(x,y,s=38+g.justice_priority_index*1.55,c=g.justice_priority_index,cmap=cmap,norm=norm,marker=markers[body],edgecolors='#111827',linewidths=1.05,zorder=10)
     if label_keys:
         for _,r in d[d.station_keys.isin(label_keys)].iterrows():
             x,y=merc(r.lon,r.lat);dx,dy=offsets.get(r.station_keys,(7,7))
@@ -117,7 +137,7 @@ def inset(ax,extent):
     gj=states();ax.set_facecolor('#eef6f8')
     for f in gj['features']:
         jal=f['properties'].get('name')=='Jalisco'
-        draw_geom(ax,f['geometry'],facecolor='#f59e0b' if jal else '#e5e7eb',edgecolor='#6b7280',linewidth=.35,zorder=2)
+        draw_geom(ax,f['geometry'],facecolor='#f59e0b' if jal else '#e5e7eb',edgecolor='#111827' if jal else '#4b5563',linewidth=1.35 if jal else .7,zorder=2)
     lon0,lat0,lon1,lat1=extent
     ax.add_patch(Rectangle((lon0,lat0),lon1-lon0,lat1-lat0,fill=False,edgecolor='#b91c1c',lw=1.4,zorder=5))
     ax.set_xlim(-118,-86);ax.set_ylim(14,33);ax.set_aspect(1/math.cos(math.radians(23.5)));ax.set_xticks([]);ax.set_yticks([])

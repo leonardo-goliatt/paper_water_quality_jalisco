@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'heat_map'; OUT.mkdir(parents
 sys.path.insert(0,str(ROOT/'professional_map'))
 import importlib.util
 spec=importlib.util.spec_from_file_location('prof',ROOT/'professional_map/06_professional_latlon_map.py'); prof=importlib.util.module_from_spec(spec); spec.loader.exec_module(prof)
-merc,basemap,graticule,scalebar,north,inset=prof.merc,prof.basemap,prof.graticule,prof.scalebar,prof.north,prof.inset
+merc,basemap,graticule,scalebar,north,inset,state_boundaries=prof.merc,prof.basemap,prof.graticule,prof.scalebar,prof.north,prof.inset,prof.state_boundaries
 
 grid=pd.read_csv(ROOT/'continuous_map/grid_continuous_risk.csv')
 st=pd.read_csv(ROOT/'justice_map/justice_index_stations.csv')
@@ -37,14 +37,15 @@ markers={'Laguna de Cajititlán':'o','Laguna de Zapotlán':'s','Río Santiago':'
 
 def overlay(ax,extent,z,labels=False):
     basemap(ax,extent,z)
-    m=ax.pcolormesh(X,Y,Z,cmap=cmap,norm=norm,alpha=.62,shading='nearest',zorder=3)
+    m=ax.pcolormesh(X,Y,Z,cmap=cmap,norm=norm,alpha=.46,shading='nearest',zorder=3)
     # high uncertainty hatch/contour
     ax.contourf(X,Y,U,levels=[.55,1.01],colors='none',hatches=['///'],zorder=5)
-    ax.contour(X,Y,U,levels=[.55],colors=['#1f2937'],linewidths=.9,linestyles='--',zorder=6)
+    ax.contour(X,Y,U,levels=[.55],colors=['#1f2937'],linewidths=1.25,linestyles='--',zorder=6)
+    state_boundaries(ax,extent,zorder=7)
     graticule(ax,extent,.5 if extent[2]-extent[0]>1 else .02,.5 if extent[3]-extent[1]>1 else .02,fs=8 if extent[2]-extent[0]>1 else 6.5)
     sub=st[(st.lon>=extent[0])&(st.lon<=extent[2])&(st.lat>=extent[1])&(st.lat<=extent[3])]
     for body,g in sub.groupby('bodies'):
-        x,y=merc(g.lon,g.lat); ax.scatter(x,y,s=55,c='white',marker=markers[body],edgecolors='#111827',linewidths=1.0,zorder=10)
+        x,y=merc(g.lon,g.lat); ax.scatter(x,y,s=55,c='white',marker=markers[body],edgecolors='#111827',linewidths=1.25,zorder=10)
         ax.scatter(x,y,s=18,c=g.justice_priority_index,cmap=cmap,norm=norm,marker=markers[body],edgecolors='none',zorder=11)
     if labels:
         for _,r in sub.nsmallest(8,'rank').iterrows():
