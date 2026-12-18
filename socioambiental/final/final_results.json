@@ -1,0 +1,463 @@
+{
+  "rows": 3981,
+  "columns": 742,
+  "bodies": [
+    "cajititlan",
+    "santiago",
+    "verde",
+    "zapotlan",
+    "zula_lerma"
+  ],
+  "date_min": "2009-02-10",
+  "date_max": "2024-02-22",
+  "eligible": {
+    "probe4": 3712,
+    "core5": 3222
+  },
+  "layers": {
+    "month": [
+      "month_sin",
+      "month_cos"
+    ],
+    "nasa": [
+      "precip_sum_3d",
+      "precip_sum_7d",
+      "precip_sum_30d",
+      "precip_api30",
+      "dry_days_before"
+    ],
+    "era5": [
+      "era_precip_sum_3d",
+      "era_precip_sum_7d",
+      "era_precip_sum_30d",
+      "era_precip_api30",
+      "era_soil_7_28_mean_7d",
+      "era_precip_minus_et0_30d"
+    ],
+    "modis": [
+      "ndvi_mean90_3000m",
+      "evi_mean90_3000m",
+      "lst_day_c_mean90_3000m",
+      "lst_night_c_mean90_3000m",
+      "ndvi_latest_3000m"
+    ],
+    "landcover": [
+      "lc_crop_3000m",
+      "lc_built_3000m",
+      "lc_tree_3000m",
+      "lc_water_3000m",
+      "lc_grass_3000m",
+      "lc_bare_3000m"
+    ],
+    "social": [
+      "vulnerability_imn_5km",
+      "log1p_population_5km",
+      "soc_ageb_buffer5km_pct_no_water_popweighted",
+      "soc_ageb_buffer5km_pct_no_drainage_toilet_popweighted",
+      "soc_ageb_buffer5km_pct_no_health_popweighted",
+      "soc_ageb_buffer5km_pct_no_basic_education_popweighted",
+      "log1p_soc_nearest_locality_distance_m"
+    ],
+    "pressure": [
+      "log1p_prs_repda_discharge_n_3km",
+      "log1p_prs_repda_discharge_n_10km",
+      "log1p_prs_repda_discharge_nearest_km",
+      "log1p_prs_ptar_operating_n_10km",
+      "log1p_prs_ptar_out_n_10km",
+      "log1p_prs_ptar_operating_operating_lps_sum_10km",
+      "log1p_prs_repda_surface_n_10km",
+      "log1p_prs_repda_groundwater_n_10km",
+      "log1p_prs_hydrorivers_upland_skm",
+      "log1p_prs_hydrorivers_dis_av_cms",
+      "prs_hydrorivers_ord_stra",
+      "log1p_prs_viirs_2023_mean_5km"
+    ],
+    "infrastructure": [
+      "inf_road_density_km_km2_3000m",
+      "log1p_inf_major_road_nearest_m",
+      "log1p_inf_settlement_nearest_m",
+      "inf_settlement_count_5000m",
+      "log1p_inf_wastewater_nearest_m",
+      "inf_wastewater_count_5000m",
+      "inf_industrial_area_fraction_3000m",
+      "inf_urban_landuse_area_fraction_3000m",
+      "log1p_inf_drinking_water_nearest_m",
+      "log1p_inf_health_nearest_m"
+    ],
+    "terrain": [
+      "inf_srtm30_elevation_m",
+      "inf_srtm30_slope_deg_90m",
+      "inf_srtm30_relief_1000m",
+      "inf_srtm30_elev_std_1000m"
+    ],
+    "landscape": [
+      "ndvi_mean90_3000m",
+      "evi_mean90_3000m",
+      "lst_day_c_mean90_3000m",
+      "lst_night_c_mean90_3000m",
+      "ndvi_latest_3000m",
+      "lc_crop_3000m",
+      "lc_built_3000m",
+      "lc_tree_3000m",
+      "lc_water_3000m",
+      "lc_grass_3000m",
+      "lc_bare_3000m"
+    ],
+    "infra_terrain": [
+      "inf_road_density_km_km2_3000m",
+      "log1p_inf_major_road_nearest_m",
+      "log1p_inf_settlement_nearest_m",
+      "inf_settlement_count_5000m",
+      "log1p_inf_wastewater_nearest_m",
+      "inf_wastewater_count_5000m",
+      "inf_industrial_area_fraction_3000m",
+      "inf_urban_landuse_area_fraction_3000m",
+      "log1p_inf_drinking_water_nearest_m",
+      "log1p_inf_health_nearest_m",
+      "inf_srtm30_elevation_m",
+      "inf_srtm30_slope_deg_90m",
+      "inf_srtm30_relief_1000m",
+      "inf_srtm30_elev_std_1000m"
+    ]
+  },
+  "coverage": [
+    {
+      "layer": "nasa",
+      "n_features": 5,
+      "mean_nonmissing": 1.0,
+      "min_nonmissing": 1.0,
+      "features": "precip_sum_3d;precip_sum_7d;precip_sum_30d;precip_api30;dry_days_before"
+    },
+    {
+      "layer": "era5",
+      "n_features": 6,
+      "mean_nonmissing": 1.0,
+      "min_nonmissing": 1.0,
+      "features": "era_precip_sum_3d;era_precip_sum_7d;era_precip_sum_30d;era_precip_api30;era_soil_7_28_mean_7d;era_precip_minus_et0_30d"
+    },
+    {
+      "layer": "modis",
+      "n_features": 5,
+      "mean_nonmissing": 0.9999497613664907,
+      "min_nonmissing": 0.9997488068324542,
+      "features": "ndvi_mean90_3000m;evi_mean90_3000m;lst_day_c_mean90_3000m;lst_night_c_mean90_3000m;ndvi_latest_3000m"
+    },
+    {
+      "layer": "landcover",
+      "n_features": 6,
+      "mean_nonmissing": 1.0,
+      "min_nonmissing": 1.0,
+      "features": "lc_crop_3000m;lc_built_3000m;lc_tree_3000m;lc_water_3000m;lc_grass_3000m;lc_bare_3000m"
+    },
+    {
+      "layer": "social",
+      "n_features": 7,
+      "mean_nonmissing": 0.8774177342376289,
+      "min_nonmissing": 0.7854810349158503,
+      "features": "vulnerability_imn_5km;log1p_population_5km;soc_ageb_buffer5km_pct_no_water_popweighted;soc_ageb_buffer5km_pct_no_drainage_toilet_popweighted;soc_ageb_buffer5km_pct_no_health_popweighted;soc_ageb_buffer5km_pct_no_basic_education_popweighted;log1p_soc_nearest_locality_distance_m"
+    },
+    {
+      "layer": "pressure",
+      "n_features": 12,
+      "mean_nonmissing": 1.0,
+      "min_nonmissing": 1.0,
+      "features": "log1p_prs_repda_discharge_n_3km;log1p_prs_repda_discharge_n_10km;log1p_prs_repda_discharge_nearest_km;log1p_prs_ptar_operating_n_10km;log1p_prs_ptar_out_n_10km;log1p_prs_ptar_operating_operating_lps_sum_10km;log1p_prs_repda_surface_n_10km;log1p_prs_repda_groundwater_n_10km;log1p_prs_hydrorivers_upland_skm;log1p_prs_hydrorivers_dis_av_cms;prs_hydrorivers_ord_stra;log1p_prs_viirs_2023_mean_5km"
+    },
+    {
+      "layer": "infrastructure",
+      "n_features": 10,
+      "mean_nonmissing": 0.8669680984677217,
+      "min_nonmissing": 0.289123335845265,
+      "features": "inf_road_density_km_km2_3000m;log1p_inf_major_road_nearest_m;log1p_inf_settlement_nearest_m;inf_settlement_count_5000m;log1p_inf_wastewater_nearest_m;inf_wastewater_count_5000m;inf_industrial_area_fraction_3000m;inf_urban_landuse_area_fraction_3000m;log1p_inf_drinking_water_nearest_m;log1p_inf_health_nearest_m"
+    },
+    {
+      "layer": "terrain",
+      "n_features": 4,
+      "mean_nonmissing": 1.0,
+      "min_nonmissing": 1.0,
+      "features": "inf_srtm30_elevation_m;inf_srtm30_slope_deg_90m;inf_srtm30_relief_1000m;inf_srtm30_elev_std_1000m"
+    }
+  ],
+  "best_macro": [
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic+landscape",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7846873758691377,
+      "ap": 0.7202990947836123,
+      "brier": 0.21046213966328692,
+      "capture30": 0.5602636123566356,
+      "auc_sd": 0.027583097081814504,
+      "n_features": 28
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic+landscape",
+      "model": "logistic",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7845319526640552,
+      "ap": 0.6787664700760603,
+      "brier": 0.17367528707251378,
+      "capture30": 0.49364931045965527,
+      "auc_sd": 0.08094312159130816,
+      "n_features": 29
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "context_only_full",
+      "model": "hgb",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7831803327390392,
+      "ap": 0.671996206516677,
+      "brier": 0.15571534802625592,
+      "capture30": 0.500989671248292,
+      "auc_sd": 0.04365616029035638,
+      "n_features": 57
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+full_reduced",
+      "model": "hgb",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7807075986457833,
+      "ap": 0.7592560820298027,
+      "brier": 0.15716698510406013,
+      "capture30": 0.5185554388140595,
+      "auc_sd": 0.06858509073284107,
+      "n_features": 62
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+full_reduced",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7801750593113693,
+      "ap": 0.7250696349243475,
+      "brier": 0.19734444767020146,
+      "capture30": 0.5361077682007915,
+      "auc_sd": 0.04714271221639471,
+      "n_features": 61
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+modis",
+      "model": "logistic",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7750001564005589,
+      "ap": 0.7204672960411828,
+      "brier": 0.2078475759255577,
+      "capture30": 0.5120174365864021,
+      "auc_sd": 0.04551884623776134,
+      "n_features": 10
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic+landscape",
+      "model": "hgb",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7727243352768043,
+      "ap": 0.7066463060717975,
+      "brier": 0.1602306067818883,
+      "capture30": 0.5245006430351258,
+      "auc_sd": 0.07527165915792096,
+      "n_features": 29
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+landscape",
+      "model": "logistic",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7715703001117833,
+      "ap": 0.6620230081399412,
+      "brier": 0.17558881072789626,
+      "capture30": 0.49364931045965527,
+      "auc_sd": 0.09130706576952817,
+      "n_features": 16
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic+landscape",
+      "model": "logistic",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.768513788570967,
+      "ap": 0.6660637910008427,
+      "brier": 0.26186025087488857,
+      "capture30": 0.517808702924982,
+      "auc_sd": 0.12416331647942568,
+      "n_features": 28
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "config": "probe+dynamic+landscape",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 3712,
+      "auc": 0.7639039679068481,
+      "ap": 0.6767100754795374,
+      "brier": 0.18606175302196998,
+      "capture30": 0.5317783907709,
+      "auc_sd": 0.05843175206452839,
+      "n_features": 28
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic",
+      "model": "hgb",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7637297049363659,
+      "ap": 0.7226983794281403,
+      "brier": 0.1743632375877064,
+      "capture30": 0.5138087487225418,
+      "auc_sd": 0.025466245401345736,
+      "n_features": 23
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7635954762732242,
+      "ap": 0.6814594965564021,
+      "brier": 0.18386525360270284,
+      "capture30": 0.5307559107559108,
+      "auc_sd": 0.07604709466691714,
+      "n_features": 22
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+landscape",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7582370896674215,
+      "ap": 0.6600116896527404,
+      "brier": 0.20659337869520594,
+      "capture30": 0.5063508584438817,
+      "auc_sd": 0.033293264168953195,
+      "n_features": 15
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+full_reduced",
+      "model": "logistic",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.757686878140991,
+      "ap": 0.6710317221604527,
+      "brier": 0.20315671037071356,
+      "capture30": 0.5305359756522547,
+      "auc_sd": 0.09072872285747921,
+      "n_features": 61
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+dynamic",
+      "model": "logistic",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7562726384047719,
+      "ap": 0.6927704347740082,
+      "brier": 0.1991921987467946,
+      "capture30": 0.4998421119110774,
+      "auc_sd": 0.05667261870075907,
+      "n_features": 23
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "context_only_full",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7538197585364992,
+      "ap": 0.6388282918901458,
+      "brier": 0.23351929426773732,
+      "capture30": 0.5359466889699448,
+      "auc_sd": 0.05553092101778975,
+      "n_features": 57
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "config": "probe+full_reduced",
+      "model": "hgb",
+      "folds": 5,
+      "n_test": 3712,
+      "auc": 0.75347322166564,
+      "ap": 0.6586071643135218,
+      "brier": 0.1820273202589029,
+      "capture30": 0.5318040395405396,
+      "auc_sd": 0.07694882618445524,
+      "n_features": 61
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new_future",
+      "config": "probe+landscape",
+      "model": "logistic",
+      "folds": 5,
+      "n_test": 809,
+      "auc": 0.7527402669089488,
+      "ap": 0.6480206967284697,
+      "brier": 0.26022632383287214,
+      "capture30": 0.5199898551061342,
+      "auc_sd": 0.1477600878663569,
+      "n_features": 15
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+terrain",
+      "model": "hgb",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7514756174483885,
+      "ap": 0.6896056171792995,
+      "brier": 0.15912855553247984,
+      "capture30": 0.4806766509352716,
+      "auc_sd": 0.024260207783377733,
+      "n_features": 9
+    },
+    {
+      "probe": "core5",
+      "scenario": "body_new_future",
+      "config": "probe+landcover",
+      "model": "logistic",
+      "folds": 4,
+      "n_test": 612,
+      "auc": 0.7502612642318155,
+      "ap": 0.6476446969385489,
+      "brier": 0.17968967667862926,
+      "capture30": 0.4462592005695454,
+      "auc_sd": 0.09483083276009073,
+      "n_features": 11
+    }
+  ]
+}

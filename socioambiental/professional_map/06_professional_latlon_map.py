@@ -121,7 +121,7 @@ def inset(ax,extent):
     lon0,lat0,lon1,lat1=extent
     ax.add_patch(Rectangle((lon0,lat0),lon1-lon0,lat1-lat0,fill=False,edgecolor='#b91c1c',lw=1.4,zorder=5))
     ax.set_xlim(-118,-86);ax.set_ylim(14,33);ax.set_aspect(1/math.cos(math.radians(23.5)));ax.set_xticks([]);ax.set_yticks([])
-    ax.set_title('México · Jalisco em laranja',fontsize=8.5,fontweight='bold',color='#111827',pad=4)
+    ax.set_title('Mexico · Jalisco in orange',fontsize=8.5,fontweight='bold',color='#111827',pad=4)
     for s in ax.spines.values():s.set_color('#6b7280');s.set_linewidth(.8)
 
 def main():
@@ -141,23 +141,23 @@ def main():
     labels=[('Río Verde',-102.78,21.38),('Río Santiago',-103.72,20.88),('Río Zula-Lerma',-102.48,20.48),('Cajititlán',-103.48,20.42),('Zapotlán',-103.62,19.76),('Guadalajara',-103.43,20.65)]
     for t,lon,lat in labels:
         x,y=merc(lon,lat);ax.text(x,y,t,fontsize=9.5,fontweight='bold',color='#164e63',ha='center',zorder=9,path_effects=[pe.withStroke(linewidth=3.5,foreground='white',alpha=.9)])
-    scalebar(ax,extent,50,2);north(ax);ax.set_title('Estações e índice de prioridade de justiça',fontsize=13,fontweight='bold',loc='left',color='#111827',pad=8)
+    scalebar(ax,extent,50,2);north(ax);ax.set_title('Stations and justice priority index',fontsize=13,fontweight='bold',loc='left',color='#111827',pad=8)
     ax.set_xlabel('Longitude',fontsize=9);ax.set_ylabel('Latitude',fontsize=9)
     inset(axins,extent)
     # legend panel
-    axleg.axis('off');axleg.set_title('Leitura do mapa',fontsize=11,fontweight='bold',loc='left',color='#111827')
+    axleg.axis('off');axleg.set_title('How to read the map',fontsize=11,fontweight='bold',loc='left',color='#111827')
     markers={'Laguna de Cajititlán':'o','Laguna de Zapotlán':'s','Río Santiago':'^','Río Verde':'D','Río Zula-Lerma':'P'}
     handles=[Line2D([0],[0],marker=m,color='none',markerfacecolor='#fca5a5',markeredgecolor='#111827',markersize=9,label=b) for b,m in markers.items()]
-    leg=axleg.legend(handles=handles,title='Corpo hídrico (forma)',loc='upper left',frameon=False,fontsize=8.5,title_fontsize=9)
+    leg=axleg.legend(handles=handles,title='Water body (symbol shape)',loc='upper left',frameon=False,fontsize=8.5,title_fontsize=9)
     axleg.add_artist(leg)
     # size examples manually
-    axleg.text(0,.43,'Cor e tamanho: índice de justiça',fontsize=9,fontweight='bold',transform=axleg.transAxes)
+    axleg.text(0,.43,'Color and size: justice index',fontsize=9,fontweight='bold',transform=axleg.transAxes)
     for i,val in enumerate([30,50,70]):
         axleg.scatter([.12+i*.28],[.32],s=38+val*1.55,c=[val],cmap=cmap,norm=norm,edgecolors='#111827',transform=axleg.transAxes,clip_on=False)
         axleg.text(.12+i*.28,.235,str(val),ha='center',fontsize=8.5,transform=axleg.transAxes)
     sm=plt.cm.ScalarMappable(norm=norm,cmap=cmap);cb=fig.colorbar(sm,ax=axleg,orientation='horizontal',fraction=.055,pad=.02,aspect=22)
-    cb.set_label('Índice de prioridade de justiça (0–100)',fontsize=8.5);cb.ax.tick_params(labelsize=8)
-    axleg.text(0,.015,'Índice = 100×(0,35 risco + 0,25 população\n+ 0,25 vulnerabilidade + 0,15 déficit).\nComponentes em percentis entre 50 coordenadas.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
+    cb.set_label('Justice priority index (0-100)',fontsize=8.5);cb.ax.tick_params(labelsize=8)
+    axleg.text(0,.015,'Index = 100 x (0.35 risk + 0.25 population\n+ 0.25 vulnerability + 0.15 deficit).\nComponents are percentiles across 50 coordinates.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
     # zooms
     zooms=[(axc,'Zoom · Laguna de Cajititlán',(-103.40,20.39,-103.27,20.45),13,2), (axz,'Zoom · Laguna de Zapotlán',(-103.515,19.725,-103.44,19.785),13,2)]
     for a,title,ext,z,km in zooms:
@@ -165,10 +165,10 @@ def main():
         sub=d[(d.lon>=ext[0])&(d.lon<=ext[2])&(d.lat>=ext[1])&(d.lat<=ext[3])]
         offs={k:v for k,v in zip(sub.station_keys,[(7,7),(-34,7),(7,-15),(-34,-15)]*10)};offs.update({'LC-02;15':(-52,8),'LC-03;20':(8,8),'LC-05;22':(8,-14),'LC-04;16':(-52,-14),'18':(8,-15),'17':(8,-15)});plot_points(a,sub,cmap,norm,label_keys=list(sub.station_keys),label_fs=6.7,offsets=offs)
         scalebar(a,ext,km,2);north(a);a.set_title(title,fontsize=10.5,fontweight='bold',loc='left',color='#111827',pad=6)
-    fig.suptitle('Jalisco, México: prioridade justa de monitoramento da qualidade da água',fontsize=19,fontweight='bold',color='#111827',x=.055,ha='left',y=.965)
-    fig.text(.055,.925,'50 coordenadas únicas · coliformes fecais acima de 10.000 NMP/100 ml · risco observado, população exposta, vulnerabilidade e déficit de cobertura',fontsize=11,color='#374151')
-    fig.text(.055,.025,'Basemap: Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors · Limites do inset: GeoJSON de estados do México (angelnmara/geojson) · Dados: justice_index_stations.csv · Projeção Web Mercator; graticule em lat/lon WGS84.',fontsize=7.5,color='#4b5563')
-    fig.text(.975,.025,'18/12/2026',fontsize=7.5,color='#4b5563',ha='right')
+    fig.suptitle('Jalisco, Mexico: equitable water-quality monitoring priority',fontsize=19,fontweight='bold',color='#111827',x=.055,ha='left',y=.965)
+    fig.text(.055,.925,'50 unique coordinates · fecal coliforms above 10,000 MPN/100 mL · observed risk, exposed population, vulnerability, and monitoring deficit',fontsize=11,color='#374151')
+    fig.text(.055,.025,'Basemap: Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors · Inset boundaries: Mexico states GeoJSON (angelnmara/geojson) · Data: justice_index_stations.csv · Web Mercator projection; WGS84 latitude/longitude graticule.',fontsize=7.5,color='#4b5563')
+    fig.text(.975,.025,'2026-12-18',fontsize=7.5,color='#4b5563',ha='right')
     fig.savefig(OUT/'jalisco_justice_index_professional_map.png',dpi=300,bbox_inches='tight',facecolor='white')
     fig.savefig(OUT/'jalisco_justice_index_professional_map.pdf',bbox_inches='tight',facecolor='white')
     print('saved',OUT)

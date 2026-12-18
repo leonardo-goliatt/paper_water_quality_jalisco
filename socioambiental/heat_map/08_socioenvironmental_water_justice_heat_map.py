@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Climate-justice heat map overlaid on professional basemap, Jalisco."""
+"""Socio-environmental water-justice heat map overlaid on a professional basemap, Jalisco."""
 from pathlib import Path
 import sys, math
 import numpy as np, pandas as pd
@@ -59,22 +59,22 @@ m=overlay(ax,extent,9,labels=True)
 for ext in [(-103.40,20.39,-103.27,20.45),(-103.515,19.725,-103.44,19.785)]:
     x0,y0=merc(ext[0],ext[1]);x1,y1=merc(ext[2],ext[3]);ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,fill=False,edgecolor='#0369a1',lw=1.5,ls='--',zorder=8))
 scalebar(ax,extent,50,2); north(ax)
-ax.set_title('Superfície contínua sobreposta ao basemap',fontsize=13,fontweight='bold',loc='left',pad=8)
+ax.set_title('Continuous surface overlaid on the basemap',fontsize=13,fontweight='bold',loc='left',pad=8)
 ax.set_xlabel('Longitude'); ax.set_ylabel('Latitude')
 inset(axins,extent)
-axleg.axis('off'); axleg.set_title('Leitura do mapa',fontsize=11,fontweight='bold',loc='left')
+axleg.axis('off'); axleg.set_title('How to read the map',fontsize=11,fontweight='bold',loc='left')
 cb=fig.colorbar(m,ax=axleg,orientation='horizontal',fraction=.07,pad=.02,aspect=22)
-cb.set_label('Índice de calor de justiça socioambiental hídrica (0–100)',fontsize=8.5)
+cb.set_label('Socio-environmental water-justice heat index (0-100)',fontsize=8.5)
 handles=[Line2D([0],[0],marker=v,color='none',markerfacecolor='white',markeredgecolor='#111827',markersize=9,label=k) for k,v in markers.items()]
-handles.append(Line2D([0],[0],color='#1f2937',ls='--',lw=1.2,label='Incerteza alta ≥ 0,55 (hachura)'))
-axleg.legend(handles=handles,title='Estações e incerteza',loc='upper left',bbox_to_anchor=(0,.82),frameon=False,fontsize=8.5,title_fontsize=9)
-axleg.text(0,.02,'Calor = 100×(0,35 risco contínuo + 0,25 população\n+ 0,25 vulnerabilidade + 0,15 déficit).\nRisco: modelo context-only extrapolado da grade.\nComponentes sociais interpolados das estações (IDW).\nSuperfície é hipótese de priorização, com incerteza\nexplícita onde há pouco suporte.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
+handles.append(Line2D([0],[0],color='#1f2937',ls='--',lw=1.2,label='High uncertainty ≥ 0.55 (hatching)'))
+axleg.legend(handles=handles,title='Stations and uncertainty',loc='upper left',bbox_to_anchor=(0,.82),frameon=False,fontsize=8.5,title_fontsize=9)
+axleg.text(0,.02,'Heat index = 100 x (0.35 continuous risk + 0.25 population\n+ 0.25 vulnerability + 0.15 deficit).\nRisk: context-only model extrapolated over the grid.\nSocial components interpolated from stations (IDW).\nThe surface is a prioritization hypothesis, with explicit\nuncertainty where support is weak.',fontsize=8.2,color='#374151',transform=axleg.transAxes,va='bottom')
 for a,title,ext in [(axc,'Zoom · Laguna de Cajititlán',(-103.40,20.39,-103.27,20.45)),(axz,'Zoom · Laguna de Zapotlán',(-103.515,19.725,-103.44,19.785))]:
     overlay(a,ext,13); scalebar(a,ext,2,2); north(a); a.set_title(title,fontsize=10.5,fontweight='bold',loc='left',pad=6)
-fig.suptitle('Jalisco, México: mapa de calor de justiça socioambiental hídrica',fontsize=19,fontweight='bold',x=.055,ha='left',y=.965)
-fig.text(.055,.925,'Risco de contaminação fecal extrapolado, população exposta, vulnerabilidade e déficit de cobertura sobre basemap profissional',fontsize=11,color='#374151')
-fig.text(.055,.025,'Basemap: Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors · Grade: continuous_map/grid_continuous_risk.csv · Estações: justice_map/justice_index_stations.csv · Projeção Web Mercator; graticule WGS84.',fontsize=7.5,color='#4b5563')
-fig.text(.975,.025,'18/12/2026',fontsize=7.5,color='#4b5563',ha='right')
+fig.suptitle('Jalisco, Mexico: socio-environmental water-justice heat map',fontsize=19,fontweight='bold',x=.055,ha='left',y=.965)
+fig.text(.055,.925,'Extrapolated fecal-contamination risk, exposed population, vulnerability, and monitoring deficit over a professional basemap',fontsize=11,color='#374151')
+fig.text(.055,.025,'Basemap: Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors · Grid: continuous_map/grid_continuous_risk.csv · Stations: justice_map/justice_index_stations.csv · Web Mercator projection; WGS84 graticule.',fontsize=7.5,color='#4b5563')
+fig.text(.975,.025,'2026-12-18',fontsize=7.5,color='#4b5563',ha='right')
 fig.savefig(OUT/'jalisco_socioenvironmental_water_justice_heat_map.png',dpi=300,bbox_inches='tight',facecolor='white')
 fig.savefig(OUT/'jalisco_socioenvironmental_water_justice_heat_map.pdf',bbox_inches='tight',facecolor='white')
 print(grid.justice_heat_index.describe().to_string()); print('uncertainty>=.55 cells',(grid.uncertainty_0_1>=.55).mean())

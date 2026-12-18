@@ -139,7 +139,7 @@ def justice(pred):
         g=g.dropna(subset=['vulnerability_imn_5km']).copy()
         if len(g)<50: continue
         # descriptive terciles over evaluated rows; allocation itself uses only score/vulnerability
-        g['vuln_tercile']=pd.qcut(g.vulnerability_imn_5km,3,labels=['low','middle','high'],duplicates='drop')
+        g['vulnerability_tertile']=pd.qcut(g.vulnerability_imn_5km,3,labels=['low','middle','high'],duplicates='drop')
         # within held-body 30% budget, the operationally comparable allocation
         for alpha in [1,.75,.5,.25,0]:
             selected=np.zeros(len(g),bool)
@@ -155,11 +155,11 @@ def justice(pred):
             vulw=np.nansum(gg.loc[selected,'y']*gg.loc[selected,'vulnerable_population_proxy_5km'])/np.nansum(gg.y*gg.vulnerable_population_proxy_5km)
             by={}
             for t in ['low','middle','high']:
-                s=gg[gg.vuln_tercile==t]; by[t]=dict(selection_rate=float(s.selected.mean()),event_capture=float(s.loc[s.selected,'y'].sum()/s.y.sum()) if s.y.sum() else np.nan,missed_events=int(s.loc[~s.selected,'y'].sum()),events=int(s.y.sum()),n=int(len(s)))
+                s=gg[gg.vulnerability_tertile==t]; by[t]=dict(selection_rate=float(s.selected.mean()),event_capture=float(s.loc[s.selected,'y'].sum()/s.y.sum()) if s.y.sum() else np.nan,missed_events=int(s.loc[~s.selected,'y'].sum()),events=int(s.y.sum()),n=int(len(s)))
             frontier.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,alpha_risk=alpha,n=len(gg),capture30_within_body=cap,population_weighted_capture=popw,vulnerable_population_weighted_capture=vulw,
                 high_vuln_capture=by['high']['event_capture'],high_vuln_selection_rate=by['high']['selection_rate'],low_vuln_capture=by['low']['event_capture']))
             if alpha==1:
-                for t,v in by.items(): out.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,vuln_tercile=t,**v,overall_capture30=cap,population_weighted_capture=popw,vulnerable_population_weighted_capture=vulw))
+                for t,v in by.items(): out.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,vulnerability_tertile=t,**v,overall_capture30=cap,population_weighted_capture=popw,vulnerable_population_weighted_capture=vulw))
     return pd.DataFrame(out),pd.DataFrame(frontier)
 
 def figure(macro,front):
@@ -170,11 +170,14 @@ def figure(macro,front):
         fig,axes=plt.subplots(1,3,figsize=(15,5),constrained_layout=True)
         for ax,probe in zip(axes[:2],['probe4','core5']):
             x=d[d.probe==probe].pivot(index='config',columns='model',values='auc').reindex(sel)
-            x.plot.bar(ax=ax); ax.set_title(probe+' body-new AUC'); ax.set_ylim(.45,.85); ax.tick_params(axis='x',rotation=55,labelsize=7); ax.legend(fontsize=8)
+            labels={'probe':'Probe only','probe+nasa':'Probe + NASA POWER','probe+era5':'Probe + ERA5','probe+landscape':'Probe + landscape','probe+social':'Probe + social','probe+pressure':'Probe + pressure','probe+infra_terrain':'Probe + infrastructure/terrain','probe+dynamic':'Probe + dynamic context','probe+full_reduced':'Probe + full reduced context','context_only_full':'Context only'}
+            x.index=[labels.get(i,i) for i in x.index]; x.columns=[str(c).upper() if str(c)=='hgb' else str(c).title() for c in x.columns]
+            x.plot.bar(ax=ax); ax.set_title(probe+' transfer to a new water body'); ax.set_xlabel('Feature set'); ax.set_ylabel('Mean AUC across held-out water bodies'); ax.set_ylim(.45,.85); ax.tick_params(axis='x',rotation=55,labelsize=7); ax.legend(title='Model',fontsize=8)
         f=front[(front.probe=='core5')&(front.scenario=='body_new')&(front.config=='probe+dynamic')&(front.model=='hgb')].sort_values('alpha_risk')
         if len(f): axes[2].plot(f.high_vuln_capture,f.capture30_within_body,'o-'); 
         for _,r in f.iterrows(): axes[2].annotate(str(r.alpha_risk),(r.high_vuln_capture,r.capture30_within_body),fontsize=8)
-        axes[2].set_xlabel('High-vulnerability event capture');axes[2].set_ylabel('Overall capture at 30%');axes[2].set_title('Efficiency-equity frontier\ncore5 dynamic HGB, alpha=risk weight')
+        axes[2].set_xlabel('Event capture in the high-vulnerability tertile');axes[2].set_ylabel('Overall event capture with a 30% budget');axes[2].set_title('Efficiency-equity frontier\ncore5 dynamic HGB; labels show alpha (risk weight)')
+        fig.suptitle('Socio-environmental feature ablation and equitable allocation',fontsize=14)
         fig.savefig(OUT/'final_ablation_frontier.png',dpi=200); fig.savefig(OUT/'final_ablation_frontier.pdf')
     except Exception as e: print('figure failed',e)
 

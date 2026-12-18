@@ -418,40 +418,40 @@ def main():
     print("Wrote", len(out), "unique-coordinate rows;", len(by_clave), "clave rows")
 
 def write_report(out, summary, meta):
-    lines = ["# Jalisco: infraestrutura, acesso e terreno", "",
-             f"Gerado em {meta['generated_utc']}. Sem push.", "",
-             "## Cobertura", "",
-             f"- {meta['stations_unique_coordinates']} coordenadas únicas, {meta['station_labels']} rótulos de estação (aliases compartilham a linha).",
-             f"- OSM via Overpass, pool de endpoints: {', '.join(meta['overpass_endpoint_pool'])}; execução final leu o cache bruto.",
-             f"- Timestamp da base OSM retornado: {', '.join(meta['osm_base_timestamps_returned']) or 'não retornado'}.",
-             "- Terreno: SRTM 30 m via OpenTopoData (`srtm30m`), grade de 250 a 1000 m e cruz de 30/90 m para declividade e aspecto.", "",
-             "## Categorias OSM: estações com elemento dentro do raio de busca", "",
-             "| categoria | raio (m) | estações | mediana da distância ao mais próximo (m) |",
+    lines = ["# Jalisco: infrastructure, access, and terrain", "",
+             f"Generated at {meta['generated_utc']}.", "",
+             "## Coverage", "",
+             f"- {meta['stations_unique_coordinates']} unique coordinates and {meta['station_labels']} station labels (aliases share a row).",
+             f"- OSM via Overpass, endpoint pool: {', '.join(meta['overpass_endpoint_pool'])}; the final run read the raw cache.",
+             f"- Returned OSM database timestamp: {', '.join(meta['osm_base_timestamps_returned']) or 'not returned'}.",
+             "- Terrain: SRTM 30 m via OpenTopoData (`srtm30m`), a 250-1000 m grid, and a 30/90 m cross for slope and aspect.", "",
+             "## OSM categories: stations with a feature inside the search radius", "",
+             "| Category | Radius (m) | Stations | Median distance to nearest feature (m) |",
              "|---|---:|---:|---:|"]
     for s in summary:
-        med = f"{s['median_nearest_m']:.0f}" if s["median_nearest_m"] is not None else "sem elemento"
+        med = f"{s['median_nearest_m']:.0f}" if s["median_nearest_m"] is not None else "no feature"
         lines.append(f"| {s['category']} | {s['query_radius_m']} | {s['stations_with_feature_in_radius']}/{s['stations_total']} | {med} |")
-    lines += ["", "## Terreno por corpo hídrico (medianas)", "",
-              "| corpo | elevação SRTM (m) | declividade 90 m (graus) | relevo 1 km (m) | distância a estrada (m) | distância a povoado (m) |",
+    lines += ["", "## Terrain by water body (medians)", "",
+              "| Water body | SRTM elevation (m) | 90 m slope (degrees) | 1 km relief (m) | Distance to road (m) | Distance to settlement (m) |",
               "|---|---:|---:|---:|---:|---:|"]
     for cuenca, g in out.groupby("Cuenca"):
         lines.append(f"| {cuenca} | {g.srtm30_elevation_m.median():.0f} | {g.srtm30_slope_deg_90m.median():.1f} | "
                      f"{g.srtm30_relief_1000m.median():.0f} | {g.road_nearest_m.median():.0f} | "
                      f"{g.settlement_nearest_m.median():.0f} |")
-    lines += ["", "## Arquivos", "",
-              "- `03_infrastructure_terrain.py`: script reprodutível, com a consulta Overpass completa.",
-              "- `station_features.csv`: uma linha por coordenada única.",
-              "- `features_by_clave.csv`: uma linha por rótulo de estação, pronta para juntar por `Clave`.",
-              "- `osm_category_summary.csv`, `metadata.json`, `cache/` com respostas brutas OSM e amostras SRTM.", "",
-              "## Limites", "",
-              "- OSM é retrato atual. Infraestrutura de hoje aplicada a coletas de 2009 a 2024 mede contexto de acesso e pressão atual, com anacronismo declarado.",
-              "- Completude do OSM varia entre cidade e zona rural. Ausência de hospital, escola ou estação de tratamento no OSM pode ser ausência de mapeamento.",
-              "- Distância é euclidiana até a geometria. Tempo de viagem pede rede viária e roteamento, etapa separada.",
-              "- Distância à margem é proxy: elemento de água ou curso d'água OSM mais próximo. Estação dentro de polígono de água recebe zero.",
-              "- SRTM é modelo de superfície de 2000, com ruído em água, vegetação e área urbana. Declividade de estação em lago ou rio mede entorno amostrado, com leitura de contexto.",
-              "- Frações de área urbana, industrial e água são estimativas em grade de 100 m dentro do círculo. Comprimento de estrada usa subsegmentos de 50 m.",
-              "- `nearest_m` vazio significa nenhum elemento encontrado. Valor acima do raio nominal vem da caixa de bacia dos lagos e fica marcado em `*_nearest_censored_*`.",
-              "- Espelhos Overpass retornaram timestamps de base distintos, incluindo um de 2026-07-24. A camada mistura retratos OSM próximos, com datas em `metadata.json`.", ""]
+    lines += ["", "## Files", "",
+              "- `03_infrastructure_terrain.py`: reproducible script with the full Overpass query.",
+              "- `station_features.csv`: one row per unique coordinate.",
+              "- `features_by_clave.csv`: one row per station label, ready to join by the source key `Clave`.",
+              "- `osm_category_summary.csv`, `metadata.json`, and `cache/` with raw OSM responses and SRTM samples.", "",
+              "## Limitations", "",
+              "- OSM is a current snapshot. Present-day infrastructure applied to 2009-2024 samples measures current access and pressure context, with declared anachronism.",
+              "- OSM completeness varies between urban and rural areas. Absence of a hospital, school, or treatment plant in OSM may reflect missing mapping.",
+              "- Distance is Euclidean to the geometry. Travel time requires a road network and routing, a separate step.",
+              "- Distance to shore is a proxy: the nearest OSM water feature or watercourse. A station inside a water polygon receives zero.",
+              "- SRTM is a 2000 surface model, with noise over water, vegetation, and urban areas. Slope at a lake or river station measures the sampled surroundings and should be read as context.",
+              "- Urban, industrial, and water area fractions are 100 m grid estimates inside the circle. Road length uses 50 m subsegments.",
+              "- An empty `nearest_m` means no feature was found. A value above the nominal radius comes from the lake-basin bounding box and is flagged in `*_nearest_censored_*`.",
+              "- Overpass mirrors returned different database timestamps, including one from 2026-07-24. The layer mixes nearby OSM snapshots, with dates in `metadata.json`.", ""]
     (BASE / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
 if __name__ == "__main__":

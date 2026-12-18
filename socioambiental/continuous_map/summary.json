@@ -1,0 +1,101 @@
+{
+  "grid": [
+    87,
+    81,
+    7047
+  ],
+  "features": [
+    "precip_sum_30d",
+    "precip_max_30d",
+    "t2m_mean_30d",
+    "rh2m_mean_30d",
+    "ws2m_mean_30d",
+    "rad_mean_30d",
+    "ps_mean_30d",
+    "month_sin",
+    "month_cos",
+    "era_precip_sum_30d",
+    "era_precip_max_30d",
+    "era_land_t2m_mean_30d",
+    "era_soil_0_7_mean_30d",
+    "era_soil_7_28_mean_30d",
+    "era_soil_28_100_mean_30d",
+    "era_wind_mean_mean_30d",
+    "era_wind_max_mean_30d",
+    "era_et0_mean_30d",
+    "era_et0_sum_30d",
+    "era_precip_minus_et0_30d",
+    "ndvi_latest_5000m",
+    "ndvi_mean90_5000m",
+    "evi_latest_5000m",
+    "evi_mean90_5000m",
+    "lst_day_c_latest_5000m",
+    "lst_day_c_mean90_5000m",
+    "lst_night_c_latest_5000m",
+    "lst_night_c_mean90_5000m",
+    "lc_tree_5000m",
+    "lc_shrub_5000m",
+    "lc_grass_5000m",
+    "lc_crop_5000m",
+    "lc_built_5000m",
+    "lc_bare_5000m",
+    "lc_water_5000m",
+    "inf_road_count_5000m",
+    "inf_major_road_count_5000m",
+    "inf_bridge_count_5000m",
+    "inf_hospital_count_5000m",
+    "inf_health_count_5000m",
+    "inf_school_count_5000m",
+    "inf_industrial_count_5000m",
+    "inf_urban_landuse_count_5000m",
+    "inf_settlement_count_5000m",
+    "inf_water_body_count_5000m"
+  ],
+  "validation": [
+    {
+      "scheme": "leave_one_body_out",
+      "model": "logistic",
+      "n": 3981,
+      "auc": 0.4552269513249829,
+      "ap": 0.4521877216126457,
+      "brier": 0.42342996373442787
+    },
+    {
+      "scheme": "leave_one_body_out",
+      "model": "hgb",
+      "n": 3981,
+      "auc": 0.5106411123121656,
+      "ap": 0.49865176885709794,
+      "brier": 0.32032788276240226
+    },
+    {
+      "scheme": "leave_one_body_out",
+      "model": "rf",
+      "n": 3981,
+      "auc": 0.4297694917924113,
+      "ap": 0.5140111957295656,
+      "brier": 0.30733784877562903
+    },
+    {
+      "scheme": "spatial_block_1deg",
+      "model": "logistic",
+      "n": 3981,
+      "auc": 0.5994167621311406,
+      "ap": 0.5901029986787958,
+      "brier": 0.33360498917872616
+    },
+    {
+      "scheme": "spatial_block_1deg",
+      "model": "hgb",
+      "n": 3981,
+      "auc": 0.5137555934440267,
+      "ap": 0.5024636431225217,
+      "brier": 0.3301606428389341
+    }
+  ],
+  "masked_fraction": 0.8034624662977153,
+  "risk_range_masked": [
+    0.06331635936320627,
+    0.94917986990988
+  ]
+}

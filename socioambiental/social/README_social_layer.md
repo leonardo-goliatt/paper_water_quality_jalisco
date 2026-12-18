@@ -56,13 +56,13 @@ As três populações não devem ser somadas. AGEB urbana está contida em local
 
 População mediana estimada no buffer de 5 km, por corpo:
 
-| Corpo | Coordenadas | AGEB areal | Localidade área areal | Localidade ponto |
+| Water body | Coordinates | AGEB areal | Locality-area areal | Locality point |
 |---|---:|---:|---:|---:|
-| Laguna de Cajititlán | 10 | 18.153 | 21.558 | 161 |
-| Laguna de Zapotlán | 14 | 27.085 | 29.961 | 16 |
-| Río Santiago | 13 | 54.840 | 71.655 | 321 |
+| Laguna de Cajititlán | 10 | 18,153 | 21,558 | 161 |
+| Laguna de Zapotlán | 14 | 27,085 | 29,961 | 16 |
+| Río Santiago | 13 | 54,840 | 71,655 | 321 |
 | Río Verde | 6 | 0 | 692 | 114 |
-| Río Zula-Lerma | 7 | 8.177 | 13.253 | 453 |
+| Río Zula-Lerma | 7 | 8,177 | 13,253 | 453 |
 
 A camada de pontos de localidade subestima população urbana. Ela não deve ser usada sozinha como exposição populacional.
 
@@ -94,11 +94,11 @@ Variáveis de buffer, para 1 km, 3 km, 5 km e 10 km:
 
 O tercil usa marginación normalizada ponderada no buffer AGEB de 5 km, com preenchimento pela área de localidade e depois pelo ponto de localidade quando a camada AGEB não cobre o buffer. A tabela é descritiva. Ela mistura corpo hídrico, frequência de coleta e vulnerabilidade territorial.
 
-| Tercil | Coletas | Eventos acima de 10.000 | Prevalência | Coordenadas | População média localidade área 5 km |
+| Tertile | Samples | Events above 10.000 | Prevalence | Coordinates | Mean locality-area population, 5 km |
 |---|---:|---:|---:|---:|---:|
-| Menor | 1.426 | 676 | 47,4% | 17 | 25.985 |
-| Médio | 1.318 | 554 | 42,0% | 16 | 23.064 |
-| Maior | 1.237 | 788 | 63,7% | 15 | 74.107 |
+| Lower | 1,426 | 676 | 47.4% | 17 | 25,985 |
+| Middle | 1,318 | 554 | 42.0% | 16 | 23,064 |
+| Higher | 1,237 | 788 | 63.7% | 15 | 74,107 |
 
 A leitura segura é estreita: estações em territórios de maior marginación no entorno de 5 km concentram prevalência observada maior nesta amostra. Corpo hídrico confunde a comparação. Santiago e Zula-Lerma têm prevalência alta e entorno urbano denso. A análise de justiça precisa estratificar por corpo e usar orçamento laboratorial explícito.
 

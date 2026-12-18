@@ -76,24 +76,25 @@ grid['uncertainty_0_1']=np.clip(.05+.95*(.35*grid.unc_distance+.25*grid.unc_ense
 grid['support_class']=pd.cut(grid.uncertainty_0_1,[0,.35,.6,.8,1],labels=['supported','moderate','weak','extrapolation_no_support'])
 grid.to_csv(out+'/grid_continuous_risk.csv',index=False)
 # maps
-def mapplot(col,title,file,cmap='viridis',vmin=None,vmax=None):
+def mapplot(col,title,file,cmap='viridis',vmin=None,vmax=None,colorbar_label=None):
  fig,ax=plt.subplots(figsize=(10,8)); z=grid[col].values.reshape(LA.shape)
  im=ax.pcolormesh(LO,LA,z,shading='auto',cmap=cmap,vmin=vmin,vmax=vmax)
- ax.scatter(st.lon,st.lat,s=18,c='white',edgecolors='black',linewidths=.5,label='stations')
+ ax.scatter(st.lon,st.lat,s=18,c='white',edgecolors='black',linewidths=.5,label='Stations')
  for b,g in st.groupby('body'): ax.scatter(g.lon,g.lat,s=8,label=b)
- ax.set_xlabel('Longitude');ax.set_ylabel('Latitude');ax.set_title(title);ax.legend(fontsize=7,loc='best');fig.colorbar(im,ax=ax)
+ ax.set_xlabel('Longitude');ax.set_ylabel('Latitude');ax.set_title(title);ax.legend(fontsize=7,loc='best');cb=fig.colorbar(im,ax=ax); cb.set_label(colorbar_label or title)
  fig.tight_layout();fig.savefig(out+'/'+file+'.png',dpi=300);fig.savefig(out+'/'+file+'.pdf');plt.close(fig)
-mapplot('risk_masked','Continuous context-only fecal risk (masked >50 km from station)','map_continuous_risk','turbo',0,1)
-mapplot('uncertainty_ensemble_sd','Ensemble uncertainty (SD across models)','map_uncertainty','magma')
-mapplot('dist_nearest_station_km','Distance to nearest station (km)','map_distance_station','cividis')
-mapplot('semicontinuous_nearest_station_risk','Semi-continuous nearest-station prevalence (Voronoi)','map_semicontinuous','turbo',0,1)
-mapplot('risk_context_only','Continuous context-only risk: full window extrapolation','map_continuous_risk_full_window','turbo',0,1)
-mapplot('uncertainty_0_1','Composite uncertainty 0-1 (floor: measurement + temporal variability)','map_uncertainty_composite','magma',0,1)
+mapplot('risk_masked','Continuous context-only fecal risk (masked >50 km from station)','map_continuous_risk','turbo',0,1,'Predicted probability of fecal coliforms >10,000 MPN/100 mL')
+mapplot('uncertainty_ensemble_sd','Ensemble uncertainty (SD across models)','map_uncertainty','magma',colorbar_label='Standard deviation across models')
+mapplot('dist_nearest_station_km','Distance to nearest station','map_distance_station','cividis',colorbar_label='Distance (km)')
+mapplot('semicontinuous_nearest_station_risk','Semi-continuous nearest-station prevalence (Voronoi)','map_semicontinuous','turbo',0,1,'Observed prevalence at nearest station')
+mapplot('risk_context_only','Continuous context-only risk: full-window extrapolation','map_continuous_risk_full_window','turbo',0,1,'Predicted probability of fecal coliforms >10,000 MPN/100 mL')
+mapplot('uncertainty_0_1','Composite uncertainty (floor: measurement and temporal variability)','map_uncertainty_composite','magma',0,1,'Composite uncertainty (0-1)')
 # uncertainty panel
 fig,axs=plt.subplots(2,3,figsize=(15,10))
-for ax,col,title in zip(axs.ravel(),['unc_distance','unc_ensemble','unc_ood','unc_density','uncertainty_0_1','dist_nearest_station_km'],['Distance to station','Ensemble disagreement','Out-of-domain features','Low collection density','Composite uncertainty 0-1','Distance km']):
- im=ax.pcolormesh(LO,LA,grid[col].values.reshape(LA.shape),shading='auto',cmap='magma',vmin=0,vmax=1 if col!='dist_nearest_station_km' else None);ax.scatter(st.lon,st.lat,s=10,c='white',edgecolors='black',linewidths=.4);ax.set_title(title);ax.set_xlabel('Longitude');ax.set_ylabel('Latitude');fig.colorbar(im,ax=ax)
-fig.tight_layout();fig.savefig(out+'/map_uncertainty_panel.png',dpi=300);fig.savefig(out+'/map_uncertainty_panel.pdf');plt.close(fig)
+for ax,col,title in zip(axs.ravel(),['unc_distance','unc_ensemble','unc_ood','unc_density','uncertainty_0_1','dist_nearest_station_km'],['Distance to station','Ensemble disagreement','Out-of-domain features','Low collection density','Composite uncertainty 0-1','Distance to nearest station']):
+ im=ax.pcolormesh(LO,LA,grid[col].values.reshape(LA.shape),shading='auto',cmap='magma',vmin=0,vmax=1 if col!='dist_nearest_station_km' else None);ax.scatter(st.lon,st.lat,s=10,c='white',edgecolors='black',linewidths=.4);ax.set_title(title);ax.set_xlabel('Longitude');ax.set_ylabel('Latitude');cb=fig.colorbar(im,ax=ax); cb.set_label('Distance (km)' if col=='dist_nearest_station_km' else 'Uncertainty component (0-1)')
+fig.suptitle('Uncertainty components for the continuous risk surface',fontsize=15)
+fig.tight_layout(rect=[0,0,1,.96]);fig.savefig(out+'/map_uncertainty_panel.png',dpi=300);fig.savefig(out+'/map_uncertainty_panel.pdf');plt.close(fig)
 summary={'grid':[len(lat),len(lon),len(grid)],'features':feats,'validation':val.to_dict('records'),'masked_fraction':float(grid.mask_50km.mean()),'risk_range_masked':[float(grid.risk_masked.min()),float(grid.risk_masked.max())]}
 json.dump(summary,open(out+'/summary.json','w'),indent=2)
 print(val);print(summary['grid'],summary['masked_fraction'],summary['risk_range_masked'])

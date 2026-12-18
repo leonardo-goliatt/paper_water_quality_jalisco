@@ -8,29 +8,29 @@ A camada mais promissora para a próxima ablação é pressão de esgoto e uso d
 
 ## Extraído
 
-| Camada | Fonte | Registros usados | Saída por estação |
+| Layer | Source | Records used | Station-level output |
 |---|---|---:|---|
-| Descargas permitidas | CONAGUA REPDA, camada 0 | 959 no bbox | distância ao ponto mais próximo, contagem e soma de volumes em buffers, tipo dominante em 10 km |
-| Captações subterrâneas | CONAGUA REPDA, camada 1 | 20.530 no bbox | distância, contagem, soma de volumes em buffers, uso dominante em 10 km |
-| Captações superficiais | CONAGUA REPDA, camada 2 | 6.567 no bbox | distância, contagem, soma de volumes em buffers, uso dominante em 10 km |
-| Plantas de tratamento | CEA Jalisco, inventário de julho de 2026 | 229 plantas parseadas, 142 em operação | distância, contagem e vazão de projeto e operação em buffers, separando operação e fora de operação |
-| Barragens | CONAGUA SIH, catálogo de presas | 210 no catálogo | distância, contagem em buffers, nome da mais próxima |
-| Estações hidrométricas | CONAGUA SIH, catálogo hidros | 1.189 no catálogo | distância, contagem em buffers, nome e chave da mais próxima |
-| Rede hidrográfica | HydroRIVERS v1.0 | 3.209 trechos no bbox | trecho mais próximo, área a montante, vazão média, ordem, comprimento e soma de comprimento em buffers |
-| Concessões minerárias | SEMARNAT, Diagnóstico Lerma-Santiago, camada 19 | 526 polígonos no bbox | distância ao centro da caixa envolvente, contagem e superfície somada em buffers |
-| Elevação e declividade | Copernicus DEM via Open-Meteo | 50 coordenadas | elevação, declividade com offsets de 500 m e relevo local |
-| Solo | SoilGrids 2.0 | 25 de 50 coordenadas válidas no ponto | argila, areia, silte, pH, carbono orgânico e nitrogênio em 0 a 5 cm |
-| Luzes noturnas | VIIRS VNL via OpenGeoHub, Zenodo 17057876 | 50 coordenadas, anos 2013, 2018 e 2023 | ponto e média e máximo em buffers de 1, 3, 5 e 10 km |
+| Permitted discharges | CONAGUA REPDA, layer 0 | 959 in bounding box | distance to nearest point, counts and volume sums in buffers, dominant type within 10 km |
+| Groundwater withdrawals | CONAGUA REPDA, layer 1 | 20,530 in bounding box | distance, counts, volume sums in buffers, dominant use within 10 km |
+| Surface-water withdrawals | CONAGUA REPDA, layer 2 | 6,567 in bounding box | distance, counts, volume sums in buffers, dominant use within 10 km |
+| Wastewater treatment plants | CEA Jalisco, July 2026 inventory | 229 parsed plants, 142 in operation | distance, counts, and design and operating flow in buffers, separating operating and non-operating plants |
+| Dams | CONAGUA SIH, dam catalog | 210 in catalog | distance, counts in buffers, nearest name |
+| Hydrometric stations | CONAGUA SIH, hydrometric catalog | 1,189 in catalog | distance, counts in buffers, nearest name and key |
+| River network | HydroRIVERS v1.0 | 3,209 reaches in bounding box | nearest reach, upstream area, mean discharge, order, length, and summed length in buffers |
+| Mining concessions | SEMARNAT, Diagnostic Lerma-Santiago, layer 19 | 526 polygons in bounding box | distance to bounding-box center, counts, and summed area in buffers |
+| Elevation and slope | Copernicus DEM via Open-Meteo | 50 coordinates | elevation, slope with 500 m offsets, and local relief |
+| Soil | SoilGrids 2.0 | 25 of 50 valid point coordinates | clay, sand, silt, pH, organic carbon, and nitrogen at 0-5 cm |
+| Night lights | VIIRS VNL via OpenGeoHub, Zenodo 17057876 | 50 coordinates, years 2013, 2018, and 2023 | point value and mean and maximum in 1, 3, 5, and 10 km buffers |
 
 ## Leitura por corpo, medianas em 10 km salvo indicação
 
-| Corpo | Descargas REPDA | Distância à descarga, km | PTAR em operação, lps somados | PTAR fora de operação | Captações superficiais | Captações subterrâneas | Área a montante HydroRIVERS, km2 | Vazão média HydroRIVERS, m3/s | VIIRS 2023 média 5 km |
+| Water body | REPDA discharges | Distance to discharge (km) | Operating treatment plants, summed L/s | Non-operating treatment plants | Surface-water withdrawals | Groundwater withdrawals | HydroRIVERS upstream area (km2) | HydroRIVERS mean discharge (m3/s) | VIIRS 2023 mean, 5 km |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Cajititlán | 17 | 2,08 | 277 | 3 | 12 | 294 | 176 | 0,73 | 0,47 |
-| Zapotlán | 6 | 4,68 | 204 | 0 | 12 | 334 | 140 | 0,59 | 0,27 |
-| Río Santiago | 11 | 1,75 | 90 | 1 | 11 | 126 | 46.449 | 98,74 | 0,76 |
-| Río Verde | 4 | 6,25 | 1,5 | 0,5 | 31 | 83 | 18.639 | 21,14 | 0,03 |
-| Río Zula-Lerma | 10 | 3,24 | 60 | 0 | 11 | 197 | 910 | 2,36 | 0,19 |
+| Cajititlán | 17 | 2.08 | 277 | 3 | 12 | 294 | 176 | 0.73 | 0.47 |
+| Zapotlán | 6 | 4.68 | 204 | 0 | 12 | 334 | 140 | 0.59 | 0.27 |
+| Río Santiago | 11 | 1.75 | 90 | 1 | 11 | 126 | 46,449 | 98.74 | 0.76 |
+| Río Verde | 4 | 6.25 | 1.5 | 0.5 | 31 | 83 | 18,639 | 21.14 | 0.03 |
+| Río Zula-Lerma | 10 | 3.24 | 60 | 0 | 11 | 197 | 910 | 2.36 | 0.19 |
 
 A leitura separa bem os regimes. Santiago e Verde carregam área a montante e vazão média de outra ordem. Cajititlán combina descarga permitida perto, PTAR em operação somando vazão alta e PTAR fora de operação no entorno. Zapotlán tem captação subterrânea densa no buffer. VIIRS separa Santiago e Cajititlán de Verde.
 
