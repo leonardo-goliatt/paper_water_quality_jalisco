@@ -1,6 +1,7 @@
 {
   "repeats": 30,
   "bootstrap_B": 200,
-  "seconds": 375.6,
-  "note": "Hydroclimate grouped; probe4 five bodies primary, probe4/core5 four bodies; dependence vs paired ablation gain; per-body points; no SHAP."
+  "seconds": 928.1,
+  "note": "Hydroclimate grouped; probe4 five bodies n=3647 primary (pH QC), probe4/core5 same 3169 rows; dependence vs paired ablation gain, macro AUC throughout, conditional intervals, per-body points for both, axis clipped 0.12; no SHAP.",
+  "table": "jalisco_nan_fix/run/socioambiental/final/analytic_table_all_layers.csv (corrected QC/V table)"
 }

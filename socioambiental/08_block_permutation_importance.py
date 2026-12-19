@@ -8,10 +8,18 @@ macro AUC of the full model minus a model retrained without that block
 on the same folds. NASA rain, ERA5 and remaining NASA climate are one
 antecedent hydroclimate block, since correlated blocks substitute for
 each other. Configurations: probe4 on five bodies (primary), probe4 on
-the four core5 bodies, and core5 on those four, so the probe4/core5
-contrast isolates turbidity rather than the absence of Rio Verde.
-Intervals: campaign (body x date) block bootstrap over pooled
-out-of-fold rows; macro AUC is the mean of per-body AUCs. Dependence
+the four core5 bodies on exactly the same rows as core5 (turbidity
+observed, n=3,169), and core5 on those rows, so the probe4/core5
+contrast isolates turbidity alone. Full configuration is
+probe+full_reduced: probe plus all blocks below. Sample: outcome
+observed, probe complete, pH in [0,14] (one row, LZ-04 pH=848,
+excluded; n=3,647 probe4 five bodies, not the pre-QC 3,648).
+Metric: macro AUC (mean of per-body AUCs) for base, points and
+intervals alike; pooled AUC reported only as a transparency column.
+Intervals: campaign (body x date) block bootstrap of the macro
+statistic with trained models fixed, conditional on the available
+bodies; per-body points and leave-one-body ranges show training-body
+heterogeneity. Dependence
 measures what the trained model uses, not a real-world effect.
 """
 import argparse, json, time, warnings
@@ -116,7 +124,9 @@ def run(df, repeats=30, B=200, seed=42):
         allcols = [c for v in blocks.values() for c in v]
         elig = df[df['y'].notna() & df['ph'].between(0,14)
                   & df[pcols].notna().all(axis=1)].copy()
-        if restrict: elig = elig[elig.body.isin(core5_bodies)]
+        if restrict:  # same rows as core5: turbidity observed
+            elig = elig[elig.body.isin(core5_bodies)
+                        & elig['turb_log1p'].notna()]
         oof = []
         for body in sorted(elig.body.unique()):
             tr, te = elig[elig.body!=body], elig[elig.body==body]
@@ -135,13 +145,15 @@ def run(df, repeats=30, B=200, seed=42):
                     p = m.predict_proba(Xp)[:,1]; ps.append(p)
                     drops.append(base_b - auc(rec.y, p))
                 rec['p_perm_'+bname] = np.mean(ps, axis=0)
+                keep = [c for c in allcols if c not in cols]
+                mw = make_model(); mw.fit(tr[keep].astype(float), tr.y.astype(int))
+                pw = mw.predict_proba(te[keep].astype(float))[:,1]
+                rec['p_without_'+bname] = pw
                 body_rows.append(dict(config=cfg, body=body, block=bname,
                     n_test=len(te), base_auc_body=base_b,
                     dependence_body=float(np.mean(drops)),
-                    dependence_body_sd=float(np.std(drops))))
-                keep = [c for c in allcols if c not in cols]
-                mw = make_model(); mw.fit(tr[keep].astype(float), tr.y.astype(int))
-                rec['p_without_'+bname] = mw.predict_proba(te[keep].astype(float))[:,1]
+                    dependence_body_sd=float(np.std(drops)),
+                    ablation_gain_body=float(base_b - auc(rec.y, pw))))
             oof.append(rec)
             print(cfg, body, 'n', len(te), flush=True)
         o = pd.concat(oof, ignore_index=True)
@@ -164,12 +176,21 @@ def run(df, repeats=30, B=200, seed=42):
             dlo,dhi = q(bd); glo,ghi = q(bg)
             sds = [r['dependence_body_sd'] for r in body_rows
                    if r['config']==cfg and r['block']==bname]
+            deps_b = [r['dependence_body'] for r in body_rows
+                      if r['config']==cfg and r['block']==bname]
+            gains_b = [r['ablation_gain_body'] for r in body_rows
+                       if r['config']==cfg and r['block']==bname]
             rows.append(dict(config=cfg, scenario='body_new', model='hgb', block=bname,
                 block_label=LABELS[bname].replace('\n',' '),
                 n_vars=len(blocks[bname]), n_test=len(o), n_bodies=o.body.nunique(),
-                base_auc=base, dependence=dep, dependence_lo=dlo, dependence_hi=dhi,
+                base_auc=base, base_auc_pooled=auc(y, o.p_base.values),
+                dependence=dep, dependence_lo=dlo, dependence_hi=dhi,
                 dependence_repeat_sd=float(np.mean(sds)),
-                ablation_gain=gain, ablation_gain_lo=glo, ablation_gain_hi=ghi))
+                dependence_body_min=float(np.min(deps_b)),
+                dependence_body_max=float(np.max(deps_b)),
+                ablation_gain=gain, ablation_gain_lo=glo, ablation_gain_hi=ghi,
+                ablation_gain_body_min=float(np.min(gains_b)),
+                ablation_gain_body_max=float(np.max(gains_b))))
     return pd.DataFrame(rows), pd.DataFrame(body_rows)
 
 def figure(tab, body_tab, out):
@@ -177,10 +198,14 @@ def figure(tab, body_tab, out):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
     titles = {'probe4_5bodies':'probe4, five bodies (primary)',
-              'probe4_4bodies':'probe4, four core5 bodies',
-              'core5_4bodies':'core5, four bodies'}
+              'probe4_4bodies':'probe4, four bodies, core5 rows',
+              'core5_4bodies':'core5, four bodies, same rows'}
+    body_names = {'verde':'Rio Verde','santiago':'Rio Santiago',
+                  'cajititlan':'Cajititlan','zapotlan':'Zapotlan',
+                  'zula_lerma':'Zula-Lerma','zula':'Zula-Lerma'}
     pos_c, neg_c = '#0b7a6e', '#d95f02'
-    fig, axes = plt.subplots(1,3,figsize=(13.5,5.6),sharex=True,sharey=True)
+    XLIM = (-0.075, 0.12)
+    fig, axes = plt.subplots(1,3,figsize=(14,5.8),sharex=True,sharey=True)
     ypos = np.arange(len(ORDER))[::-1]
     for ax, cfg in zip(axes, CONFIGS):
         d = tab[tab.config==cfg].set_index('block')
@@ -191,33 +216,57 @@ def figure(tab, body_tab, out):
                     (r.ablation_gain, r.ablation_gain_lo, r.ablation_gain_hi, -.18, '^')]:
                 c = pos_c if val >= 0 else neg_c
                 ax.errorbar(val, yv+dy, xerr=[[val-lo],[hi-val]], fmt=marker, ms=6,
-                            color=c, ecolor=c, capsize=2.5, lw=1.2, zorder=3)
-                ax.annotate(f'{val:.3f}', (hi if val>=0 else lo, yv+dy),
-                            xytext=(4 if val>=0 else -4,0), textcoords='offset points',
-                            ha='left' if val>=0 else 'right', va='center', fontsize=7)
+                            color=c, ecolor=c, capsize=2.5, lw=1.2, zorder=4)
+                # value label clear of whisker and per-body points
+                lx = min(hi, XLIM[1]-0.012) if val>=0 else max(lo, XLIM[0]+0.012)
+                ax.annotate(f'{val:.3f}', (lx, yv+dy),
+                            xytext=(7 if val>=0 else -7,0), textcoords='offset points',
+                            ha='left' if val>=0 else 'right', va='center', fontsize=7,
+                            bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=.75),
+                            zorder=5)
             bp = body_tab[(body_tab.config==cfg)&(body_tab.block==b)]
-            ax.scatter(bp.dependence_body, np.full(len(bp), yv+.18)
-                       + np.linspace(-.07,.07,len(bp)), s=14, color='0.45',
-                       alpha=.65, zorder=2, linewidths=0)
+            for col, dy, marker in [('dependence_body',.18,'o'),
+                                    ('ablation_gain_body',-.18,'^')]:
+                clipped = []
+                for _, br in bp.iterrows():
+                    val = br[col]
+                    if XLIM[0] <= val <= XLIM[1]:
+                        ax.scatter([val],[yv+dy], s=16, marker=marker, color='0.45',
+                                   alpha=.6, zorder=2, linewidths=0)
+                    else:
+                        clipped.append((val, br.body))
+                if clipped:  # label only the largest clipped extreme
+                    val, body = max(clipped)
+                    ax.annotate(f"{body_names.get(body, body)} {val:.3f}",
+                        xy=(XLIM[1]-0.002, yv+dy), xytext=(XLIM[1]-0.038, yv+dy+( -0.55 if i==0 else 0.42)),
+                        fontsize=7.5, ha='center',
+                        arrowprops=dict(arrowstyle='->', color='0.3', lw=1),
+                        bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='0.7', alpha=.95),
+                        zorder=6)
         ax.axvline(0, color='black', lw=.8)
-        ax.set_title(f"{titles[cfg]}\nn={int(d.n_test.iloc[0])}, base macro AUC "
+        ax.set_xlim(*XLIM)
+        ax.set_title(f"{titles[cfg]}" + chr(10) + f"n={int(d.n_test.iloc[0]):,}, base macro AUC "
                      f"{d.base_auc.iloc[0]:.3f}", fontsize=10)
-        ax.set_xlabel('AUC difference', fontsize=9); ax.grid(axis='x', alpha=.25)
+        ax.set_xlabel('Macro AUC difference', fontsize=9); ax.grid(axis='x', alpha=.25)
     axes[0].set_yticks(ypos); axes[0].set_yticklabels([LABELS[b] for b in ORDER], fontsize=9)
-    fig.suptitle('Model dependence by variable block: no block dominates reliably',
+    fig.suptitle('Model dependence concentrates on antecedent hydroclimate,' + chr(10) +
+                 'but the ablation gain is moderate and depends on the body set',
                  fontsize=13, fontweight='bold')
     handles = [Line2D([],[],marker='o',color=pos_c,ls='none',label='Dependence (permutation drop)'),
                Line2D([],[],marker='^',color=pos_c,ls='none',label='Paired ablation gain (full minus retrained without block)'),
-               Line2D([],[],marker='o',color='0.45',ls='none',ms=4,label='Dependence in one held-out body'),
-               Line2D([],[],marker='s',color=neg_c,ls='none',label='Negative value')]
+               Line2D([],[],marker='o',color='0.45',ls='none',ms=4,label='One held-out body (circle dependence, triangle gain)'),
+               Line2D([],[],marker='o',color=neg_c,ls='none',label='Negative dependence'),
+               Line2D([],[],marker='^',color=neg_c,ls='none',label='Negative ablation gain')]
     fig.legend(handles=handles, loc='lower center', ncol=2, fontsize=8.5, frameon=False,
-               bbox_to_anchor=(.5,-.02))
-    fig.text(.5,-.075,'HGB, body_new (leave-one-body-out), 30 permutation repeats; '
-             'whiskers are campaign-block bootstrap 95% intervals over pooled '
-             'out-of-fold rows; macro AUC is the mean of per-body AUCs. '
+               bbox_to_anchor=(.5,-.04))
+    fig.text(.5,-.10,'HGB, full = probe+full_reduced, body_new (leave-one-body-out), '
+             '30 permutation repeats (mean shown). Points, base and whiskers all use macro AUC '
+             '(mean of per-body AUCs). Whiskers: campaign-block bootstrap 95% intervals with '
+             'trained models fixed, conditional on the available bodies; grey marks show each '
+             'held-out body. Axis clipped at 0.12; arrow marks the clipped extreme. '
              'Fixed block order. Dependence is what the trained model uses, not a causal effect.',
              ha='center', fontsize=8, wrap=True)
-    fig.tight_layout(rect=[0,.06,1,.94]); fig.savefig(out, dpi=300, bbox_inches='tight')
+    fig.tight_layout(rect=[0,.08,1,.92]); fig.savefig(out, dpi=300, bbox_inches='tight')
     plt.close(fig)
 
 def main():
@@ -226,15 +275,23 @@ def main():
     ap.add_argument('--out', default=str(ROOT/'block_importance'))
     ap.add_argument('--repeats', type=int, default=30)
     ap.add_argument('--B', type=int, default=200)
+    ap.add_argument('--figure-only', action='store_true',
+                    help='redraw figure from existing CSVs in --out')
     a = ap.parse_args(); t0 = time.time()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    if a.figure_only:
+        tab = pd.read_csv(out/'block_dependence_ablation.csv')
+        body_tab = pd.read_csv(out/'block_dependence_by_body.csv')
+        figure(tab, body_tab, out/'block_dependence_ablation.png')
+        print('figure redrawn from CSVs'); return
     tab, body_tab = run(load(a.table), a.repeats, a.B)
     tab.to_csv(out/'block_dependence_ablation.csv', index=False)
     body_tab.to_csv(out/'block_dependence_by_body.csv', index=False)
     figure(tab, body_tab, out/'block_dependence_ablation.png')
-    meta = dict(repeats=a.repeats, bootstrap_B=a.B, seconds=round(time.time()-t0,1),
-        note='Hydroclimate grouped; probe4 five bodies primary, probe4/core5 four bodies; '
-             'dependence vs paired ablation gain; per-body points; no SHAP.')
+    meta = dict(table=str(a.table), repeats=a.repeats, bootstrap_B=a.B, seconds=round(time.time()-t0,1),
+        note='Hydroclimate grouped; probe4 five bodies n=3647 primary (pH QC), probe4/core5 same 3169 rows; '
+             'dependence vs paired ablation gain, macro AUC throughout, conditional intervals, '
+             'per-body points for both, axis clipped 0.12; no SHAP.')
     (out/'block_dependence_meta.json').write_text(json.dumps(meta, indent=2))
     print(tab.to_string(index=False)); print('seconds', meta['seconds'])
 
