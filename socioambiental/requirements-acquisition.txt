@@ -1,0 +1,22 @@
+# Optional geospatial acquisition/basemap dependencies. Candidate pins:
+# not installed or verified on the offline validation machine.
+-r requirements.txt
+requests==2.32.5
+certifi==2025.11.12
+charset-normalizer==3.4.4
+idna==3.11
+urllib3==2.5.0
+rasterio==1.4.3
+shapely==2.1.2
+pyproj==3.7.2
+pyshp==2.3.1
+affine==2.4.0
+attrs==25.4.0
+click==8.3.1
+click-plugins==1.1.1.2
+cligj==0.7.2
+six==1.17.0
+# System dependency, not a pip package: pdftotext (poppler-utils)
+# is required by scripts/03_pressure/01_pressure_layers.py for the
+# CEA PTAR inventory PDF. Install it with the operating system package
+# manager before running the acquire profile.

@@ -54,9 +54,9 @@ Outputs: PNG and PDF figures, `figures_data.json` and English captions in `paper
 
 Objective: test which context layers buy transfer to a new water body, and where social vulnerability belongs. Layers: NASA POWER antecedent climate, CONAPO and INEGI social vulnerability, ERA5-Land soil and weather, MODIS NDVI, EVI and land surface temperature with ESA WorldCover land cover, pressure layers from REPDA, PTAR, SIH, HydroRIVERS, SEMARNAT, SoilGrids and VIIRS night lights, and OpenStreetMap infrastructure with SRTM terrain. Corrected central result after the 19/12/2026 audit (pH QC, single-source vulnerability; see `socioambiental/audit/README.md`): probe4 HGB transfer AUC rises from 0.654 with the probe alone to 0.754 with dynamic context and landscape and 0.754 with the full reduced context; core5 from 0.664 to 0.726 and 0.751. Context over probe gains +0.100 (95% CI 0.074 to 0.125) in probe4 and +0.086 (0.054 to 0.121) in core5 by campaign-block bootstrap. The probe gain over full context is +0.026 and +0.028 in a new body and vanishes or reverses in the future scenario. More variables do not always improve generalization. The representation of the social and pressure variables, in the configurations and conditions tested, did not favour spatial transfer; this says nothing intrinsic about those domains. Vulnerability V = 1 - CONAPO locality-area IMN, single source for all 50 coordinates, since IMN near 0 means greater marginalization and AGEB and locality IMN scales must never mix. With alpha 0.75 on within-body percentile ranks, 75% predicted risk and 25% vulnerability, high-tertile capture rises from 0.323 to 0.419 in probe4 and 0.295 to 0.400 in core5 at a 30% budget, overall capture 0.411 to 0.413 and 0.397 to 0.406, while low-tertile capture falls. Alpha 0.50 displaces budget strongly and drops overall and low-tertile capture. Population times V is reported as a marginalization-adjusted population weight, a weight and not a count of vulnerable inhabitants. Stored zero population without census coverage is missing and falls back to the next source, with the source flagged.
 
-Decisive baselines (scripts `socioambiental/06_baselines_block_bootstrap.py` and `socioambiental/07_justice_checks.py`, Leo local run preferred where values diverge, campaign-block bootstrap): probe plus dynamic context over probe alone gains AUC +0.080 in probe4 body_new (95% CI 0.066 to 0.097) and +0.056 in core5 (0.037 to 0.076), HGB. Antecedent rain API30 alone reaches AUC 0.658 against 0.666 for the five-sensor probe in core5, difference -0.008 (CI -0.044 to +0.036); in probe4 rain beats the probe by 0.068 (0.032 to 0.103). Probe logistic loses to rain_api30 in probe4 (-0.065) and ties in core5 (+0.004) in Leo run. Probe plus full context over context only crosses zero in AUC in most HGB comparisons, while normalized capture gains +0.105 in probe4 and +0.102 in core5: the probe helps capture at a fixed budget more than AUC. Turbidity alone is below chance in transfer (AUC 0.455 core5 body_new, 0.388 in the future scenario), a sign inversion across bodies. The pH, dissolved oxygen and turbidity trio reaches 0.694 and 0.775 in those scenarios. At monitored stations, station historical rate reaches AUC 0.804 and probe plus dynamic does not beat it (-0.039, CI -0.105 to +0.015). Normalized capture of probe plus dynamic HGB is 0.56 (CI 0.45 to 0.63) in core5 and 0.60 (0.46 to 0.70) in probe4, random 0, ceiling-normalized because raw capture 0.387 sits under a prevalence ceiling of 0.40 to 0.47.
+Decisive baselines (scripts `socioambiental/scripts/08_validation/01_baselines_bootstrap.py` and `socioambiental/scripts/09_equity/03_justice_checks.py`, Leo local run preferred where values diverge, campaign-block bootstrap): probe plus dynamic context over probe alone gains AUC +0.080 in probe4 body_new (95% CI 0.066 to 0.097) and +0.056 in core5 (0.037 to 0.076), HGB. Antecedent rain API30 alone reaches AUC 0.658 against 0.666 for the five-sensor probe in core5, difference -0.008 (CI -0.044 to +0.036); in probe4 rain beats the probe by 0.068 (0.032 to 0.103). Probe logistic loses to rain_api30 in probe4 (-0.065) and ties in core5 (+0.004) in Leo run. Probe plus full context over context only crosses zero in AUC in most HGB comparisons, while normalized capture gains +0.105 in probe4 and +0.102 in core5: the probe helps capture at a fixed budget more than AUC. Turbidity alone is below chance in transfer (AUC 0.455 core5 body_new, 0.388 in the future scenario), a sign inversion across bodies. The pH, dissolved oxygen and turbidity trio reaches 0.694 and 0.775 in those scenarios. At monitored stations, station historical rate reaches AUC 0.804 and probe plus dynamic does not beat it (-0.039, CI -0.105 to +0.015). Normalized capture of probe plus dynamic HGB is 0.56 (CI 0.45 to 0.63) in core5 and 0.60 (0.46 to 0.70) in probe4, random 0, ceiling-normalized because raw capture 0.387 sits under a prevalence ceiling of 0.40 to 0.47.
 
-Grouped permutation importance by block (script `socioambiental/08_block_permutation_importance.py`, no SHAP; joint block permutation in the held-out body, 10 repeats, campaign-block bootstrap B=200, full curated model): in body_new HGB, permuting antecedent rain drops macro AUC by 0.031 (95% CI 0.018 to 0.046) in probe4, followed by infrastructure and terrain 0.021 (0.006 to 0.038), ERA5 0.021 (0.013 to 0.027) and WorldCover 0.015 (0.010 to 0.021), while probe drops 0.006 (-0.013 to 0.025) and social and pressure are negative. In core5, WorldCover leads at 0.023 (0.014 to 0.033), infrastructure and terrain 0.019 (0.008 to 0.031), rain 0.017 (0.001 to 0.033) and probe 0.015 (0.001 to 0.031). Static blocks can act as a body fingerprint, so their importance is read with the ablation, never alone. Variable level inside rain and probe: turbidity, 7 and 14 day rain sums and dissolved oxygen lead; API30 alone is near zero once the other rain windows are present, since correlated windows share credit. Outputs in `socioambiental/block_importance/`.
+Grouped permutation importance by block (script `socioambiental/scripts/08_validation/03_block_importance.py`, no SHAP; joint block permutation in the held-out body, 10 repeats, campaign-block bootstrap B=200, full curated model): in body_new HGB, permuting antecedent rain drops macro AUC by 0.031 (95% CI 0.018 to 0.046) in probe4, followed by infrastructure and terrain 0.021 (0.006 to 0.038), ERA5 0.021 (0.013 to 0.027) and WorldCover 0.015 (0.010 to 0.021), while probe drops 0.006 (-0.013 to 0.025) and social and pressure are negative. In core5, WorldCover leads at 0.023 (0.014 to 0.033), infrastructure and terrain 0.019 (0.008 to 0.031), rain 0.017 (0.001 to 0.033) and probe 0.015 (0.001 to 0.031). Static blocks can act as a body fingerprint, so their importance is read with the ablation, never alone. Variable level inside rain and probe: turbidity, 7 and 14 day rain sums and dissolved oxygen lead; API30 alone is near zero once the other rain windows are present, since correlated windows share credit. Outputs in `socioambiental/block_importance/`.
 
 Equity is mostly mechanical in the weighted score. Spearman correlations of V with outcome and predicted risk are -0.080 and -0.033 at row level, -0.022 and -0.007 at station level (core5, body_new, probe+dynamic, HGB); within bodies, Cajititlan +0.401, Rio Santiago -0.322, Rio Zula-Lerma -0.429. At alpha 0.75 the real high-tertile capture gain is +0.116 at overall cost -0.009, while permuted V within body gains +0.109 (95% CI 0.085 to 0.138, p=0.316 for placebo at least real). At alpha 0.50 real and placebo both gain about +0.290. A minimum coverage of 0.30 per tercile gives overall capture 0.387, high-tertile 0.465 and low-tertile 0.344, and is the defensible equity metric. The station index is driven by risk (Spearman rho 0.78 with the index) over vulnerability (rho 0.23); V ranges 0.05 to 0.21, 43 of 50 coordinates are Muy bajo marginalization, and seven of the top 10 index stations are in Rio Santiago, so the index partly encodes body identity. IMN orientation is validated: Muy bajo mean IMN 0.92, Muy alto 0.38. Station denominators: Cajititlan inventory 15 labels over 10 coordinates, 12 labels sampled; Zapotlan 14 coordinates, 12 sampled, LZ-10 and LZ-13 never sampled with imputed risk in the index.
 
@@ -64,52 +64,77 @@ Equity is mostly mechanical in the weighted score. Spearman correlations of V wi
 
 *Socio-environmental water-justice heat map for the five Jalisco water bodies. The continuous surface combines extrapolated fecal-contamination risk, exposed population, social vulnerability and monitoring deficit over a professional basemap. Hatching and the dashed contour mark composite uncertainty of at least 0.55, and station symbols identify the water bodies, with zooms for Laguna de Cajititlan and Laguna de Zapotlan. The surface is a sampling-prioritization hypothesis and must be read with its uncertainty.*
 
-```bash
-pip install -r socioambiental/requirements.txt
-python3 socioambiental/run_all.py --list
-python3 socioambiental/run_all.py
+### Refactored pipeline layout and how to run
+
+The socioenvironmental code is organized by scientific function. Acquisition
+is explicit and separate from analysis: analytical runs read the frozen source
+snapshot, build the official table under a contract, and write every output
+into an immutable run directory with manifest, logs and artifact registry.
+
+```text
+socioambiental/
+  scripts/01_hydroclimate   NASA POWER and ERA5-Land
+  scripts/02_landscape      MODIS and WorldCover
+  scripts/03_pressure       pressure layers, soil and night lights
+  scripts/04_social         CONAPO and INEGI
+  scripts/05_accessibility  infrastructure, access and terrain
+  scripts/06_integration    official table and station aliases
+  scripts/07_modeling       ablation and out-of-fold predictions
+  scripts/08_validation     baselines, transfer, block importance, sensor
+                            selection, QC, rain, rain seasonality, turbidity
+                            on identical rows, accessibility correlations
+  scripts/09_equity         vulnerability, frontier and justice checks
+  scripts/10_mapping        station index, professional map, surface, heat map
+  pipeline/                 contract, paths, modeling, stage DAG, provenance
+  tests/                    pipeline contract tests and golden reference
+  archive/  ci/  run_all.py
+  requirements.txt  requirements-acquisition.txt
+  MANUSCRIPT_REGISTRY.csv  MIGRATION.tsv  SOURCE_POLICY.md
+  figure_captions.md  README.md
 ```
 
-Requirements: pandas, numpy, scikit-learn, matplotlib, requests, rasterio, shapely, pyproj, pyshp, pillow, scipy, numexpr and bottleneck. Logistic regression uses `C=1` throughout.
-
-### Pipeline steps
-
-| Step | Script | Objective | Main outputs |
-|---|---|---|---|
-| `climate` | `socioambiental/01_nasa_power_climate_ablation.py` | Antecedent rainfall and weather lags strictly before each collection | `analytic_table_climate.csv`, ablation tables and JSON |
-| `social` | `socioambiental/social/02_social_layer.py` | CONAPO marginalization and INEGI population, water and drainage in 1, 3, 5 and 10 km buffers | `stations_social.csv`, `social_summary.json`, source manifest |
-| `era5` | `socioambiental/era5/02_era5_land_ablation.py` | ERA5-Land soil moisture and temperature, ERA5 rainfall, wind and ET0 lags | `analytic_table_era5.csv`, ablation tables |
-| `landscape` | `socioambiental/landscape/02_modis_landcover_ablation.py` | MODIS NDVI, EVI and LST before collection, WorldCover fractions by buffer | `analytic_table_landscape.csv`, buffer time series |
-| `pressure` | `socioambiental/pressure/01_extract_pressure_layers.py` | Discharges, abstractions, treatment plants, dams, rivers, mining, elevation | `station_pressure_all.csv`, source inventory |
-| `soil_nightlights` | `socioambiental/pressure/02_extract_soil_nightlights.py` | SoilGrids properties and VIIRS night lights | soil and night-light station tables |
-| `infrastructure` | `socioambiental/infrastructure_terrain/03_infrastructure_terrain.py` | OpenStreetMap access and services, SRTM slope and relief | `station_features.csv`, `features_by_clave.csv` |
-| `final` | `socioambiental/final/04_final_socioenvironmental_ablation.py` | Joined table of 3,981 collections and 742 columns, ablations, justice audit, efficiency-equity frontier | `analytic_table_all_layers.csv`, `ablation_macro.csv`, `final_results.json`, frontier figure |
-| `justice_map` | `socioambiental/justice_map/05_justice_index_map.py` | Socio-environmental water vulnerability index by station and its components | index maps, top 15 table, weight sensitivity |
-| `professional_map` | `socioambiental/professional_map/06_professional_latlon_map.py` | Publication map with basemap, graticule, scale, north arrow and lake zooms | professional map PNG and PDF |
-| `continuous_map` | `socioambiental/continuous_map/07_continuous_surface.py` | Context-only risk surface over 7,047 grid cells with composite uncertainty | continuous risk and uncertainty maps, grid CSV |
-| `heat_map` | `socioambiental/heat_map/08_socioenvironmental_water_justice_heat_map.py` | Heat map combining risk, exposed population, vulnerability and monitoring deficit, hatching where uncertainty is at least 0.55 | heat map PNG and PDF, grid CSV |
-
-Script numbering: prefixes inside pipeline subfolders mark the local stage of that layer, so `social/02`, `era5/02` and `landscape/02` run in parallel as layer builders, and `final/04`, `justice_map/05` and the map scripts `06` to `08` close the pipeline in `run_all.py` order. Top-level scripts in `socioambiental/` form the analysis sequence that reads the final analytic table: `01_nasa_power_climate_ablation.py` (also the `climate` pipeline step), `06_baselines_block_bootstrap.py`, `07_justice_checks.py`, `08_block_permutation_importance.py`, `09_rain_dose_response.py`, `10_rain_seasonality.py`, `11_turbidity_same_rows.py` and `12_accessibility_development_correlations.py`. The audit package keeps its own `01` to `05` sequence in `socioambiental/audit/`. Renumbered on 19/12/2026: accessibility correlations moved from `10_` to `12_`, removing a duplicate `10_` with rain seasonality; output folders keep their names.
-
-Run a subset:
+`MIGRATION.tsv` maps every former script path to its new home.
+`MANUSCRIPT_REGISTRY.csv` declares every planned output, its stage, category,
+script, command and direct inputs. `runs/` is generated per run and ignored
+by Git. See `socioambiental/README.md` for the full operating manual.
 
 ```bash
-python3 socioambiental/run_all.py --only final
-python3 socioambiental/run_all.py --from social
-python3 socioambiental/run_all.py --from era5
-python3 socioambiental/run_all.py --from justice_map
+python -m pip install -r socioambiental/requirements.txt
+python socioambiental/tests/verify_environment.py
+python socioambiental/run_all.py --list
+python socioambiental/run_all.py --profile core --dry-run
+python socioambiental/run_all.py --profile core --run-id paper-core
+python socioambiental/run_all.py --profile full --run-id paper-full
+python socioambiental/run_all.py --profile maps --run-id maps
+python socioambiental/run_all.py --only turbidity_same_rows --run-id turbidity
 ```
 
-### Cache, skip and --force
-
-Download steps, `climate`, `social`, `era5`, `landscape`, `pressure`, `soil_nightlights` and `infrastructure`, skip download and rebuild when their outputs already exist. Compact derived ERA5 and landscape tables are versioned, so a fresh clone runs without hitting Open-Meteo or Planetary Computer rate limits. Use `--force` to download again and bypass caches:
+Acquisition may access external services and writes source tables in place.
+Run it on a copy of the snapshot, never on the only preserved version.
+Refreshing sources requires an explicit confirmation that the current snapshot
+is backed up:
 
 ```bash
-python3 socioambiental/run_all.py --force
-python3 socioambiental/run_all.py --only pressure --force
+python socioambiental/run_all.py --profile acquire --allow-network --run-id sources
+python socioambiental/run_all.py --profile acquire --allow-network --refresh-sources --snapshot-backed-up --run-id sources-new
 ```
 
-A full local run ends with `Done.` after the heat map step. The final ablation runs 720 tasks. External APIs carry scientific and reproducibility risks, documented in the proposal: OpenStreetMap completeness varies between urban and rural areas, recent structural layers applied to 2009 to 2024 collections carry anachronism, and static context can act as a water-body fingerprint. Defenses: leave-one-body-out ablation, sensitivity without static layers, dated snapshots, saved queries, hashes and versioned derived tables.
+Mandatory acquisition layers that fail make the stage fail. A partial layer
+is never recorded as a complete snapshot. The system binary `pdftotext`
+(poppler-utils) is required for the CEA PTAR inventory PDF, declared in
+`socioambiental/requirements-acquisition.txt`.
+
+### Tests in two places
+
+Tests live in two places, each with its own object:
+
+- `tests/` at the repository root guards the `waterml` package and the
+  scientific regressions of the audit scripts. Run from the repository root:
+  `python -m unittest discover -s tests`
+- `socioambiental/tests/` guards the pipeline contract, the golden reference
+  numbers and the environment. The contract tests and the golden check run as
+  stages of the core profile, and the environment check runs standalone:
+  `python socioambiental/tests/verify_environment.py`
 
 ## Socio-environmental water vulnerability index
 

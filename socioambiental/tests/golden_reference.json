@@ -1,0 +1,132 @@
+{
+  "reference_commit": "aca1067a4c8c65f0e47b8129e42392e9e14ec675",
+  "snapshot_description": "Frozen legacy source tables, corrected canonical outcome/QC, 2026-12-19 refactor",
+  "rows": 3981,
+  "missing_outcome": 75,
+  "eligible": {
+    "probe4": 3647,
+    "core5": 3169
+  },
+  "rain_n": 3903,
+  "rain_auc": 0.6983384511459486,
+  "rain_atol": 1e-08,
+  "macro": [
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "month_only",
+      "metric": "auc",
+      "value": 0.6794847633737129,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "month_only",
+      "metric": "capture30",
+      "value": 0.4335282963237786,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe",
+      "metric": "auc",
+      "value": 0.6522507808088214,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe",
+      "metric": "capture30",
+      "value": 0.4231778348602188,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+dynamic",
+      "metric": "auc",
+      "value": 0.7322709740022347,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+dynamic",
+      "metric": "capture30",
+      "value": 0.4907007155227446,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+dynamic+landscape",
+      "metric": "auc",
+      "value": 0.747646156046302,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+dynamic+landscape",
+      "metric": "capture30",
+      "value": 0.5111702426909178,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+full_reduced",
+      "metric": "auc",
+      "value": 0.754509328871058,
+      "atol": 0.0005
+    },
+    {
+      "probe": "probe4",
+      "scenario": "body_new",
+      "model": "hgb",
+      "config": "probe+full_reduced",
+      "metric": "capture30",
+      "value": 0.5163042122332814,
+      "atol": 0.0005
+    }
+  ],
+  "placebo": {
+    "real_gain": {
+      "value": 0.09409888357256774,
+      "atol": 0.002
+    },
+    "real_cost": {
+      "value": -0.004675628287551137,
+      "atol": 0.002
+    },
+    "mechanical_placebo_mean": {
+      "value": 0.11339194642977633,
+      "atol": 0.002
+    },
+    "fixed_placebo_mean": {
+      "value": -0.011237639553429027,
+      "atol": 0.002
+    },
+    "fixed_placebo_ge_real": {
+      "value": 0.002,
+      "atol": 0.002
+    },
+    "mechanical_placebo_ge_real": {
+      "value": 0.91,
+      "atol": 0.002
+    }
+  },
+  "canonical_reference_sha256": "957a2e64203a724191753db559e756f701f6ed96696deb4545bdec7198315fe5"
+}
