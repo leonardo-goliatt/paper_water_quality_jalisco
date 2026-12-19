@@ -89,6 +89,8 @@ Requirements: pandas, numpy, scikit-learn, matplotlib, requests, rasterio, shape
 | `continuous_map` | `socioambiental/continuous_map/07_continuous_surface.py` | Context-only risk surface over 7,047 grid cells with composite uncertainty | continuous risk and uncertainty maps, grid CSV |
 | `heat_map` | `socioambiental/heat_map/08_socioenvironmental_water_justice_heat_map.py` | Heat map combining risk, exposed population, vulnerability and monitoring deficit, hatching where uncertainty is at least 0.55 | heat map PNG and PDF, grid CSV |
 
+Script numbering: prefixes inside pipeline subfolders mark the local stage of that layer, so `social/02`, `era5/02` and `landscape/02` run in parallel as layer builders, and `final/04`, `justice_map/05` and the map scripts `06` to `08` close the pipeline in `run_all.py` order. Top-level scripts in `socioambiental/` form the analysis sequence that reads the final analytic table: `01_nasa_power_climate_ablation.py` (also the `climate` pipeline step), `06_baselines_block_bootstrap.py`, `07_justice_checks.py`, `08_block_permutation_importance.py`, `09_rain_dose_response.py`, `10_rain_seasonality.py`, `11_turbidity_same_rows.py` and `12_accessibility_development_correlations.py`. The audit package keeps its own `01` to `05` sequence in `socioambiental/audit/`. Renumbered on 19/12/2026: accessibility correlations moved from `10_` to `12_`, removing a duplicate `10_` with rain seasonality; output folders keep their names.
+
 Run a subset:
 
 ```bash
