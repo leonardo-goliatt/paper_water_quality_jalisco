@@ -1,0 +1,16 @@
+variable_a,variable_b,spearman,n
+Population 5 km,VIIRS 2023 mean 5 km,0.9073235098097931,48
+Population 5 km,Distance to public transport,-0.8591073454721752,37
+Population 5 km,Road density 3 km,0.773909597972439,48
+Population 5 km,Urban fraction 3 km,0.5278832558586332,48
+Population 5 km,Vulnerability V,-0.8134436796026101,48
+VIIRS 2023 mean 5 km,Distance to public transport,-0.8748221906116643,37
+VIIRS 2023 mean 5 km,Road density 3 km,0.8326096396005209,48
+VIIRS 2023 mean 5 km,Urban fraction 3 km,0.6963300091552468,48
+VIIRS 2023 mean 5 km,Vulnerability V,-0.6948545375597046,48
+Distance to public transport,Road density 3 km,-0.7254623044096729,37
+Distance to public transport,Urban fraction 3 km,-0.5148405469720264,37
+Distance to public transport,Vulnerability V,0.546230440967283,37
+Road density 3 km,Urban fraction 3 km,0.6870140044412477,48
+Road density 3 km,Vulnerability V,-0.48871037776812853,48
+Urban fraction 3 km,Vulnerability V,-0.42605562387277573,48

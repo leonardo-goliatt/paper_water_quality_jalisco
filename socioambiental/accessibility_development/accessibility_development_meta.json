@@ -1,0 +1,7 @@
+{
+  "n_sampled_coordinates": 48,
+  "vulnerability": "V = 1 - soc_locality_area_buffer5km_imn_popweighted (CONAPO IMN 2020, locality-area, population-weighted, 5 km)",
+  "population": "population_5km (AGEB areal, fallback locality-area areal, fallback locality centroid; positive values only)",
+  "distance_note": "Euclidean nearest-feature distance from the sampling point in the OSM extract; missing means no feature found for that coordinate, correlations conditional on found features",
+  "reading": "Descriptive territorial associations at 48 locations; no causal interpretation. Mining proximity is anthropic pressure conditional on hydrological connectivity, outside social vulnerability. Service access should ideally be road-network travel time from exposed communities."
+}

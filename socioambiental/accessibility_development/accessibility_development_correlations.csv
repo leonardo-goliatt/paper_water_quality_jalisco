@@ -1,0 +1,11 @@
+variable,column,dimension,n_locations,spearman_vulnerability,n_vulnerability,spearman_population,n_population
+Distance to hospitals,inf_hospital_nearest_m,accessibility,40,0.5624765478424016,40,-0.606475899717708,40
+Distance to health facilities,inf_health_nearest_m,accessibility,41,0.2919860627177701,41,-0.4800000455665266,41
+Distance to schools,inf_school_nearest_m,accessibility,48,-0.09509335649153276,48,-0.03387079720932009,48
+Distance to public transport,inf_public_transport_nearest_m,accessibility,37,0.546230440967283,37,-0.8591073454721752,37
+Distance to railway stations,inf_railway_station_nearest_m,accessibility,18,-0.283797729618163,18,0.07327141382868937,18
+Distance to mining (OSM),inf_mining_nearest_m,anthropic pressure,22,0.45454545454545453,22,-0.40711462450592883,22
+Distance to mining concessions (SEMARNAT),prs_mining_concession_nearest_km,anthropic pressure,48,0.0972644376899696,48,0.12132497778515298,48
+"Night lights VIIRS 2023, mean 5 km",prs_viirs_2023_mean_5km,territorial development,48,-0.6948545375597046,48,0.9073235098097931,48
+"Road density, 3 km",inf_road_density_km_km2_3000m,territorial development,48,-0.48871037776812853,48,0.7739095979724391,48
+"Urban land-use fraction, 3 km",inf_urban_landuse_area_fraction_3000m,territorial development,48,-0.42605562387277573,48,0.5278832558586332,48
