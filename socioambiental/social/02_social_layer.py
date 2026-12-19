@@ -288,7 +288,16 @@ def main():
 
     # Justice-ready observed burden summaries. These are descriptive, not model scores.
     # CONAPO IMN near 0 means greater marginalization; vulnerability V = 1 - IMN.
-    merged["vulnerability_5km"] = 1 - merged["ageb_buffer5km_imn_popweighted"].fillna(merged["locality_area_buffer5km_imn_popweighted"]).fillna(merged["locality_buffer5km_imn_popweighted"])
+    # Single-source V: locality-area IMN only. AGEB and locality IMN are
+    # different indices; fallback mixing put all 9 no-AGEB stations at the
+    # top of V by scale. Locality-area covers all 50 coordinates at 5 km.
+    _imn = pd.to_numeric(merged["locality_area_buffer5km_imn_popweighted"], errors="coerce")
+    merged["vulnerability_5km"] = 1 - _imn
+    merged["vulnerability_5km_source"] = pd.Series("locality_area", index=merged.index, dtype="string").where(_imn.notna())
+    # Recompute outcome from cf: cached analytic tables may store y=0 where
+    # fecal coliforms are missing; missing must stay missing, never negative.
+    if "cf" in merged:
+        merged["y"] = (pd.to_numeric(merged["cf"], errors="coerce") > 10000).astype(float).where(pd.to_numeric(merged["cf"], errors="coerce").notna())
     merged["vulnerability_tercile_5km"] = pd.qcut(merged["vulnerability_5km"], 3, labels=["lower", "middle", "higher"], duplicates="drop")
     burden = merged.groupby("vulnerability_tercile_5km", observed=True).agg(
         samples=("y", "count"), events=("y", "sum"), prevalence=("y", "mean"),

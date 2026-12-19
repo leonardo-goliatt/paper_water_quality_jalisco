@@ -46,7 +46,15 @@ def load():
     p=pressure[['Clave']+pcols].copy(); p.columns=['station']+['prs_'+c for c in pcols]
     p['station']=p['station'].astype(str); df['station']=df['station'].astype(str)
     df=df.merge(p,on='station',how='left',validate='many_to_one')
-    # Justice/context composites, fallback AGEB -> locality area -> locality points.
+    # pH domain QC: values outside [0, 14] (one stored 848, Zapotlan LZ-04
+    # 2014-10-03) are invalid measurements, set missing so probe eligibility
+    # excludes the row. Defensible eligibility: probe4 3,647, core5 3,169.
+    _ph=pd.to_numeric(df['ph'],errors='coerce')
+    df['ph_out_of_domain']=(_ph.notna() & ~_ph.between(0,14))
+    df.loc[df['ph_out_of_domain'],'ph']=np.nan
+    print('pH outside [0,14] set missing:',int(df['ph_out_of_domain'].sum()),flush=True)
+    # Justice/context composites. Population (a count, same unit) may fall back
+    # across sources with a flag; IMN may not (see single-source note below).
     # CONAPO IMN near 0 = greater marginalization, near 1 = lower; vulnerability V = 1 - IMN.
     # A stored zero population with no census coverage is missing, never a real zero:
     # coverage flags decide when present, otherwise zero is treated as no coverage.
@@ -63,7 +71,15 @@ def load():
                 valid=v.notna() & (v>0 if positive else True)
             take=s.isna() & valid; s.loc[take]=v.loc[take]; src.loc[take]=label
         return s,src
-    imn,df['imn_5km_source']=fallback_with_source([('soc_ageb_buffer5km_imn_popweighted','ageb'),('soc_locality_area_buffer5km_imn_popweighted','locality_area'),('soc_locality_buffer5km_imn_popweighted','locality_points')])
+    # Vulnerability V = 1 - IMN from a SINGLE CONAPO source (locality-area,
+    # 5 km, population-weighted). AGEB and locality IMN are different indices
+    # (indicators, universes, grade cutoffs); a fallback AGEB -> locality mix
+    # placed all 9 no-AGEB stations at the top of V by scale construction
+    # (AGEB V 0.046-0.076 vs locality-area V 0.103-0.207, disjoint ranges).
+    # Locality-area covers all 50 inventory coordinates, so no fallback is
+    # needed; a missing value would stay missing, never borrow another scale.
+    imn=pd.to_numeric(df['soc_locality_area_buffer5km_imn_popweighted'],errors='coerce')
+    df['imn_5km_source']=pd.Series('locality_area',index=df.index,dtype='string').where(imn.notna())
     df['imn_5km']=imn; df['vulnerability_5km']=1-imn
     df['population_5km'],df['population_5km_source']=fallback_with_source([('soc_ageb_buffer5km_population_areal','ageb'),('soc_locality_area_buffer5km_population_areal','locality_area'),('soc_locality_buffer5km_population_centroid','locality_points')],positive=True)
     # Population x V is a marginalization-adjusted weight, not a count of vulnerable inhabitants.
@@ -133,7 +149,7 @@ def one(task):
 def run(df):
     global DF; DF=df; tasks=[]
     for probe,basecols in PROBES.items():
-        elig=df[df['y'].notna() & df[basecols].notna().all(axis=1)]
+        elig=df[df['y'].notna() & df['ph'].between(0,14) & df[basecols].notna().all(axis=1)]
         for scenario in ['body_new','body_new_future']:
             for body in sorted(elig.body.unique()):
                 if scenario=='body_new': tr=elig[elig.body!=body]; te=elig[elig.body==body]
@@ -152,7 +168,8 @@ def justice(pred):
     for (probe,scenario,cfg,mname),g in pred.groupby(['probe','scenario','config','model']):
         g=g.dropna(subset=['vulnerability_5km']).copy()
         if len(g)<50: continue
-        # descriptive terciles over evaluated rows; allocation itself uses only score/vulnerability
+        # descriptive terciles over evaluated rows of single-source V; allocation
+        # ranks p and V by percentile within body (transductive batch rule, declared)
         g['vulnerability_tertile']=pd.qcut(g.vulnerability_5km,3,labels=['low','middle','high'],duplicates='drop')
         # within held-body 30% budget, the operationally comparable allocation
         for alpha in [1,.75,.5,.25,0]:
@@ -171,7 +188,10 @@ def justice(pred):
             for t in ['low','middle','high']:
                 s=gg[gg.vulnerability_tertile==t]; by[t]=dict(selection_rate=float(s.selected.mean()),event_capture=float(s.loc[s.selected,'y'].sum()/s.y.sum()) if s.y.sum() else np.nan,missed_events=int(s.loc[~s.selected,'y'].sum()),events=int(s.y.sum()),n=int(len(s)))
             frontier.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,alpha_risk=alpha,n=len(gg),capture30_within_body=cap,population_weighted_capture=popw,marginalization_adjusted_population_weighted_capture=vulw,
-                high_vuln_capture=by['high']['event_capture'],high_vuln_selection_rate=by['high']['selection_rate'],low_vuln_capture=by['low']['event_capture']))
+                high_vuln_capture=by['high']['event_capture'],high_vuln_selection_rate=by['high']['selection_rate'],low_vuln_capture=by['low']['event_capture'],
+                low_vuln_selection_rate=by['low']['selection_rate'],middle_vuln_capture=by['middle']['event_capture'],middle_vuln_selection_rate=by['middle']['selection_rate'],
+                min_tertile_selection_rate=min(by[t]['selection_rate'] for t in by),
+                selection_gap_max_min=max(by[t]['selection_rate'] for t in by)-min(by[t]['selection_rate'] for t in by)))
             if alpha==1:
                 for t,v in by.items(): out.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,vulnerability_tertile=t,**v,overall_capture30=cap,population_weighted_capture=popw,marginalization_adjusted_population_weighted_capture=vulw))
     return pd.DataFrame(out),pd.DataFrame(frontier)
@@ -208,7 +228,7 @@ def main():
     just,front=justice(pred); just.to_csv(OUT/'justice_by_vulnerability.csv',index=False); front.to_csv(OUT/'efficiency_equity_frontier.csv',index=False)
     figure(macro,front)
     summary=dict(rows=int(len(df)),columns=int(len(df.columns)),bodies=sorted(df.body.unique().tolist()),date_min=str(df.date.min().date()),date_max=str(df.date.max().date()),
-      eligible={p:int((df.y.notna()&df[c].notna().all(axis=1)).sum()) for p,c in PROBES.items()},layers={k:v for k,v in LAYERS.items()},coverage=coverage,
+      eligible={p:int((df.y.notna()&df['ph'].between(0,14)&df[c].notna().all(axis=1)).sum()) for p,c in PROBES.items()},ph_out_of_domain_excluded=int(df['ph_out_of_domain'].sum()),vulnerability_source='locality_area IMN 5km single source, V=1-IMN',layers={k:v for k,v in LAYERS.items()},coverage=coverage,
       best_macro=macro.sort_values('auc',ascending=False).head(20).to_dict('records'))
     (OUT/'final_results.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False,default=str))
     print(macro.to_string(index=False)); print('\nFRONTIER core5 dynamic hgb'); print(front[(front.probe=='core5')&(front.config=='probe+dynamic')].to_string(index=False))

@@ -1,0 +1,6 @@
+,spearman_vs_base,top10_overlap
+equal,0.9012846682872143,9
+risk_heavy,0.9365125102050618,9
+equity_heavy,0.8276706607903748,4
+population_heavy,0.7696888214791017,8
+monitoring_heavy,0.7656550143288493,6

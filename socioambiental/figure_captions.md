@@ -4,7 +4,7 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 
 ## Figures
 
-**Final ablation and efficiency-equity frontier** (`final/final_ablation_frontier.png`). Mean AUC for transfer to a held-out water body under probe4 and core5 feature sets, and the efficiency-equity frontier for the core5 dynamic HistGradientBoosting model. In the frontier panel, labels show alpha, the weight assigned to predicted risk in the allocation score; the remaining weight is assigned to vulnerability V = 1 - CONAPO IMN. Population times V is a marginalization-adjusted population weight, not a headcount. The representation of social and pressure variables, in the configurations and conditions tested, did not favour spatial transfer.
+**Final ablation and efficiency-equity frontier** (`final/final_ablation_frontier.png`). Mean AUC for transfer to a held-out water body under probe4 and core5 feature sets, and the efficiency-equity frontier for the core5 dynamic HistGradientBoosting model. In the frontier panel, labels show alpha, the weight assigned to predicted risk in the allocation score; the remaining weight is assigned to vulnerability V = 1 - CONAPO locality-area IMN, single source for all 50 coordinates (AGEB and locality IMN scales must never mix). Figures pushed at 595c0d1 predate the pH QC and single-source correction; corrected numbers are in `audit/results/` and figures await regeneration. Population times V is a marginalization-adjusted population weight, not a headcount. The representation of social and pressure variables, in the configurations and conditions tested, did not favour spatial transfer.
 
 **Socio-environmental water vulnerability index by station** (`justice_map/justice_index_map.png`). Station-level socio-environmental water vulnerability index for the five Jalisco water bodies. Color encodes the index and symbol size encodes population within 5 km. Higher values indicate higher monitoring priority.
 
@@ -14,7 +14,7 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 
 **Professional socio-environmental water vulnerability map** (`professional_map/jalisco_justice_index_professional_map.png`). Socio-environmental water vulnerability index at 50 unique monitoring coordinates in Jalisco, Mexico. Symbol shape identifies the water body; color and size encode the index. Insets show Mexico with Jalisco highlighted and zooms for Laguna de Cajititlán and Laguna de Zapotlán.
 
-**Continuous context-only risk surface** (`continuous_map/map_continuous_risk_full_window.png`). Extrapolated probability that fecal coliforms exceed 10,000 MPN/100 mL, predicted from context variables without probe measurements. The full-window surface is a prioritization hypothesis and must be read with the uncertainty maps.
+**Continuous context-only risk surface (supplement)** (`continuous_map/map_continuous_risk_full_window.png`). Extrapolated probability that fecal coliforms exceed 10,000 MPN/100 mL, predicted from context variables without probe measurements. The full-window surface is a prioritization hypothesis for supplement material, must be read with the uncertainty maps, and still lacks a water mask; ensemble leave-one-body-out macro AUC 0.720, pooled 0.595, composite uncertainty not validated against held-out error.
 
 **Masked continuous risk surface** (`continuous_map/map_continuous_risk.png`). Continuous context-only risk masked to grid cells within 50 km of a monitoring station.
 

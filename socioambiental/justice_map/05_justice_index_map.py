@@ -6,6 +6,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 base=Path(__file__).resolve().parents[1]; out=base/'justice_map'
 a=pd.read_csv(base/'analytic_table_climate.csv',parse_dates=['date'])
+# Recompute outcome from cf: cached tables may store y=0 where fecal
+# coliforms are missing; missing stays missing, never a negative.
+if 'cf' in a:
+ _cf=pd.to_numeric(a['cf'],errors='coerce'); a['y']=(_cf>10000).astype(float).where(_cf.notna())
 s=pd.read_csv(base/'social/stations_social.csv')
 # observed risk per coordinate, shrinkage to body prevalence with prior strength 20
 g=a.groupby(['lat','lon','body']).agg(n=('y','count'),events=('y','sum'),first_date=('date','min'),last_date=('date','max'),campaigns=('date','nunique')).reset_index()
@@ -23,7 +27,9 @@ m=s.merge(g,on=['lat_r','lon_r'],how='left',suffixes=('','_g'))
 m['body']=m['body'].fillna(m['bodies'])
 for c in ['n','events','campaigns']: m[c]=m[c].fillna(0)
 m['samples_per_year']=m['samples_per_year'].fillna(0); m['recency_years']=m['recency_years'].fillna(m['recency_years'].max()+1)
-_bp={'Laguna de Cajititlán':0.178121,'Laguna de Zapotlán':0.162063,'Río Santiago':0.751784,'Río Verde':0.258264,'Río Zula-Lerma':0.727599}; m['body_prevalence']=m['body_prevalence'].fillna(m['bodies'].map(_bp)); m['risk_shrunk']=m['risk_shrunk'].fillna(m['body_prevalence']); m['risk_raw']=m['risk_raw'].fillna(m['body_prevalence'])
+_bp=a.groupby('body').y.mean().to_dict()
+_bp.update({'Laguna de Cajititlán':_bp.get('cajititlan'),'Laguna de Zapotlán':_bp.get('zapotlan'),'Río Santiago':_bp.get('santiago'),'Río Verde':_bp.get('verde'),'Río Zula-Lerma':_bp.get('zula_lerma')})
+m['body_prevalence']=m['body_prevalence'].fillna(m['bodies'].map(_bp)); m['risk_shrunk']=m['risk_shrunk'].fillna(m['body_prevalence']); m['risk_raw']=m['risk_raw'].fillna(m['body_prevalence'])
 assert len(m)==50, len(m)
 # Zero stored population without census coverage is missing; explicit source order with flag.
 def _pop(col,cov):
@@ -34,7 +40,11 @@ m['population_5km']=_pops[0][0].fillna(_pops[1][0]).fillna(_pops[2][0])
 m['population_5km_source']=np.select([_pops[0][0].notna(),_pops[1][0].notna(),_pops[2][0].notna()],[x[1] for x in _pops],default=pd.NA)
 # vulnerability: 1-IMN (IMN near 1 = lower marginalization) + deprivation, percentile ranks
 def pct(x): return x.rank(pct=True)
-_imn=m['locality_area_buffer5km_imn_popweighted'].fillna(m['ageb_buffer5km_imn_popweighted']).fillna(m['locality_buffer5km_imn_popweighted'])
+# Single-source V (locality-area IMN, all 50 coordinates). No AGEB/locality
+# fallback: the two IMN scales are different indices and mixing them puts
+# no-AGEB stations at the top of V by construction.
+_imn=pd.to_numeric(m['locality_area_buffer5km_imn_popweighted'],errors='coerce')
+m['vulnerability_source']=pd.Series('locality_area',index=m.index,dtype='string').where(_imn.notna())
 m['vuln_marginacion_raw']=1-_imn  # V = 1 - IMN; IMN near 0 = greater marginalization
 m['vuln_no_water_raw']=m['locality_area_buffer5km_pct_households_no_water']
 m['vuln_no_drainage_raw']=m['locality_area_buffer5km_pct_households_no_drainage']
@@ -56,7 +66,7 @@ for name,w in scen.items():
  m['rank_'+name]=m['index_'+name].rank(ascending=False,method='min').astype(int)
 m['rank']=m.justice_priority_index.rank(ascending=False,method='min').astype(int)
 m=m.sort_values('rank')
-keep=['rank','station_keys','station_names','bodies','lat','lon','n','events','risk_raw','risk_shrunk','body_prevalence','population_5km','population_5km_source','vuln_marginacion_raw','vuln_no_water_raw','vuln_no_drainage_raw','samples_per_year','campaigns','first_date','last_date','recency_years']+cols+['justice_priority_index']+[c for c in m if c.startswith(('index_','rank_'))]
+keep=['rank','station_keys','station_names','bodies','lat','lon','n','events','risk_raw','risk_shrunk','body_prevalence','population_5km','population_5km_source','vulnerability_source','vuln_marginacion_raw','vuln_no_water_raw','vuln_no_drainage_raw','samples_per_year','campaigns','first_date','last_date','recency_years']+cols+['justice_priority_index']+[c for c in m if c.startswith(('index_','rank_'))]
 m[keep].to_csv(out/'justice_index_stations.csv',index=False)
 body_sum=m.groupby('bodies').agg(stations=('rank','size'),median_index=('justice_priority_index','median'),mean_index=('justice_priority_index','mean'),median_risk=('risk_shrunk','median'),median_population_5km=('population_5km','median'),median_vulnerability=('component_vulnerability','median'),median_monitoring_deficit=('component_monitoring_deficit','median')).reset_index().sort_values('median_index',ascending=False)
 body_sum.to_csv(out/'justice_index_by_body.csv',index=False)

@@ -128,3 +128,31 @@ def population_fallback(sources):
         take = values.isna() & valid
         values.loc[take] = v.loc[take]; labels.loc[take] = label
     return values, labels
+
+def valid_ph(ph):
+    """Physical pH domain mask: True only for observed pH in [0, 14].
+
+    A stored value such as 848 is outside the domain and must never enter a
+    probe model; eligibility requires this mask in addition to completeness.
+    """
+    return pd.to_numeric(pd.Series(ph), errors="coerce").between(0, 14)
+
+def vulnerability_single_source(imn_by_source, source="locality_area"):
+    """V = 1 - IMN from one CONAPO source only, never a cross-source fallback.
+
+    AGEB and locality IMN are different indices (different indicators,
+    universes and grade cutoffs), so mixing them by fallback puts every
+    no-AGEB station at the top of V by scale construction. The default
+    single source is locality-area IMN, available for all 50 inventory
+    coordinates in the 5 km buffer. Stations missing the chosen source stay
+    missing (NaN) instead of borrowing another scale.
+
+    imn_by_source: mapping source label -> IMN values.
+    Returns (vulnerability, source_labels) as Series aligned to the input.
+    """
+    if source not in imn_by_source:
+        raise KeyError(f"single-source IMN {source!r} not provided")
+    imn = pd.to_numeric(pd.Series(imn_by_source[source]), errors="coerce")
+    labels = pd.Series(pd.NA, index=imn.index, dtype="string")
+    labels.loc[imn.notna()] = source
+    return 1 - imn, labels

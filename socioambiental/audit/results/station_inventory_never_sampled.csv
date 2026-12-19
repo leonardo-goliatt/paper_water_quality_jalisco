@@ -1,0 +1,3 @@
+station,Descripción,body_name,lat,lon,body,sampled
+LZ-10,Frente al Derramadero,Laguna de Zapotlán,19.744667,-103.485033,zapotlan,False
+LZ-13,Frente al Club de Canotaje,Laguna de Zapotlán,19.756967,-103.467767,zapotlan,False

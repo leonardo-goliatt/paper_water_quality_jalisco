@@ -2,7 +2,12 @@
 """Checks on the efficiency-equity frontier of 04 (reads its OOF predictions).
 
 Input : final/oof_predictions_selected_configs.csv (columns: body, station, y, p,
-        vulnerability_imn_5km, population_5km, probe, scenario, config, model)
+        vulnerability_5km, population_5km, probe, scenario, config, model).
+        Official output in out07 (commit c6cf960) predates the single-source
+        V correction; in the corrected table vulnerability_5km is
+        V = 1 - locality-area IMN for all 50 coordinates and eligibility
+        carries pH domain QC from 04 (core5 n=3,169). Terciles here are
+        station-level, unlike the row-level terciles of the 04 frontier.
 Tests :
   A. corr(V, y) and corr(V, p) at row and station level (is V informative about risk?)
   B. terciles defined on STATIONS (not rows), globally and within body
@@ -57,7 +62,7 @@ def main():
         if len(s) > 4: lines.append(f"   within {b}: spearman(V,prev)={spearmanr(s.V, s.y)[0]:.3f} (n={len(s)})")
     # B terciles on stations
     st["terc_global"] = pd.qcut(st.V.rank(method="first"), 3, labels=["low", "middle", "high"])
-    g = g.merge(st[["station", "terc_global"]], on="station", how="left")
+    g = g.merge(st[["body", "station", "terc_global"]], on=["body", "station"], how="left")
     comp = pd.crosstab(g.body, g.terc_global)
     lines.append("B. rows per body x station-level global tercile (mix of bodies drives tercile selection rates):\n" + comp.to_string())
     # C placebo: permute V across stations within body, RECOMPUTE the terciles from the permuted V
@@ -70,10 +75,10 @@ def main():
     gains, costs = [], []
     for _ in range(a.perm):
         pm = st.groupby("body")["V"].transform(lambda x: rng.permutation(x.values))
-        vp = dict(zip(st.station, pm)); g["Vp"] = g.station.map(vp)
+        vp = dict(zip(zip(st.body, st.station), pm)); g["Vp"] = [vp[k] for k in zip(g.body, g.station)]
         stp = st.assign(Vp=pm.values)
         stp["tp"] = pd.qcut(stp.Vp.rank(method="first"), 3, labels=["low", "middle", "high"])
-        tp = g.station.map(dict(zip(stp.station, stp.tp)))
+        tp = pd.Series([dict(zip(zip(stp.body, stp.station), stp.tp))[k] for k in zip(g.body, g.station)], index=g.index)
         gn, ct = high_gain("Vp", tp); gains.append(gn); costs.append(ct)
     gains, costs = np.array(gains), np.array(costs)
     lines.append(f"C. alpha={a.alpha}: real gain in high tercile = {real_gain:+.3f}, overall cost = {real_cost:+.3f}")

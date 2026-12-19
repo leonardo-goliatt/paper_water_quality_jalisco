@@ -223,7 +223,7 @@ def ablation(df):
     models={'Logistic':lambda:make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(C=1,max_iter=1000)),
             'HGB':lambda:make_pipeline(SimpleImputer(strategy='median'),HistGradientBoostingClassifier(max_iter=120,learning_rate=.06,max_leaf_nodes=15,random_state=42))}  # imputer fitted inside each training fold
     rows=[]
-    df=df[df.y.notna()].copy()
+    df=df[df.y.notna() & df.ph.between(0,14)].copy()  # pH domain QC: stored 848 excluded
     for scope,data in [('core5_4bodies',df[df.turb.notna()]),('probe4_5bodies',df)]:
         for scheme in ['body','body_time','temporal']:
             folds=[]

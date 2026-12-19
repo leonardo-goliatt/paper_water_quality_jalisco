@@ -101,3 +101,28 @@ A fronteira mostra troca real. Alpha perto de 0,75 é o ponto operacional defens
 - `layer_coverage.csv`: cobertura e variáveis reduzidas por camada.
 - `final_results.json`: metadados, conjuntos e melhores resultados.
 - `final_ablation_frontier.png` e `.pdf`: figura.
+
+## Atualização de auditoria, 19/12/2026
+
+Os números acima são a geração anterior. Correções e rerodada completa em
+`socioambiental/audit/` (README e `results/final_rerun_*`), sem sobrescrever
+as saídas empurradas por Leo em 595c0d1, que divergem: elegíveis 3.712/3.222
+e 745 colunas lá, contra 3.647/3.169 e 798 colunas na tabela corrigida.
+
+- QC de pH em [0, 14]: um pH armazenado de 848 (LZ-04, 03/10/2014) sai da
+  elegibilidade. Probe4 3.647, core5 3.169.
+- Vulnerabilidade de fonte única: V = 1 - IMN de localidade-área em 5 km
+  para as 50 coordenadas. A mistura AGEB/localidade colocava as 9 estações
+  sem AGEB no topo de V por escala. Tercis, alpha e índice recalculados.
+- Corpo novo HGB corrigido: sonda 0,654/0,664, dinâmica e paisagem
+  0,754/0,726, completo reduzido 0,754/0,751, contexto sem sonda
+  0,727/0,723 (probe4/core5). Futuro: sonda 0,631/0,707, dinâmica e
+  paisagem 0,792/0,756, completo 0,772/0,774, contexto 0,745/0,781.
+- Fronteira no modelo completo HGB, alpha 0,75 em postos dentro do corpo:
+  captura geral 0,411 para 0,413 e tercil alto 0,323 para 0,419 no probe4;
+  0,397 para 0,406 e 0,295 para 0,400 no core5, com queda no tercil baixo.
+  Alpha 0,50 desloca forte e derruba captura geral e do tercil baixo.
+  Piso de cobertura 0,25 e max-min em `audit/results/04_equidade_alocacoes.csv`.
+- Infraestrutura não melhora transferência em nenhum recorte; terreno só
+  no HGB; WorldCover isolado ajuda em corpo novo. Alegação de ganho de
+  infraestrutura retirada.

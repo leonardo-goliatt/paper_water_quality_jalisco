@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """Baselines, capture ceiling and campaign-block bootstrap for the Jalisco ablation.
 
-Place next to final/04_final_socioenvironmental_ablation.py (or pass --script04).
-Reads final/analytic_table_all_layers.csv (written by 04) and re-uses its PROBES,
+Lives in socioambiental/, next to final/04_final_socioenvironmental_ablation.py
+(or pass --script04). Reads final/analytic_table_all_layers.csv (written by
+04) and re-uses its PROBES,
 configs() and model() so folds, eligibility and hyperparameters are identical.
 
 What it adds over 04
-  1. y is rebuilt from cf: rows with missing cf are DROPPED (04 and 01 use
-     (cf > 10000).astype(float), which turns NaN into 0). Optional --qc applies
-     the QC filter of 01 (ph in [0,14], ec>0, do>=0, cf>0).
+  1. y is rebuilt from cf as a guard: rows with missing cf stay missing and
+     leave eligibility. Script 04 already does this and already applies pH
+     domain QC in [0,14] (one stored pH of 848 excluded; probe4 3,647,
+     core5 3,169) with LogisticRegression(C=1). Optional --qc additionally
+     applies the filter of 01 (ph in [0,14], ec>0, do>=0, cf>0); the audit
+     rerun in audit/results uses --qc. Official outputs in out06 (commit
+     c6cf960) predate the pH QC and single-source V correction and are
+     preserved; audit rerun values are reported alongside in audit/README.
   2. Baselines: random, antecedent rain, turbidity only, ph+do+turb logistic,
      station historical rate (known-station scenario only), probe, probe+dynamic,
+     probe+full_reduced (ph+do+turb logistic imputes turbidity where absent,
+     notably Rio Verde in probe4; read that baseline with that caveat),
      context_only_full.
   3. Capture ceiling: min(1, frac*n/events) per fold; capture is also reported
      normalised as (capture - frac) / (ceiling - frac).
