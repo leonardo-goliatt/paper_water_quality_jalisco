@@ -12,6 +12,11 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 from scipy.spatial import cKDTree
 base=str(Path(__file__).resolve().parents[1]); out=base+'/continuous_map'; os.makedirs(out,exist_ok=True)
 d=pd.read_csv(base+'/final/analytic_table_all_layers.csv',low_memory=False)
+# Recompute the outcome from cf: analytic tables built before the missing-outcome
+# fix store y=0 where cf is missing, and cached layer tables are not rebuilt
+# without --force. Missing cf must stay missing, never a negative.
+d['cf']=pd.to_numeric(d['cf'],errors='coerce')
+d['y']=(d['cf']>10000).astype(float).where(d['cf'].notna())
 assert d.y.isna().equals(d.cf.isna())
 d=d[d.y.notna()].copy()
 # context features: static/buffer/climate/landscape, exclude probe/target/ids/date/station/body/lat/lon and lag QA
