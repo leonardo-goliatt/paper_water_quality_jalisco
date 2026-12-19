@@ -41,3 +41,5 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 **Continuous grid** (`continuous_map/grid_continuous_risk.csv`). Grid-cell risk predictions, ensemble disagreement, distance to the nearest station, uncertainty components, composite uncertainty, and support class.
 
 **Source inventory** (`pressure/inventario-fontes.csv`). Pressure-layer data sources, URLs, spatial and temporal coverage, extraction status, recommended use, and cautions. The legacy Portuguese file name is retained for compatibility; the table contents and column names are in English.
+
+**Grouped permutation importance by block** (`block_importance/block_importance.png`, table `block_importance/block_importance.csv`). Drop in macro AUC when each socio-environmental block is permuted jointly in the held-out water body, HGB, body_new, 10 repeats, campaign-block bootstrap 95% intervals. Correlated variables share credit; static blocks can act as a body fingerprint and are read with the ablation. No SHAP.

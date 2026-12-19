@@ -1,0 +1,6 @@
+{
+  "repeats": 10,
+  "bootstrap_B": 200,
+  "seconds": 587.9,
+  "note": "Joint block permutation in held-out body; campaign bootstrap CI; no SHAP."
+}
