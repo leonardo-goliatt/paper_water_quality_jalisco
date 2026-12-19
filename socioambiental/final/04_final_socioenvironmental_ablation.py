@@ -113,7 +113,7 @@ def configs(probe):
     return out
 
 def model(name):
-    if name=='logistic': return Pipeline([('imp',SimpleImputer(strategy='median')),('sc',StandardScaler()),('clf',LogisticRegression(alpha=1,max_iter=500))])
+    if name=='logistic': return Pipeline([('imp',SimpleImputer(strategy='median')),('sc',StandardScaler()),('clf',LogisticRegression(C=1,max_iter=500))])
     return Pipeline([('imp',SimpleImputer(strategy='median')),('clf',HistGradientBoostingClassifier(max_iter=100,learning_rate=.08,max_leaf_nodes=15,min_samples_leaf=20,l2_regularization=.1,max_bins=128,random_state=42))])
 
 def capture(y,p,frac=.3):

@@ -33,7 +33,7 @@ feats=list(dict.fromkeys(pref+feats))[:45]
 X=d[feats].replace([np.inf,-np.inf],np.nan); y=d.y.astype(int)
 def models():
  return {
- 'logistic':make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(alpha=10,max_iter=1000)),
+ 'logistic':make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(C=0.1,max_iter=1000)),
  'hgb':make_pipeline(SimpleImputer(strategy='median'),HistGradientBoostingClassifier(max_iter=150,learning_rate=.05,max_leaf_nodes=15,random_state=42)),
  'rf':make_pipeline(SimpleImputer(strategy='median'),RandomForestClassifier(n_estimators=120,min_samples_leaf=5,n_jobs=-1,random_state=42))}
 # honest validation leave-one-body-out and spatial blocks (lat/lon clusters via rounded 0.5deg)

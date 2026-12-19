@@ -191,7 +191,7 @@ def main():
                 f"{tag}_era_full": probe + era_cols,
                 "era_reduced_only": era_reduced}
     models = {
-        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(alpha=1, max_iter=1000)),
+        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000)),
         "HGB": lambda: HistGradientBoostingClassifier(max_iter=120, learning_rate=0.06,
                                                       max_leaf_nodes=15, random_state=42)}
     def run(frame, setdict, label):

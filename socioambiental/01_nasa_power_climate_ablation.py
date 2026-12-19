@@ -175,7 +175,7 @@ def main():
     sets4 = {"probe4": probe4, "probe4_climate": probe4 + climate_cols,
              "climate_only": climate_cols}
     models = {
-        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(alpha=1, max_iter=1000)),
+        "logistica": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000)),
         "RF": lambda: RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=2, random_state=42),
         "HGB": lambda: HistGradientBoostingClassifier(max_iter=120, learning_rate=0.06, max_leaf_nodes=15, random_state=42),
     }

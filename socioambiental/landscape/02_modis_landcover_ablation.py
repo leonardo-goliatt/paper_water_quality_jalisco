@@ -220,7 +220,7 @@ def ablation(df):
       'probe4':['temp','ph','do','ec_log'],
       'probe4_climate_landscape':['temp','ph','do','ec_log']+climate+landscape,
     }
-    models={'Logistic':lambda:make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(alpha=1,max_iter=1000)),
+    models={'Logistic':lambda:make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(C=1,max_iter=1000)),
             'HGB':lambda:make_pipeline(SimpleImputer(strategy='median'),HistGradientBoostingClassifier(max_iter=120,learning_rate=.06,max_leaf_nodes=15,random_state=42))}  # imputer fitted inside each training fold
     rows=[]
     df=df[df.y.notna()].copy()
