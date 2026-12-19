@@ -1,0 +1,12 @@
+{
+  "n": 3169,
+  "bodies": [
+    "cajititlan",
+    "santiago",
+    "zapotlan",
+    "zula_lerma"
+  ],
+  "bootstrap_B": 1000,
+  "scenario": "body_new",
+  "note": "Same 3,169 core5-eligible rows for probe4 and core5; macro AUC and normalised capture (30% within-body budget); campaign block bootstrap, models fixed, conditional on the four bodies. full_reduced = script 04 context; full_expanded = script 08 blocks."
+}
