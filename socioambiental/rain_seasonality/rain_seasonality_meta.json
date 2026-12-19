@@ -1,0 +1,7 @@
+{
+  "rows": 3903,
+  "bootstrap_B": 500,
+  "window_kind": "api",
+  "note": "LOBO macro AUC; climatologies and knots from training bodies only; nested window selection inside training bodies; intervals conditional on the five bodies.",
+  "limitation_upstream": "Rain is the NASA POWER 0.5-degree grid value at the station coordinate. No HydroBASINS contributing-area delineation or flow routing; upstream accumulated rain remains untested."
+}
