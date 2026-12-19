@@ -4,7 +4,7 @@ All figure titles, axis labels, legends, color bars, and annotations generated b
 
 ## Figures
 
-**Final ablation and efficiency-equity frontier** (`final/final_ablation_frontier.png`). Mean AUC for transfer to a held-out water body under probe4 and core5 feature sets, and the efficiency-equity frontier for the core5 dynamic HistGradientBoosting model. In the frontier panel, labels show alpha, the weight assigned to predicted risk in the allocation score; the remaining weight is assigned to vulnerability.
+**Final ablation and efficiency-equity frontier** (`final/final_ablation_frontier.png`). Mean AUC for transfer to a held-out water body under probe4 and core5 feature sets, and the efficiency-equity frontier for the core5 dynamic HistGradientBoosting model. In the frontier panel, labels show alpha, the weight assigned to predicted risk in the allocation score; the remaining weight is assigned to vulnerability V = 1 - CONAPO IMN. Population times V is a marginalization-adjusted population weight, not a headcount. The representation of social and pressure variables, in the configurations and conditions tested, did not favour spatial transfer.
 
 **Socio-environmental water vulnerability index by station** (`justice_map/justice_index_map.png`). Station-level socio-environmental water vulnerability index for the five Jalisco water bodies. Color encodes the index and symbol size encodes population within 5 km. Higher values indicate higher monitoring priority.
 

@@ -46,16 +46,30 @@ def load():
     p=pressure[['Clave']+pcols].copy(); p.columns=['station']+['prs_'+c for c in pcols]
     p['station']=p['station'].astype(str); df['station']=df['station'].astype(str)
     df=df.merge(p,on='station',how='left',validate='many_to_one')
-    # justice/context composites with explicit fallback AGEB -> locality area -> locality points
-    def fallback(cols):
-        s=pd.Series(np.nan,index=df.index,dtype=float)
-        for c in cols: s=s.fillna(pd.to_numeric(df[c],errors='coerce'))
-        return s
-    df['vulnerability_imn_5km']=fallback(['soc_ageb_buffer5km_imn_popweighted','soc_locality_area_buffer5km_imn_popweighted','soc_locality_buffer5km_imn_popweighted'])
-    df['population_5km']=fallback(['soc_ageb_buffer5km_population_areal','soc_locality_area_buffer5km_population_areal','soc_locality_buffer5km_population_centroid'])
-    df['vulnerable_population_proxy_5km']=fallback(['soc_ageb_buffer5km_vulnerable_population_proxy','soc_locality_area_buffer5km_vulnerable_population_proxy','soc_locality_buffer5km_vulnerable_population_proxy'])
+    # Justice/context composites, fallback AGEB -> locality area -> locality points.
+    # CONAPO IMN near 0 = greater marginalization, near 1 = lower; vulnerability V = 1 - IMN.
+    # A stored zero population with no census coverage is missing, never a real zero:
+    # coverage flags decide when present, otherwise zero is treated as no coverage.
+    def fallback_with_source(pairs, positive=False):
+        s=pd.Series(np.nan,index=df.index,dtype=float); src=pd.Series(pd.NA,index=df.index,dtype='string')
+        for c,label in pairs:
+            if c not in df: continue
+            v=pd.to_numeric(df[c],errors='coerce')
+            cov_col=c.rsplit('_population',1)[0]+'_has_coverage' if '_population' in c else None
+            if cov_col and cov_col in df:
+                covered=df[cov_col].astype('boolean').fillna(False).astype(bool)
+                valid=v.notna() & covered
+            else:
+                valid=v.notna() & (v>0 if positive else True)
+            take=s.isna() & valid; s.loc[take]=v.loc[take]; src.loc[take]=label
+        return s,src
+    imn,df['imn_5km_source']=fallback_with_source([('soc_ageb_buffer5km_imn_popweighted','ageb'),('soc_locality_area_buffer5km_imn_popweighted','locality_area'),('soc_locality_buffer5km_imn_popweighted','locality_points')])
+    df['imn_5km']=imn; df['vulnerability_5km']=1-imn
+    df['population_5km'],df['population_5km_source']=fallback_with_source([('soc_ageb_buffer5km_population_areal','ageb'),('soc_locality_area_buffer5km_population_areal','locality_area'),('soc_locality_buffer5km_population_centroid','locality_points')],positive=True)
+    # Population x V is a marginalization-adjusted weight, not a count of vulnerable inhabitants.
+    df['marginalization_adjusted_population_weight_5km']=df['population_5km']*df['vulnerability_5km']
     df['log1p_population_5km']=np.log1p(df['population_5km'].clip(lower=0))
-    df['log1p_vulnerable_population_proxy_5km']=np.log1p(df['vulnerable_population_proxy_5km'].clip(lower=0))
+    df['log1p_marginalization_adjusted_population_weight_5km']=np.log1p(df['marginalization_adjusted_population_weight_5km'].clip(lower=0))
     # log transforms for skewed nonnegative context variables used below
     skewed=['prs_repda_discharge_n_3km','prs_repda_discharge_n_10km','prs_repda_discharge_nearest_km',
     'prs_ptar_operating_n_10km','prs_ptar_out_n_10km','prs_ptar_operating_operating_lps_sum_10km',
@@ -73,7 +87,7 @@ LAYERS={
  'era5':['era_precip_sum_3d','era_precip_sum_7d','era_precip_sum_30d','era_precip_api30','era_soil_7_28_mean_7d','era_precip_minus_et0_30d'],
  'modis':['ndvi_mean90_3000m','evi_mean90_3000m','lst_day_c_mean90_3000m','lst_night_c_mean90_3000m','ndvi_latest_3000m'],
  'landcover':['lc_crop_3000m','lc_built_3000m','lc_tree_3000m','lc_water_3000m','lc_grass_3000m','lc_bare_3000m'],
- 'social':['vulnerability_imn_5km','log1p_population_5km','soc_ageb_buffer5km_pct_no_water_popweighted','soc_ageb_buffer5km_pct_no_drainage_toilet_popweighted','soc_ageb_buffer5km_pct_no_health_popweighted','soc_ageb_buffer5km_pct_no_basic_education_popweighted','log1p_soc_nearest_locality_distance_m'],
+ 'social':['vulnerability_5km','log1p_population_5km','soc_ageb_buffer5km_pct_no_water_popweighted','soc_ageb_buffer5km_pct_no_drainage_toilet_popweighted','soc_ageb_buffer5km_pct_no_health_popweighted','soc_ageb_buffer5km_pct_no_basic_education_popweighted','log1p_soc_nearest_locality_distance_m'],
  'pressure':['log1p_prs_repda_discharge_n_3km','log1p_prs_repda_discharge_n_10km','log1p_prs_repda_discharge_nearest_km','log1p_prs_ptar_operating_n_10km','log1p_prs_ptar_out_n_10km','log1p_prs_ptar_operating_operating_lps_sum_10km','log1p_prs_repda_surface_n_10km','log1p_prs_repda_groundwater_n_10km','log1p_prs_hydrorivers_upland_skm','log1p_prs_hydrorivers_dis_av_cms','prs_hydrorivers_ord_stra','log1p_prs_viirs_2023_mean_5km'],
  'infrastructure':['inf_road_density_km_km2_3000m','log1p_inf_major_road_nearest_m','log1p_inf_settlement_nearest_m','inf_settlement_count_5000m','log1p_inf_wastewater_nearest_m','inf_wastewater_count_5000m','inf_industrial_area_fraction_3000m','inf_urban_landuse_area_fraction_3000m','log1p_inf_drinking_water_nearest_m','log1p_inf_health_nearest_m'],
  'terrain':['inf_srtm30_elevation_m','inf_srtm30_slope_deg_90m','inf_srtm30_relief_1000m','inf_srtm30_elev_std_1000m'],
@@ -113,7 +127,7 @@ def one(task):
     row=dict(probe=probe,scenario=scenario,held_body=body,config=cfg,model=mname,n_train=len(tr),n_test=len(te),prevalence=y.mean(),n_features=len(cols),auc=roc_auc_score(y,p),ap=average_precision_score(y,p),brier=brier_score_loss(y,p),capture30=capture(y,p))
     q=None
     if cfg in ['probe','probe+nasa','probe+dynamic','probe+full_reduced','context_only_full']:
-        q=te[['row_id','date','station','body','y','vulnerability_imn_5km','population_5km','vulnerable_population_proxy_5km']].copy();q['probe']=probe;q['scenario']=scenario;q['config']=cfg;q['model']=mname;q['p']=p
+        q=te[['row_id','date','station','body','y','vulnerability_5km','population_5km','marginalization_adjusted_population_weight_5km']].copy();q['probe']=probe;q['scenario']=scenario;q['config']=cfg;q['model']=mname;q['p']=p
     return row,q
 
 def run(df):
@@ -136,15 +150,15 @@ def run(df):
 def justice(pred):
     out=[]; frontier=[]
     for (probe,scenario,cfg,mname),g in pred.groupby(['probe','scenario','config','model']):
-        g=g.dropna(subset=['vulnerability_imn_5km']).copy()
+        g=g.dropna(subset=['vulnerability_5km']).copy()
         if len(g)<50: continue
         # descriptive terciles over evaluated rows; allocation itself uses only score/vulnerability
-        g['vulnerability_tertile']=pd.qcut(g.vulnerability_imn_5km,3,labels=['low','middle','high'],duplicates='drop')
+        g['vulnerability_tertile']=pd.qcut(g.vulnerability_5km,3,labels=['low','middle','high'],duplicates='drop')
         # within held-body 30% budget, the operationally comparable allocation
         for alpha in [1,.75,.5,.25,0]:
             selected=np.zeros(len(g),bool)
             # percentile ranks within body
-            pr=g.groupby('body')['p'].rank(pct=True); vr=g.groupby('body')['vulnerability_imn_5km'].rank(pct=True)
+            pr=g.groupby('body')['p'].rank(pct=True); vr=g.groupby('body')['vulnerability_5km'].rank(pct=True)
             score=alpha*pr+(1-alpha)*vr
             for body,idx in g.groupby('body').groups.items():
                 pos=np.where(g.index.isin(idx))[0]; k=max(1,int(math.ceil(.3*len(pos))))
@@ -152,14 +166,14 @@ def justice(pred):
             gg=g.copy(); gg['selected']=selected
             ev=gg.y.sum(); cap=gg.loc[selected,'y'].sum()/ev if ev else np.nan
             popw=np.nansum(gg.loc[selected,'y']*gg.loc[selected,'population_5km'])/np.nansum(gg.y*gg.population_5km)
-            vulw=np.nansum(gg.loc[selected,'y']*gg.loc[selected,'vulnerable_population_proxy_5km'])/np.nansum(gg.y*gg.vulnerable_population_proxy_5km)
+            vulw=np.nansum(gg.loc[selected,'y']*gg.loc[selected,'marginalization_adjusted_population_weight_5km'])/np.nansum(gg.y*gg.marginalization_adjusted_population_weight_5km)
             by={}
             for t in ['low','middle','high']:
                 s=gg[gg.vulnerability_tertile==t]; by[t]=dict(selection_rate=float(s.selected.mean()),event_capture=float(s.loc[s.selected,'y'].sum()/s.y.sum()) if s.y.sum() else np.nan,missed_events=int(s.loc[~s.selected,'y'].sum()),events=int(s.y.sum()),n=int(len(s)))
-            frontier.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,alpha_risk=alpha,n=len(gg),capture30_within_body=cap,population_weighted_capture=popw,vulnerable_population_weighted_capture=vulw,
+            frontier.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,alpha_risk=alpha,n=len(gg),capture30_within_body=cap,population_weighted_capture=popw,marginalization_adjusted_population_weighted_capture=vulw,
                 high_vuln_capture=by['high']['event_capture'],high_vuln_selection_rate=by['high']['selection_rate'],low_vuln_capture=by['low']['event_capture']))
             if alpha==1:
-                for t,v in by.items(): out.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,vulnerability_tertile=t,**v,overall_capture30=cap,population_weighted_capture=popw,vulnerable_population_weighted_capture=vulw))
+                for t,v in by.items(): out.append(dict(probe=probe,scenario=scenario,config=cfg,model=mname,vulnerability_tertile=t,**v,overall_capture30=cap,population_weighted_capture=popw,marginalization_adjusted_population_weighted_capture=vulw))
     return pd.DataFrame(out),pd.DataFrame(frontier)
 
 def figure(macro,front):

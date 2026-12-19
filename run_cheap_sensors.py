@@ -67,7 +67,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         data = read_data(args.data_dir, tmp)
     print(f"Eligible cases: {len(data)}, bodies: {data.body.nunique()}, stations: {data.station.nunique()}", flush=True)
-    y_all = (data.cf.to_numpy() > 10000).astype(int)
+    assert data.cf.notna().all(), "missing fecal coliforms must be excluded before labelling"
+    y_all = (data.cf > 10000).astype(float).where(data.cf.notna()).astype(int).to_numpy()
     rows = []
     for scheme in ["body", "body_time", "temporal"]:
         scheme_folds = list(folds(data, scheme))

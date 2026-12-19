@@ -12,6 +12,8 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 from scipy.spatial import cKDTree
 base=str(Path(__file__).resolve().parents[1]); out=base+'/continuous_map'; os.makedirs(out,exist_ok=True)
 d=pd.read_csv(base+'/final/analytic_table_all_layers.csv',low_memory=False)
+assert d.y.isna().equals(d.cf.isna())
+d=d[d.y.notna()].copy()
 # context features: static/buffer/climate/landscape, exclude probe/target/ids/date/station/body/lat/lon and lag QA
 exclude={'row_id','temp','ph','do','ec','turb','cf','date','station','body','lat','lon','y','ec_log','turb_log1p'}
 feats=[]
@@ -42,7 +44,7 @@ for scheme,groups in [('leave_one_body_out',d.body),('spatial_block_1deg',d.lat.
   rows.append(dict(scheme=scheme,model=name,n=int(ok.sum()),auc=roc_auc_score(y[ok],p[ok]),ap=average_precision_score(y[ok],p[ok]),brier=brier_score_loss(y[ok],p[ok])))
 val=pd.DataFrame(rows); val.to_csv(out+'/validation_context_only.csv',index=False)
 # station aggregate features for grid interpolation
-st=d.groupby(['lat','lon','body'],as_index=False).agg(n=('y','size'),prevalence=('y','mean'),**{f:(f,'mean') for f in feats})
+st=d.groupby(['lat','lon','body'],as_index=False).agg(n=('y','count'),prevalence=('y','mean'),**{f:(f,'mean') for f in feats})
 st.to_csv(out+'/station_context_features.csv',index=False)
 # grid
 lat=np.arange(d.lat.min()-.15,d.lat.max()+.151,.025); lon=np.arange(d.lon.min()-.15,d.lon.max()+.151,.025)

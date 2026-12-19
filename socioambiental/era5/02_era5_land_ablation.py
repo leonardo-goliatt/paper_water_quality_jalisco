@@ -115,6 +115,10 @@ def main():
     pd.DataFrame(grid_rows).to_csv(BASE / "era5_grid_cells.csv", index=False)
     pd.DataFrame(coverage).to_csv(BASE / "era5_coverage_by_coordinate.csv", index=False)
 
+    MIN_WINDOW_COVERAGE=0.8
+    def _window(seg,w,fn):
+        seg=np.asarray(seg,dtype=float)
+        return float(fn(seg[np.isfinite(seg)])) if len(seg)>=w and np.isfinite(seg).mean()>=MIN_WINDOW_COVERAGE else np.nan
     def features(coord, when):
         s = series[coord]
         idx = s["date"].searchsorted(when)
@@ -122,12 +126,13 @@ def main():
         precip = s["precipitation_sum"].to_numpy(dtype=float)
         for w in WINDOWS:
             seg = precip[max(0, idx-w):idx]
-            out[f"era_precip_sum_{w}d"] = float(np.nansum(seg)) if len(seg) else np.nan
+            out[f"era_precip_sum_{w}d"] = _window(seg,w,np.sum)
+            out[f"era_precip_coverage_{w}d"] = float(np.isfinite(seg).mean()) if len(seg)==w else np.nan
         for w in (7, 30):
             seg = precip[max(0, idx-w):idx]
-            out[f"era_precip_max_{w}d"] = float(np.nanmax(seg)) if len(seg) else np.nan
+            out[f"era_precip_max_{w}d"] = _window(seg,w,np.max)
         seg30 = precip[max(0, idx-30):idx][::-1]
-        out["era_precip_api30"] = float(np.nansum(seg30 * 0.9**np.arange(len(seg30))))
+        out["era_precip_api30"] = float(np.nansum(seg30 * 0.9**np.arange(len(seg30)))) if len(seg30)==30 and np.isfinite(seg30).mean()>=MIN_WINDOW_COVERAGE else np.nan
         dry = 0
         for v in precip[max(0, idx-90):idx][::-1]:
             if np.isnan(v) or v >= 1.0: break
@@ -142,12 +147,12 @@ def main():
             arr = s[col].to_numpy(dtype=float)
             for w in WINDOWS:
                 seg = arr[max(0, idx-w):idx]
-                out[f"{name}_mean_{w}d"] = float(np.nanmean(seg)) if len(seg) else np.nan
+                out[f"{name}_mean_{w}d"] = _window(seg,w,np.mean)
         # somas de ET0 nas janelas hidrologicas
         et0 = s["et0_fao_evapotranspiration"].to_numpy(dtype=float)
         for w in WINDOWS:
             seg = et0[max(0, idx-w):idx]
-            out[f"era_et0_sum_{w}d"] = float(np.nansum(seg)) if len(seg) else np.nan
+            out[f"era_et0_sum_{w}d"] = _window(seg,w,np.sum)
         # balanco simples chuva menos ET0 (proxy, nao e runoff)
         for w in (7, 30, 90):
             out[f"era_precip_minus_et0_{w}d"] = out[f"era_precip_sum_{w}d"] - out[f"era_et0_sum_{w}d"]

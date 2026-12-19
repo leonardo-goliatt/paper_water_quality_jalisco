@@ -85,8 +85,8 @@ def read_data(path, output):
         counts.append(dict(body=body,n_raw=len(g),n_core=len(a),n_core4=int(g.used_core4.sum()),n_turbidity=int(g.used_turbidity.sum()),
                            stations_raw=g.station.nunique(),stations_core=a.station.nunique(),
                            date_first=g.date.min(),date_last=g.date.max(),
-                           cf_median=a.cf.median(),fraction_gt_1000=(a.cf>1000).mean(),
-                           fraction_gt_10000=(a.cf>10000).mean()))
+                           cf_median=a.cf.median(),fraction_gt_1000=(a.cf>1000).astype(float).where(a.cf.notna()).mean(),
+                           fraction_gt_10000=(a.cf>10000).astype(float).where(a.cf.notna()).mean()))
     pd.DataFrame(manifest).to_csv(output/"input_manifest.csv",index=False)
     pd.DataFrame(audit).to_csv(output/"variable_audit.csv",index=False)
     pd.DataFrame(invalid,columns=["body","source_row","variable","value","reason"]).to_csv(output/"flagged_values.csv",index=False)
@@ -103,3 +103,28 @@ def feature_matrix(d, features):
         if f=="ec": x[:,i]=np.log10(x[:,i])
         if f=="turbidity": x[:,i]=np.log1p(x[:,i])
     return x
+
+def exceedance(cf, threshold=10000):
+    """1 above threshold, 0 at or below, NaN when fecal coliforms are missing."""
+    cf = pd.to_numeric(pd.Series(cf), errors="coerce")
+    return (cf > threshold).astype(float).where(cf.notna())
+
+def vulnerability_from_imn(imn):
+    """CONAPO IMN near 0 = greater marginalization; vulnerability V = 1 - IMN."""
+    return 1 - pd.to_numeric(pd.Series(imn), errors="coerce")
+
+def population_fallback(sources):
+    """First covered population source; stored zero without coverage is missing.
+
+    sources: iterable of (values, covered_or_None, label). Returns values, labels.
+    """
+    values = None; labels = None
+    for vals, covered, label in sources:
+        v = pd.to_numeric(pd.Series(vals), errors="coerce")
+        if values is None:
+            values = pd.Series(np.nan, index=v.index, dtype=float)
+            labels = pd.Series(pd.NA, index=v.index, dtype="string")
+        valid = v.notna() & (pd.Series(covered, index=v.index).fillna(False).astype(bool) if covered is not None else v > 0)
+        take = values.isna() & valid
+        values.loc[take] = v.loc[take]; labels.loc[take] = label
+    return values, labels

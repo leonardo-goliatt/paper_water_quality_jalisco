@@ -66,6 +66,14 @@ def load_series(path):
     return df
 
 
+MIN_WINDOW_COVERAGE = 0.8
+
+def _window(seg, w, fn):
+    """NaN below 80% daily coverage; all-missing never becomes zero rain."""
+    seg=np.asarray(seg,dtype=float)
+    if len(seg)<w or np.isfinite(seg).mean()<MIN_WINDOW_COVERAGE: return np.nan
+    return float(fn(seg[np.isfinite(seg)]))
+
 def climate_features(series, when):
     """Defasagens usando dias estritamente anteriores a coleta."""
     idx = series["date"].searchsorted(when)  # primeiro dia >= coleta
@@ -73,13 +81,14 @@ def climate_features(series, when):
     precip = series["PRECTOTCORR"].to_numpy()
     for w in (1, 3, 7, 14, 30, 90):
         seg = precip[max(0, idx - w):idx]
-        out[f"precip_sum_{w}d"] = float(np.nansum(seg)) if len(seg) else np.nan
+        out[f"precip_sum_{w}d"] = _window(seg,w,np.sum)
+        out[f"precip_coverage_{w}d"] = float(np.isfinite(seg).mean()) if len(seg)==w else np.nan
     for w in (7, 30):
         seg = precip[max(0, idx - w):idx]
-        out[f"precip_max_{w}d"] = float(np.nanmax(seg)) if len(seg) else np.nan
+        out[f"precip_max_{w}d"] = _window(seg,w,np.max)
     seg30 = precip[max(0, idx - 30):idx][::-1]
     weights = 0.9 ** np.arange(len(seg30))
-    out["precip_api30"] = float(np.nansum(seg30 * weights))
+    out["precip_api30"] = float(np.nansum(seg30 * weights)) if len(seg30)==30 and np.isfinite(seg30).mean()>=MIN_WINDOW_COVERAGE else np.nan
     dry = 0
     for v in precip[max(0, idx - 90):idx][::-1]:
         if np.isnan(v) or v >= 1.0:
@@ -91,7 +100,7 @@ def climate_features(series, when):
         arr = series[col].to_numpy()
         for w in (7, 30):
             seg = arr[max(0, idx - w):idx]
-            out[f"{name}_mean_{w}d"] = float(np.nanmean(seg)) if len(seg) else np.nan
+            out[f"{name}_mean_{w}d"] = _window(seg,w,np.mean)
     return out
 
 
@@ -147,7 +156,8 @@ def main():
     d["month_cos"] = np.cos(2 * np.pi * d["date"].dt.month / 12)
     d["ec_log"] = np.log10(d["ec"].where(d["ec"] > 0))
     d["turb_log1p"] = np.log1p(d["turb"].where(d["turb"] >= 0))
-    d["y"] = (d["cf"] > 10000).astype(float)
+    d["y"] = (d["cf"] > 10000).astype(float).where(d["cf"].notna())
+    assert d["y"].isna().equals(d["cf"].isna())
     d.to_csv(BASE / "analytic_table_climate.csv", index=False)
 
     climate_cols = list(clim.columns)

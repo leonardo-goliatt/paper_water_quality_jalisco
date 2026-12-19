@@ -29,7 +29,8 @@ def run_validation(d,cfg,out):
     reliability_rows=[];uncert=[];selective=[];calibration=[];membership=[]
     for feature_set,df,features,threshold,schemes,names,tune in experiment_specs(d,cfg):
         X=feature_matrix(df,features)
-        y=(df.cf.to_numpy()>threshold).astype(int)
+        assert df.cf.notna().all(), "missing fecal coliforms must be excluded before labelling"
+        y=(df.cf>threshold).astype(float).where(df.cf.notna()).astype(int).to_numpy()
         z=np.log10(df.cf.to_numpy())
         for scheme,fold,tr,te in outer_splits(df,cfg,schemes):
             assert_outer(df,scheme,tr,te)

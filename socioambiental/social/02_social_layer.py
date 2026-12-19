@@ -231,28 +231,30 @@ def main():
                 hh.append(hh_alloc)
                 hh_nowater.append(ageb.VPH_AGUAFV.iloc[idx] * frac if pd.notna(ageb.VPH_AGUAFV.iloc[idx]) else np.nan)
                 hh_nodrain.append(ageb.VPH_NODREN.iloc[idx] * frac if pd.notna(ageb.VPH_NODREN.iloc[idx]) else np.nan)
-            pop = float(np.nansum(pops)) if pops else 0.0
+            pop = float(np.nansum(pops)) if pops else np.nan  # no AGEB coverage is missing, not zero population
+            row[f"ageb_buffer{km}km_has_coverage"] = bool(pops)
             row[f"ageb_buffer{km}km_population_areal"] = pop
             row[f"ageb_buffer{km}km_imn_popweighted"] = weighted(imns, pops)
             row[f"ageb_buffer{km}km_pct_no_water_popweighted"] = weighted(nowater, pops)
             row[f"ageb_buffer{km}km_pct_no_drainage_toilet_popweighted"] = weighted(nodrain, pops)
             row[f"ageb_buffer{km}km_pct_no_health_popweighted"] = weighted(health, pops)
             row[f"ageb_buffer{km}km_pct_no_basic_education_popweighted"] = weighted(educ, pops)
-            row[f"ageb_buffer{km}km_households_areal"] = float(np.nansum(hh)) if hh else 0.0
+            row[f"ageb_buffer{km}km_households_areal"] = float(np.nansum(hh)) if hh else np.nan
             row[f"ageb_buffer{km}km_pct_households_no_water"] = 100 * np.nansum(hh_nowater) / np.nansum(hh) if hh and np.nansum(hh) else np.nan
             row[f"ageb_buffer{km}km_pct_households_no_drainage"] = 100 * np.nansum(hh_nodrain) / np.nansum(hh) if hh and np.nansum(hh) else np.nan
-            row[f"ageb_buffer{km}km_vulnerable_population_proxy"] = pop * row[f"ageb_buffer{km}km_imn_popweighted"] if np.isfinite(row[f"ageb_buffer{km}km_imn_popweighted"]) else np.nan
+            row[f"ageb_buffer{km}km_marginalization_adjusted_population_weight"] = pop * (1 - row[f"ageb_buffer{km}km_imn_popweighted"]) if np.isfinite(pop) and np.isfinite(row[f"ageb_buffer{km}km_imn_popweighted"]) else np.nan
 
             lidx = loc_pt_tree.query(buf, predicate="intersects")
             sub = loc_pt.iloc[lidx]
             lpop = sub.POBTOT.fillna(0).to_numpy(dtype=float)
             row[f"locality_buffer{km}km_n_localities"] = int(len(sub))
-            row[f"locality_buffer{km}km_population_centroid"] = float(lpop.sum())
+            row[f"locality_buffer{km}km_has_coverage"] = bool(len(sub))
+            row[f"locality_buffer{km}km_population_centroid"] = float(lpop.sum()) if len(sub) else np.nan
             row[f"locality_buffer{km}km_imn_popweighted"] = weighted(sub.IMN_2020, lpop)
             row[f"locality_buffer{km}km_households"] = float(sub.TVIVPARHAB.fillna(0).sum())
             row[f"locality_buffer{km}km_pct_households_no_water"] = 100 * sub.VPH_AGUAFV.fillna(0).sum() / sub.TVIVPARHAB.fillna(0).sum() if sub.TVIVPARHAB.fillna(0).sum() else np.nan
             row[f"locality_buffer{km}km_pct_households_no_drainage"] = 100 * sub.VPH_NODREN.fillna(0).sum() / sub.TVIVPARHAB.fillna(0).sum() if sub.TVIVPARHAB.fillna(0).sum() else np.nan
-            row[f"locality_buffer{km}km_vulnerable_population_proxy"] = float(lpop.sum() * row[f"locality_buffer{km}km_imn_popweighted"]) if np.isfinite(row[f"locality_buffer{km}km_imn_popweighted"]) else np.nan
+            row[f"locality_buffer{km}km_marginalization_adjusted_population_weight"] = float(lpop.sum() * (1 - row[f"locality_buffer{km}km_imn_popweighted"])) if len(sub) and np.isfinite(row[f"locality_buffer{km}km_imn_popweighted"]) else np.nan
 
             # Locality-area polygons, including urban localities absent from point layer.
             aidx = loc_area_tree.query(buf, predicate="intersects")
@@ -266,13 +268,14 @@ def main():
                 ahh.append(loc_area.TVIVPARHAB.iloc[idx] * frac if pd.notna(loc_area.TVIVPARHAB.iloc[idx]) else np.nan)
                 ahh_nowater.append(loc_area.VPH_AGUAFV.iloc[idx] * frac if pd.notna(loc_area.VPH_AGUAFV.iloc[idx]) else np.nan)
                 ahh_nodrain.append(loc_area.VPH_NODREN.iloc[idx] * frac if pd.notna(loc_area.VPH_NODREN.iloc[idx]) else np.nan)
-            apop = float(np.nansum(apops)) if apops else 0.0
+            apop = float(np.nansum(apops)) if apops else np.nan  # no locality-area coverage is missing
+            row[f"locality_area_buffer{km}km_has_coverage"] = bool(apops)
             row[f"locality_area_buffer{km}km_population_areal"] = apop
             row[f"locality_area_buffer{km}km_imn_popweighted"] = weighted(aimns, apops)
-            row[f"locality_area_buffer{km}km_households_areal"] = float(np.nansum(ahh)) if ahh else 0.0
+            row[f"locality_area_buffer{km}km_households_areal"] = float(np.nansum(ahh)) if ahh else np.nan
             row[f"locality_area_buffer{km}km_pct_households_no_water"] = 100 * np.nansum(ahh_nowater) / np.nansum(ahh) if ahh and np.nansum(ahh) else np.nan
             row[f"locality_area_buffer{km}km_pct_households_no_drainage"] = 100 * np.nansum(ahh_nodrain) / np.nansum(ahh) if ahh and np.nansum(ahh) else np.nan
-            row[f"locality_area_buffer{km}km_vulnerable_population_proxy"] = apop * row[f"locality_area_buffer{km}km_imn_popweighted"] if np.isfinite(row[f"locality_area_buffer{km}km_imn_popweighted"]) else np.nan
+            row[f"locality_area_buffer{km}km_marginalization_adjusted_population_weight"] = apop * (1 - row[f"locality_area_buffer{km}km_imn_popweighted"]) if np.isfinite(apop) and np.isfinite(row[f"locality_area_buffer{km}km_imn_popweighted"]) else np.nan
         out.append(row)
 
     social = pd.DataFrame(out)
@@ -284,12 +287,14 @@ def main():
     merged.to_csv(SOCIAL / "analytic_table_climate_social.csv", index=False)
 
     # Justice-ready observed burden summaries. These are descriptive, not model scores.
-    merged["vulnerability_tercile_5km"] = pd.qcut(merged["ageb_buffer5km_imn_popweighted"].fillna(merged["locality_area_buffer5km_imn_popweighted"]).fillna(merged["locality_buffer5km_imn_popweighted"]), 3, labels=["lower", "middle", "higher"], duplicates="drop")
+    # CONAPO IMN near 0 means greater marginalization; vulnerability V = 1 - IMN.
+    merged["vulnerability_5km"] = 1 - merged["ageb_buffer5km_imn_popweighted"].fillna(merged["locality_area_buffer5km_imn_popweighted"]).fillna(merged["locality_buffer5km_imn_popweighted"])
+    merged["vulnerability_tercile_5km"] = pd.qcut(merged["vulnerability_5km"], 3, labels=["lower", "middle", "higher"], duplicates="drop")
     burden = merged.groupby("vulnerability_tercile_5km", observed=True).agg(
-        samples=("y", "size"), events=("y", "sum"), prevalence=("y", "mean"),
+        samples=("y", "count"), events=("y", "sum"), prevalence=("y", "mean"),
         stations=("station_keys", "nunique"),
         population_5km_station_mean=("locality_area_buffer5km_population_areal", "mean"),
-        vulnerable_population_5km_station_mean=("locality_area_buffer5km_vulnerable_population_proxy", "mean"),
+        marginalization_adjusted_population_weight_5km_station_mean=("locality_area_buffer5km_marginalization_adjusted_population_weight", "mean"),
     ).reset_index()
     burden.to_csv(SOCIAL / "justice_observed_burden_by_vulnerability_tercile.csv", index=False)
 
@@ -313,7 +318,7 @@ def main():
             "locality": "centroid allocation of CONAPO locality points joined to INEGI ITER; whole locality included when point is inside buffer",
         },
         "justice_metrics_prepared": [
-            "population_buffer5km and vulnerable_population_proxy_buffer5km as exposure weights",
+            "population_buffer5km and marginalization_adjusted_population_weight_buffer5km (population x (1-IMN), a weight, not a headcount) as exposure weights",
             "observed event prevalence and burden by vulnerability tercile",
             "population-weighted and vulnerable-population-weighted capture once model probabilities are supplied",
             "missed events and minimum coverage by vulnerability tercile and water body",

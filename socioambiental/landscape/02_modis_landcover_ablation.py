@@ -23,6 +23,15 @@ STAC='https://planetarycomputer.microsoft.com/api/stac/v1/search'
 SIGN='https://planetarycomputer.microsoft.com/api/sas/v1/sign'
 R_EARTH=6371007.181
 session=requests.Session()
+MIN_BUFFER_COVERAGE=0.8  # tile-edge buffers below this are missing, not partial means
+MIN_VALID_FRACTION=0.2   # QA-valid share of the full buffer required for a mean
+QA_RULES={
+ # MOD13Q1 pixel_reliability: -1 fill, 0 good, 1 marginal, 2 snow/ice, 3 cloudy
+ "250m_16_days_pixel_reliability": lambda q: np.isin(q,[0,1]),
+ # MOD11A2 QC bits 0-1 produced quality (0 good, 1 other), bits 6-7 LST error (<=2 means <=3 K)
+ "QC_Day": lambda q: (np.isin(q & 3,[0,1])) & (((q>>6)&3)<=2),
+ "QC_Night": lambda q: (np.isin(q & 3,[0,1])) & (((q>>6)&3)<=2),
+}
 FORCE=False
 
 def sign(href):
@@ -42,7 +51,7 @@ def stac_items(collection,bbox,start,end):
 def xy(lon,lat):
     return R_EARTH*np.deg2rad(lon)*np.cos(np.deg2rad(lat)),R_EARTH*np.deg2rad(lat)
 
-def zonal(arr,transform,stations,scale,valid,offset=0.0):
+def zonal(arr,transform,stations,scale,valid,offset=0.0,qa=None,qa_band=None):
     # arr window, transform affine tuple a,b,c,d,e,f
     a,b,c,d,e,f=transform
     rows=[]
@@ -57,20 +66,26 @@ def zonal(arr,transform,stations,scale,valid,offset=0.0):
         px=c+(xx+0.5)*a;py=f+(yy+0.5)*e
         dist=np.sqrt((px-sx)**2+(py-sy)**2)
         ok=(sub>=valid[0])&(sub<=valid[1])
+        if qa is not None: ok &= QA_RULES[qa_band](qa[r0:r1,c0:c1])
         vals=sub*scale+offset
         rec={'station_coord_id':s.station_coord_id}
+        pixel_area=abs(a*e)
         for buf in BUFFERS:
             m=ok&(dist<=buf);tot=(dist<=buf).sum()
-            rec[f'valid_fraction_{buf}m']=float(m.sum()/tot) if tot else np.nan
-            rec[f'mean_{buf}m']=float(np.mean(vals[m])) if m.any() else np.nan
-            rec[f'median_{buf}m']=float(np.median(vals[m])) if m.any() else np.nan
-            rec[f'std_{buf}m']=float(np.std(vals[m])) if m.any() else np.nan
+            expected=max(1.0,math.pi*buf*buf/pixel_area)
+            coverage=min(1.0,tot/expected); valid_fraction=m.sum()/expected
+            rec[f'buffer_coverage_fraction_{buf}m']=float(coverage)
+            rec[f'valid_fraction_{buf}m']=float(valid_fraction)
+            usable=m.any() and coverage>=MIN_BUFFER_COVERAGE and valid_fraction>=MIN_VALID_FRACTION
+            rec[f'mean_{buf}m']=float(np.mean(vals[m])) if usable else np.nan
+            rec[f'median_{buf}m']=float(np.median(vals[m])) if usable else np.nan
+            rec[f'std_{buf}m']=float(np.std(vals[m])) if usable else np.nan
         rows.append(rec)
     return rows
 
 def process_item(args):
     item,stations,bands=args
-    cache=CACHE/(item['id']+'.json')
+    cache=CACHE/(item['id']+'.qa_v2.json')  # QA/native-resolution cache; old numeric-range cache is not reused
     if cache.exists() and not FORCE:return item['id'],json.loads(cache.read_text())
     # stations whose 10km buffer can intersect tile: use proj geometry bounds
     coords=np.array(item['properties']['proj:geometry']['coordinates'][0])
@@ -83,19 +98,22 @@ def process_item(args):
         cache.write_text(json.dumps(result));return item['id'],result
     ssx,ssy=xy(st.lon.values,st.lat.values)
     bounds=(ssx.min()-10000,ssy.min()-10000,ssx.max()+10000,ssy.max()+10000)
-    for band,scale,valid,offset in bands:
+    for band,scale,valid,offset,qa_band in bands:
         href=sign(item['assets'][band]['href'])
         with rasterio.open(href) as ds:
             win=rasterio.windows.from_bounds(*bounds,transform=ds.transform)
             win=win.intersection(Window(0,0,ds.width,ds.height))
             tr=ds.window_transform(win)
-            if abs(tr.a)<300:  # MOD13Q1 half resolution, about 463 m
-                arr=ds.read(1,window=win,out_shape=(max(1,int(win.height//2)),max(1,int(win.width//2))),resampling=rasterio.enums.Resampling.average)
-                transform=(tr.a*win.width/arr.shape[1],tr.b,tr.c,tr.d,tr.e*win.height/arr.shape[0],tr.f)
-            else:
-                arr=ds.read(1,window=win)
-                transform=(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f)
-        result['bands'][band]=zonal(arr,transform,st,scale,valid,offset)
+            arr=ds.read(1,window=win)  # native resolution; no coarse resampling
+            transform=(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f)
+        qa=None
+        if qa_band and qa_band in item['assets']:
+            with rasterio.open(sign(item['assets'][qa_band]['href'])) as ds:
+                win=rasterio.windows.from_bounds(*bounds,transform=ds.transform)
+                win=win.intersection(Window(0,0,ds.width,ds.height))
+                qa=ds.read(1,window=win)
+            if qa.shape!=arr.shape: raise ValueError(f'QA shape mismatch {item["id"]} {band}')
+        result['bands'][band]=zonal(arr,transform,st,scale,valid,offset,qa,qa_band)
     cache.write_text(json.dumps(result))
     return item['id'],result
 
@@ -175,6 +193,8 @@ def lagged_features(collections,modis):
                 rec[f'{short}_latest_{buf}m']=latest[f'mean_{buf}m']
                 rec[f'{short}_mean90_{buf}m']=recent[f'mean_{buf}m'].mean()
                 rec[f'{short}_valid90_{buf}m']=recent[f'valid_fraction_{buf}m'].mean()
+                rec[f'{short}_latest_valid_{buf}m']=latest[f'valid_fraction_{buf}m']
+                rec[f'{short}_latest_buffer_coverage_{buf}m']=latest[f'buffer_coverage_fraction_{buf}m']
         out.append(rec)
     return pd.DataFrame(out).set_index('collection_index')
 
@@ -182,6 +202,7 @@ def ablation(df):
     from sklearn.ensemble import HistGradientBoostingClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import average_precision_score,brier_score_loss,roc_auc_score
+    from sklearn.impute import SimpleImputer
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
     climate=['precip_sum_7d','precip_sum_30d','precip_sum_90d','precip_api30','dry_days_before','month_sin','month_cos']
@@ -199,9 +220,10 @@ def ablation(df):
       'probe4':['temp','ph','do','ec_log'],
       'probe4_climate_landscape':['temp','ph','do','ec_log']+climate+landscape,
     }
-    models={'Logistic':lambda:make_pipeline(StandardScaler(),LogisticRegression(alpha=1,max_iter=1000)),
-            'HGB':lambda:HistGradientBoostingClassifier(max_iter=120,learning_rate=.06,max_leaf_nodes=15,random_state=42)}
+    models={'Logistic':lambda:make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(alpha=1,max_iter=1000)),
+            'HGB':lambda:make_pipeline(SimpleImputer(strategy='median'),HistGradientBoostingClassifier(max_iter=120,learning_rate=.06,max_leaf_nodes=15,random_state=42))}  # imputer fitted inside each training fold
     rows=[]
+    df=df[df.y.notna()].copy()
     for scope,data in [('core5_4bodies',df[df.turb.notna()]),('probe4_5bodies',df)]:
         for scheme in ['body','body_time','temporal']:
             folds=[]
@@ -213,7 +235,7 @@ def ablation(df):
             for set_name,feats in sets.items():
                 if scope.startswith('probe4') and set_name.startswith('core5'):continue
                 if scope.startswith('core5') and set_name.startswith('probe4'):continue
-                X=data[feats].copy();X=X.fillna(X.median(numeric_only=True))
+                X=data[feats].copy()  # no global median imputation before the split
                 for model_name,make in models.items():
                     fr=[]
                     for fold,tr,te in folds:
@@ -239,8 +261,8 @@ def main():
     key=stations.set_index(['lat','lon'])['station_coord_id'].to_dict()
     coll['station_coord_id']=[key[(lat,lon)] for lat,lon in zip(coll.lat,coll.lon)]
     bbox=[stations.lon.min()-.15,stations.lat.min()-.15,stations.lon.max()+.15,stations.lat.max()+.15]
-    mod13=extract_modis('modis-13Q1-061',[('250m_16_days_NDVI',.0001,(-2000,10000),0),('250m_16_days_EVI',.0001,(-2000,10000),0)],stations,bbox)
-    mod11=extract_modis('modis-11A2-061',[('LST_Day_1km',.02,(7500,65535),-273.15),('LST_Night_1km',.02,(7500,65535),-273.15)],stations,bbox)
+    mod13=extract_modis('modis-13Q1-061',[('250m_16_days_NDVI',.0001,(-2000,10000),0,'250m_16_days_pixel_reliability'),('250m_16_days_EVI',.0001,(-2000,10000),0,'250m_16_days_pixel_reliability')],stations,bbox)
+    mod11=extract_modis('modis-11A2-061',[('LST_Day_1km',.02,(7500,65535),-273.15,'QC_Day'),('LST_Night_1km',.02,(7500,65535),-273.15,'QC_Night')],stations,bbox)
     modis=pd.concat([mod13,mod11],ignore_index=True)
     modis.to_csv(OUT/'modis_buffer_timeseries.csv',index=False)
     lc=landcover(stations);lc.to_csv(OUT/'landcover_buffer_fractions.csv',index=False)
@@ -254,7 +276,7 @@ def main():
         if any(c.startswith(p) for p in ['ndvi_','evi_','lst_','lc_']):coverage[c]=float(analytic[c].notna().mean())
     summary={'stations_unique':int(len(stations)),'collections':int(len(coll)),'modis_rows':int(len(modis)),
       'modis_items':int(modis.item_id.nunique()),'date_range':[str(coll.date.min().date()),str(coll.date.max().date())],
-      'coverage':coverage,'ablation_macro':macro.to_dict('records'),
+      'coverage':coverage,'qa_valid_fraction_by_band_buffer':{f'{b}_{buf}m':float(g[f'valid_fraction_{buf}m'].mean()) for (b),g in modis.groupby('band') for buf in BUFFERS},'buffer_coverage_by_band_buffer':{f'{b}_{buf}m':float(g[f'buffer_coverage_fraction_{buf}m'].mean()) for (b),g in modis.groupby('band') for buf in BUFFERS},'qa_rules':'MOD13Q1 pixel_reliability in {0,1}; MOD11A2 QC produced quality in {0,1} and LST error code <=2; native resolution; mean requires buffer coverage>=0.8 and QA-valid fraction>=0.2','ablation_macro':macro.to_dict('records'),
       'sources':{'MOD13Q1':'Planetary Computer modis-13Q1-061, Terra only','MOD11A2':'Planetary Computer modis-11A2-061, Terra only','landcover':'ESA WorldCover 2021 v200 public AWS COG, decimated to about 50 m for fractions'}}
     (OUT/'landscape_results.json').write_text(json.dumps(summary,indent=2))
     print(macro.round(3).to_string(index=False))
