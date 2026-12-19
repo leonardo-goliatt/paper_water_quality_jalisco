@@ -1,0 +1,21 @@
+A. row-level spearman(V,y)=-0.080  spearman(V,p)=-0.033
+   station-level spearman(V,prev)=-0.022  spearman(V,mean p)=-0.007  (n stations=44)
+   within cajititlan: spearman(V,prev)=0.401 (n=12)
+   within santiago: spearman(V,prev)=-0.322 (n=13)
+   within zapotlan: spearman(V,prev)=0.112 (n=12)
+   within zula_lerma: spearman(V,prev)=-0.429 (n=7)
+B. rows per body x station-level global tercile (mix of bodies drives tercile selection rates):
+terc_global  low  middle  high
+body                          
+cajititlan     0     398   268
+santiago     671     432   661
+zapotlan     364      56   114
+zula_lerma   109      68    81
+C. alpha=0.75: real gain in high tercile = +0.116, overall cost = -0.009
+   placebo (V permuted across stations within body, terciles recomputed): mean gain +0.109, 95% [+0.085, +0.138]; mean cost -0.006  p(placebo>=real)=0.316
+D. coverage-constrained allocation (risk ranking inside each tercile):
+ min_share_per_tercile  overall  cap_low  cap_middle  cap_high
+                   0.0    0.397    0.398       0.330     0.454
+                   0.1    0.397    0.398       0.330     0.454
+                   0.2    0.397    0.398       0.330     0.454
+                   0.3    0.387    0.344       0.365     0.465
