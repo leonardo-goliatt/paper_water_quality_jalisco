@@ -25,3 +25,4 @@ heat_map/08_justice_climate_heat_map.py	archive/2026-12-19/08_justice_climate_he
 10_rain_seasonality.py	scripts/08_validation/07_rain_seasonality.py
 11_turbidity_same_rows.py	scripts/08_validation/08_turbidity_same_rows.py
 12_accessibility_development_correlations.py	scripts/08_validation/09_accessibility_development.py
+(new in refactor, sensitivity)	scripts/08_validation/10_boosting_sensitivity.py

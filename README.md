@@ -124,6 +124,23 @@ is never recorded as a complete snapshot. The system binary `pdftotext`
 (poppler-utils) is required for the CEA PTAR inventory PDF, declared in
 `socioambiental/requirements-acquisition.txt`.
 
+### Boosting sensitivity: HGB, XGBoost and LightGBM
+
+The primary model of the paper is HistGradientBoosting. A sensitivity
+stage compares it with XGBoost and LightGBM on identical folds, features,
+preprocessing and approximate capacity, for probe, probe+dynamic and
+probe+full_reduced in both transfer scenarios. It stays out of the full
+profile because it needs optional dependencies:
+
+```bash
+python -m pip install -r socioambiental/requirements-sensitivity.txt
+python socioambiental/run_all.py --only boosting_sensitivity --run-id boosting
+```
+
+Outputs land in `boosting_sensitivity/` inside the run directory: per-fold
+metrics, macro means, paired fold deltas against HGB and metadata with
+versions and parameters. Supplement material, not a model replacement.
+
 ### Tests in two places
 
 Tests live in two places, each with its own object:

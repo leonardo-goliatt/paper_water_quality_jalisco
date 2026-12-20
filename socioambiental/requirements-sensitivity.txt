@@ -1,0 +1,5 @@
+# Optional dependencies for the boosting sensitivity stage only.
+# Install inside the pinned project venv, on top of requirements.txt.
+# The core and full profiles do not need these packages.
+xgboost==3.0.2
+lightgbm==4.6.0

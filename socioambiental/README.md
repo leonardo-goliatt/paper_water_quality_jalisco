@@ -56,6 +56,24 @@ As análises históricas acopladas aos extratores de fontes ainda ficam nos
 diretórios de camada e não são saídas oficiais da rodada. Em caso de atualização
 das fontes, reconstrua as camadas relacionadas juntas e audite QA/cobertura.
 
+### Sensibilidade de boosting: HGB, XGBoost e LightGBM
+
+O modelo principal do paper segue sendo o HistGradientBoosting. A etapa
+`boosting_sensitivity` compara HGB, XGBoost e LightGBM nos mesmos folds,
+features, pré-processamento e capacidade aproximada, nas configurações
+probe, probe+dynamic e probe+full_reduced e nos dois cenários de
+transferência. Ela fica fora do perfil full porque pede dependências
+opcionais:
+
+```bash
+python -m pip install -r socioambiental/requirements-sensitivity.txt
+python socioambiental/run_all.py --only boosting_sensitivity --run-id boosting
+```
+
+Saídas em `boosting_sensitivity/` dentro da rodada: métricas por fold,
+médias macro, deltas pareados por fold contra o HGB e metadados com
+versões e parâmetros. Material de suplemento, sem trocar o modelo principal.
+
 ## Organização
 
 | Caminho | Papel |
